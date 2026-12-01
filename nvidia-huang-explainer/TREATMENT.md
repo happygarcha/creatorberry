@@ -1,0 +1,3 @@
+# Jensen Huang scandal explained (2D case-file film, Hindi, 3:18)
+Type chosen: a serious news explainer built from a persistent date timeline, relationship and flow diagrams, a market chart and attributed "claim vs confirmed" colour logic (blue = reported/confirmed, red dashed = unproven or denied). Not a cartoon: the subject is a real, named person in an ongoing story, so no characters, no photos, no AI faces, no source text on screen.
+Narration: Hindi (Devanagari), Edge neural voice hi-IN-MadhurNeural at +4 % for clear, unhurried speech; English names written phonetically in Devanagari. Score: synthesised suspense (drone, heartbeat pulse, risers, braam hits, tremolo strings), ducked about 13 dB under the voice, resolving to major on the end card.
