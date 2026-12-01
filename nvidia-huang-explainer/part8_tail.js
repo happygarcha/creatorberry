@@ -60,6 +60,9 @@ function thumbOverlay(c) {
 }
 function frameAt(T) {
   drawPaper(); ov.clearRect(0, 0, PX, PY);
+  renderer.setRenderTarget(null); renderer.setClearColor(0xffffff, 0); renderer.clear();
+  const glEl = document.getElementById('gl'); const k3 = Q.get('thumb') ? null : which3D(T); glEl.style.opacity = k3 ? clamp(Math.min(seg(T, W3[k3][0] - 0.05, W3[k3][0] + 0.3), 1 - seg(T, W3[k3][1] - 0.35, W3[k3][1]))) : 0;
+  if (k3) { renderView('main', { x: 0, y: 0, w: PX, h: PY }, (dt, j) => { const tt = clamp(T + dt, 0, FILM); setScene3D(k3, tt); return { cam: camAt3(k3, tt, j), clip: [] }; }, { guides: false }); setScene3D(k3, T); camAt3(k3, T, [0, 0]); }
   if (Q.get('thumb')) { thumbOverlay(ov); return; }
   if (T < K.hatch[1]) {
     SCALE_ON = true;
@@ -77,14 +80,12 @@ function frameAt(T) {
   subtitles(ov, T);
 }
 function buildEV() {
-  const ev = [];
-  [[0.9, 'type'], [SEC.s2[0] + 0.3, 'type'], [SEC.s3[0] + 0.3, 'type'], [SEC.s4[0] + 0.3, 'type'], [SEC.s5[0] + 0.3, 'type'], [SEC.s6[0] + 0.3, 'type'], [SEC.s7[0] + 0.3, 'type'], [SEC.s8[0] + 0.3, 'type'], [SEC.s9[0] + 0.3, 'type'], [SEC.s10[0] + 0.3, 'type']].forEach(([t, ty]) => ev.push({ t, type: ty, d: 0.8, pan: -0.6 }));
+  const ev = [];   // sound effects are deliberately sparse and soft: paper ticks, thuds on stamps, air whooshes between sections
   Object.values(SEC).forEach(s => ev.push({ t: s[0] - 0.25, type: 'whoosh', d: 0.6, pan: 0 }));
-  [29, 33.6, 34.2, 35.5, 46.4, 53.4, 62.8, 64.0, 65.5, 67.2, 69, 83.5, 92, 98.4, 108, 113, 140.5, 147, 155, 170, 177, 181, 186].forEach((t, i) => ev.push({ t, type: 'tick', pan: -0.4 + (i % 5) * 0.2 }));
-  [[116.6, 'stamp'], [66, 'stamp'], [88, 'stamp']].forEach(([t]) => ev.push({ t, type: 'seat', pan: 0, v: 0.9 }));
-  ev.push({ t: 123, type: 'trace', d: 8, pan: 0.2 }); ev.push({ t: 130.7, type: 'drain', d: 1.4, pan: 0 });
-  ev.push({ t: K.hatch[0], type: 'whoosh', d: 0.8, pan: 0 }); ev.push({ t: K.irisC[0], type: 'iris', d: K.irisC[1] - K.irisC[0], pan: -0.2 }); ev.push({ t: K.logo[0] + 0.1, type: 'glass', pan: -0.3 });
-  [T_LIKE, T_SHARE, T_SUB].forEach(t => ev.push({ t, type: 'tick', pan: 0.2 })); ev.push({ t: T_SUB + 0.3, type: 'glass', pan: 0.4 });
+  [VO.n3 + 4.0, VO.n4 + 0.2, VO.a2 + 0.8, VO.a2 + 3.0, VO.a3, VO.a4 + 2.4, VO.a5, VO.c1 + 0.3, VO.c2 + 0.1, VO.c2 + 2.4, VO.c2 + 5.2, VO.c4 + 0.3, VO.r2 + 4.6, VO.r3, VO.p2, VO.p3, VO.p3 + 3.4, VO.m2 + 6.0, VO.w2 + 0.3, VO.w3, VO.w4, VO.u2 + 0.4, VO.u3, VO.z1, VO.z2 + 0.3, VO.z3 + 0.2, VO.z4].forEach((t, i) => ev.push({ t, type: 'tick', pan: -0.3 + (i % 5) * 0.15 }));
+  [VO.n4 + 2.2, VO.a6, VO.r2 + 5.2, VO.p5 + 1.2].forEach(t => ev.push({ t, type: 'seat', pan: 0, v: 0.9 }));
+  ev.push({ t: VO.m2 + 0.6, type: 'trace', d: 5.6, pan: 0.2 });
+  ev.push({ t: K.hatch[0], type: 'whoosh', d: 0.8, pan: 0 }); ev.push({ t: K.irisC[0], type: 'iris', d: K.irisC[1] - K.irisC[0], pan: -0.2 });
   return ev.filter(e => e.t >= FROM && e.t < TO).sort((a, b) => a.t - b.t).map(e => ({ ...e, t: +(e.t - FROM).toFixed(4) }));
 }
 window.DUR = +(TO - FROM).toFixed(4);

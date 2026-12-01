@@ -5,14 +5,14 @@ import edge_tts
 from edge_tts import communicate as cm
 cm._SSL_CTX.load_verify_locations(cafile='/root/.ccr/ca-bundle.crt')    # session proxy CA; verification stays on
 P = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'voice')
-L = json.load(open(os.path.join(P, 'lines.json'))); VOICE = os.environ.get('VOICE', 'hi-IN-MadhurNeural'); RATE = os.environ.get('RATE', '+4%')
+L = json.load(open(os.path.join(P, 'lines.json'))); VOICE = os.environ.get('VOICE', 'hi-IN-MadhurNeural'); RATE = os.environ.get('RATE', '+38%'); PITCH = os.environ.get('PITCH', '-4Hz')
 async def main():
     D = {}
     for l in L:
         mp3 = os.path.join(P, l['id'] + '.mp3'); wav = os.path.join(P, l['id'] + '.wav')
         if not os.path.exists(wav):
             for k in range(5):
-                try: await edge_tts.Communicate(l['text'], VOICE, rate=RATE).save(mp3); break
+                try: await edge_tts.Communicate(l['text'], VOICE, rate=RATE, pitch=PITCH).save(mp3); break
                 except Exception as e:
                     print('retry', l['id'], type(e).__name__); await asyncio.sleep(3 * (k + 1))
             else: raise SystemExit('edge tts failed for ' + l['id'])

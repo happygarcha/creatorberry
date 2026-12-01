@@ -8,7 +8,7 @@ import sfx as S
 SR = S.SR; HERE = os.path.dirname(os.path.abspath(__file__))
 TL = json.load(open(os.path.join(HERE, 'timeline.json'))); EV = json.load(open(os.path.join(HERE, 'events.json')))['ev']
 DUR = float(TL['end']); N = int(DUR * SR)
-T_LIKE, T_SHARE, T_SUB = TL['vo']['v11'] + 0.1, TL['vo']['v11'] + 1.0, TL['vo']['v11'] + 1.95
+T_LIKE, T_SHARE, T_SUB = TL['vo']['e1'] + 0.1, TL['vo']['e1'] + 1.0, TL['vo']['e1'] + 1.95
 BEAT = 60 / 96; rng = np.random.default_rng(11)
 mf = lambda m: 440 * 2 ** ((m - 69) / 12)
 def tt(d): return np.arange(int(round(d * SR))) / SR
@@ -41,52 +41,66 @@ def put(x, at, g=1.0, pan=0.0): S.add(mus, x.astype(np.float64), at, g, pan)
 C, E, G, A, D, F, B = 0, 4, 7, 9, 2, 5, 11
 def n(oct, pc): return 12 * (oct + 1) + pc
 bar = BEAT * 4
-# ================= SUSPENSE SCORE (D minor / phrygian, drone + heartbeat + risers + braams) =================
-def saw(f, d, det=.006):
+# ================= SUSPENSE SCORE (D minor, mid-range body so it is audible on phone speakers) =================
+V = TL['vo']; DU = TL['dur']; EN = lambda k: V[k] + DU[k]
+lerp = lambda a, b, u: a + (b - a) * min(max(u, 0), 1)
+def saw(f, d, det=.005):
     t = tt(d); return sum(2 * ((f * (1 + k * det) * t) % 1) - 1 for k in (-1, 0, 1)) / 3
-def dark_pad(freqs, d, v=1.0, cut=900):
-    t = tt(d); a = np.minimum(t / 2.0, 1) * np.minimum((d - t) / 2.0, 1)
-    x = sum(saw(f, d, .004) * .6 + np.sin(2 * np.pi * f * .5 * t) * .5 for f in freqs) / len(freqs)
-    return S.lp(x, cut) * a * (1 + .1 * np.sin(2 * np.pi * .17 * t)) * v
-def thump(v=1.0, f=52):
-    d = .35; t = tt(d); fr = f * (1 + 1.2 * np.exp(-t / .03)); return np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.exp(-t / .11) * v
-def braam(f, d=2.2, v=1.0):
-    t = tt(d); x = saw(f, d, .012) + .6 * saw(f * 1.5, d, .01) + .4 * saw(f * 2.0, d, .014)
-    br = np.exp(-t / .5); x = S.lp(x, 600) * (1 - br) + S.lp(x, 2600) * br
-    return x * np.exp(-t / 1.1) * np.minimum(t / .02, 1) * v
+def cello(f, d, v=1.0, cut=1500):                      # bowed-string pad: saw + octave, slow attack, gentle vibrato in level
+    t = tt(d); a = np.minimum(t / 1.6, 1) * np.minimum((d - t) / 1.8, 1)
+    x = saw(f, d, .004) + .5 * saw(f * 2, d, .005) + .25 * saw(f * 3, d, .006)
+    return S.lp(x, cut) * a * (1 + .12 * np.sin(2 * np.pi * .21 * t)) * v
+def pulse_note(f, v=1.0, d=.3):                         # the ostinato: a short, dark, plucked-bow note with strong 2nd/3rd harmonics
+    t = tt(d); x = saw(f, d, .003) + .6 * np.sin(2 * np.pi * f * 2 * t) + .3 * np.sin(2 * np.pi * f * 3 * t)
+    return S.lp(x, 1400) * np.exp(-t / .12) * np.minimum(t / .006, 1) * v
+def boom(v=1.0):                                        # low hit with mid body (taiko-like): pitched sweep + a short noise slap
+    d = 1.6; t = tt(d); fr = 62 * (1 + 1.6 * np.exp(-t / .05)); x = np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.exp(-t / .5)
+    sl = S.lp(S.noise(d), 900) * np.exp(-t / .05) * .8; return (x + sl) * v
+def braam(f, d=2.6, v=1.0):
+    t = tt(d); x = saw(f, d, .012) + .6 * saw(f * 1.5, d, .01) + .4 * saw(f * 2.0, d, .014); br = np.exp(-t / .6)
+    x = S.lp(x, 700) * (1 - br) + S.lp(x, 2600) * br; return x * np.exp(-t / 1.3) * np.minimum(t / .02, 1) * v
 def riser(d, v=1.0):
     t = tt(d); n_ = S.noise(d); out = np.zeros_like(n_)
-    for k in range(6): out += S.bp(n_, 300 * 1.6 ** k, 500 * 1.6 ** k) * (t / d) ** (1.5 + k * .1) / 6
+    for k in range(5): out += S.bp(n_, 250 * 1.7 ** k, 420 * 1.7 ** k) * (t / d) ** (1.3 + k * .12) / 5
     return out * (t / d) ** 2 * v
-def tremolo_string(f, d, v=1.0):
-    t = tt(d); a = np.minimum(t / 1.2, 1) * np.minimum((d - t) / 1.4, 1); vib = 1 + .004 * np.sin(2 * np.pi * 5.6 * t)
-    x = np.sin(2 * np.pi * f * vib * t) + .4 * np.sin(2 * np.pi * f * 2 * vib * t) + .15 * np.sin(2 * np.pi * f * 3 * t)
-    return x * a * (.7 + .3 * np.sin(2 * np.pi * 7.5 * t)) * v
-V = TL['vo']; END_S = V['v11'] - 0.4
-D2, A2, EB2, F2, D3 = mf(38), mf(45), mf(39), mf(41), mf(50)
-# continuous drone with a darker colour (Eb = minor second) at the tense moments
-for a_, b_, fr in [(0, 18, [D2, A2]), (18, 53, [D2, A2, mf(53)]), (53, 62, [EB2, mf(46), mf(54)]), (62, 82, [D2, A2]), (82, 96, [D2, mf(41), mf(53)]), (96, 121, [D2, A2, mf(52)]),
-                    (121, 134, [EB2, mf(46)]), (134, 154, [D2, A2, mf(53)]), (154, 176, [D2, A2]), (176, END_S, [D2, mf(41), A2])]:
-    put(dark_pad(fr, b_ - a_ + 1.0, .55 if a_ < 176 else .6), a_, .55)
-# heartbeat pulse: sparse at first, steadier through the story, faster while the market falls, quiet during the analysis
-lerp = lambda a, b, u: a + (b - a) * min(max(u, 0), 1)
-def beats(a_, b_, period, g0, g1):
-    t_ = a_; i = 0
-    while t_ < b_: g = lerp(g0, g1, (t_ - a_) / max(b_ - a_, 1e-6)); put(thump(1, 50), t_, g, 0); put(thump(.7, 46), t_ + .22, g * .6, 0); t_ += period; i += 1
-lerp = lambda a, b, u: a + (b - a) * min(max(u, 0), 1)
-beats(8, 18, 1.6, .10, .22); beats(18.3, 62, 1.25, .26, .34); beats(62.2, 82, 1.1, .28, .40); beats(82.5, 96, .95, .32, .42); beats(96.1, 121, 1.4, .18, .24); beats(121.8, 134, .8, .34, .55)
-beats(134.5, 154, 1.1, .30, .34); beats(154.4, 176, 1.3, .22, .26); beats(176.4, 190, 1.8, .20, .12)
-# sparse high tension: tremolo strings on the two or three sharpest moments, a low piano-like tritone figure under the claims
-for t_, d_, f_ in [(26.8, 6.0, mf(81)), (53.4, 8.0, mf(75)), (98.3, 10.0, mf(81)), (121.8, 10.0, mf(75)), (154.4, 15.0, mf(81))]: put(tremolo_string(f_, d_, 1.0), t_, .20, .3)
-for k, t_ in enumerate(np.arange(20.0, 62.0, 4.8)): put(pizz(mf([50, 56, 50, 57][k % 4]), 1.2), t_, .40, -.2)
-for k, t_ in enumerate(np.arange(64.0, 82.0, 3.6)): put(pizz(mf([45, 51, 45, 52][k % 4]), 1.2), t_, .38, .2)
-# risers into the reveals, braam hits on the key lines
-for t_, d_ in [(28.4, 2.2), (52.0, 1.6), (80.6, 1.8), (114.8, 1.6), (120.0, 1.8), (132.2, 2.2), (152.2, 2.2), (174.0, 2.0)]: put(riser(d_, 1.0), t_, .30, 0)
-for t_, f_, g_ in [(30.28, D2 * 2, .55), (53.44, EB2 * 2, .6), (62.2, D2 * 2, .45), (82.45, D2 * 2, .6), (116.59, D2 * 2, .6), (121.8, EB2 * 2, .55), (134.43, D2 * 2, .55), (169.84, D2 * 2, .5)]: put(braam(f_, 2.4, 1), t_, g_, 0)
-# resolve: the final line is a plain statement; the card gets a major resolution and bells
-put(pad([mf(n(2, D)), mf(n(3, A)), mf(n(4, 6))], 9.0), END_S + 0.2, .42)
-for k, (p_, t_) in enumerate([(D, T_LIKE), (6, T_SHARE), (A, T_SUB)]): put(glock(mf(n(6, p_)), 1.6), t_, .30, -.2 + .3 * k)
-put(glock(mf(n(6, D)), 3.0), T_SUB + 1.6, .30, 0)
+def tremolo(f, d, v=1.0):                                # high strings, tremolo bowing
+    t = tt(d); a = np.minimum(t / 1.4, 1) * np.minimum((d - t) / 1.6, 1); vib = 1 + .003 * np.sin(2 * np.pi * 5.4 * t)
+    x = np.sin(2 * np.pi * f * vib * t) + .4 * np.sin(2 * np.pi * f * 2 * vib * t); return x * a * (.65 + .35 * np.sin(2 * np.pi * 9 * t)) * v
+def slide_down(f0, f1, d, v=1.0):                        # a falling string line (underscores the market drop); not a pure sine, so it does not "pew"
+    t = tt(d); f = f0 * (f1 / f0) ** (t / d); ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sin(ph) + .5 * np.sin(2 * ph) + .3 * np.sin(3 * ph); return S.lp(x, 1800) * np.minimum(t / .5, 1) * np.minimum((d - t) / .8, 1) * v
+note = lambda m_: mf(m_)
+# --- pad: one sustained chord per section (D minor; Eb for the suspicious beats, F/Bb for the reversal)
+CH = [(0.7, EN('h4'), [38 + 12, 45 + 12, 53 + 12], .30), (V['n1'], V['a2'], [38 + 12, 45 + 12, 53 + 12], .38), (V['a2'], V['a5'], [38 + 12, 45 + 12, 52 + 12], .40), (V['a5'], V['c1'], [39 + 12, 46 + 12, 54 + 12], .44),
+      (V['c1'], V['r1'], [38 + 12, 45 + 12, 50 + 12], .42), (V['r1'], V['p1'], [38 + 12, 46 + 12, 53 + 12], .46), (V['p1'], V['m2'], [38 + 12, 45 + 12, 52 + 12], .34), (V['m2'], V['w1'], [39 + 12, 46 + 12, 51 + 12], .46),
+      (V['w1'], V['w4'], [41 + 12, 48 + 12, 57 + 12], .40), (V['w4'], V['u1'], [38 + 12, 45 + 12, 53 + 12], .42), (V['u1'], V['z1'], [38 + 12, 45 + 12, 53 + 12], .42), (V['z1'], V['e1'] - .4, [38 + 12, 45 + 12, 50 + 12], .38)]
+for a_, b_, ch, g_ in CH:
+    for m_ in ch: put(cello(note(m_), b_ - a_ + 1.6, 1.0, 1500), a_ - .4, g_ / len(ch) * 1.7, 0.0)
+# --- ostinato: 8th notes on D3 (with a minor-third / minor-second figure), tempo and level follow the story; silent holds just before reveals
+def ostinato(a_, b_, bpm, g0, g1, holds=()):
+    step = 60 / bpm / 2; t_ = a_; i = 0; pat = [50, 50, 50, 53, 50, 50, 51, 50]
+    while t_ < b_:
+        if not any(h0 <= t_ < h1 for h0, h1 in holds): put(pulse_note(note(pat[i % 8]), 1.0), t_, lerp(g0, g1, (t_ - a_) / max(b_ - a_, 1e-6)) * (1.35 if i % 4 == 0 else 1.0), -.1 + .2 * (i % 2))
+        t_ += step; i += 1
+ostinato(V['h2'], V['n1'] - .2, 84, .10, .22, [(V['h3'] - .2, V['h3'] + .7)])
+ostinato(V['n1'], V['a2'] - .2, 92, .24, .34, [(V['n4'] - .3, V['n4'] + .6)])
+ostinato(V['a2'], V['c1'] - .2, 96, .26, .36, [(V['a6'] - .6, V['a6'] + .9)])
+ostinato(V['c1'], V['r1'] - .2, 104, .30, .40, [(V['c4'] - .3, V['c4'] + .4)])
+ostinato(V['r1'], V['r3'], 100, .34, .42, [(V['r2'] + 5.0, V['r2'] + 5.9)])
+ostinato(V['p1'], V['p5'] - .2, 76, .16, .22); ostinato(V['m2'], V['w1'] - .2, 112, .30, .46)
+ostinato(V['w1'], V['u1'] - .2, 88, .22, .30, [(V['w2'] - .4, V['w2'] + .2)]); ostinato(V['u1'], V['z1'] - .2, 92, .26, .34, [(V['u3'] - .3, V['u3'] + .5)]); ostinato(V['z1'], V['z4'], 72, .22, .10)
+# --- falling line under the market drop
+put(slide_down(note(74), note(62), 6.0, 1.0), V['m2'] + .6, .22, 0)
+# --- high strings on the sharpest passages
+for a_, d_, f_ in [(V['n3'], 10, note(86)), (V['a5'], 9, note(87)), (V['p2'], 14, note(86)), (V['u2'], 14, note(86))]: put(tremolo(f_, d_, 1.0), a_, .14, .3)
+# --- risers into reveals, low hits and braams on them
+for t_, d_ in [(V['n4'] - 1.8, 1.8), (V['a6'] - 1.8, 1.8), (V['c4'] - 1.6, 1.6), (V['r2'] + 3.2, 1.8), (V['p5'] - 1.4, 1.4), (V['m2'] - 1.6, 1.6), (V['w1'] - 1.2, 1.2), (V['u2'] + 7.0, 2.0), (V['z3'] - 1.2, 1.2)]: put(riser(d_, 1.0), t_, .22, 0)
+for t_, f_, g_ in [(V['h3'] + .1, 38, .45), (V['n4'] + .1, 38, .55), (V['a6'] + .1, 39, .6), (V['r2'] + 5.9, 38, .6), (V['p5'] + .1, 38, .5), (V['m2'] + .1, 39, .45), (V['w1'] + .1, 38, .5), (V['u3'] + .1, 38, .5)]:
+    put(boom(1.0), t_, g_, 0); put(braam(note(f_ + 12), 2.4, 1.0), t_, g_ * .7, 0)
+# --- end card: a clean major resolve with soft bells
+put(cello(note(50), 9.0, 1.0, 1800), V['e1'] - .2, .24); put(cello(note(57), 9.0, 1.0, 1800), V['e1'] - .2, .20); put(cello(note(66), 9.0, 1.0, 1800), V['e1'] - .2, .16)
+for k, (p_, t_) in enumerate([(D, T_LIKE), (6, T_SHARE), (A, T_SUB)]): put(glock(mf(n(5, p_)), 1.4), t_, .16, -.2 + .3 * k)
+put(glock(mf(n(5, D)), 2.4), T_SUB + 1.6, .14, 0)
 mus = S.limit(mus[:, 0], .8)[:, None].repeat(2, 1) * 0 + mus * 1.0
 
 # ---------------- foley from the picture events ----------------
@@ -104,7 +118,7 @@ for e in EV:
     elif ty == 'type':
         for k in range(int(d * 14)): F_(tick(1), t0 + k * d / (d * 14), .10, pan + .05 * (k % 3))
     elif ty == 'sweep': F_(S.bp(S.noise(d), 700, 2600, 2) * np.hanning(int(d * SR)), t0, .10, pan)
-    elif ty == 'tick': F_(S.click(1.35, .8)[:int(.04 * SR)] * .6, t0, .14, pan)
+    elif ty == 'tick': F_(S.lp(S.click(.9, .8)[:int(.05 * SR)], 2200) * .6, t0, .06, pan)
     elif ty == 'zip': F_(S.lp(glide(420, 2200, d, .5), 4000) * np.hanning(int(d * SR)) ** .5, t0, .07, pan)
     elif ty == 'ruler':
         for k in range(14): F_(S.click(1.1 + .02 * k, .6)[:int(.03 * SR)], t0 + (k ** 1.4) * d / 14 ** 1.4, .10, pan)
@@ -114,16 +128,16 @@ for e in EV:
     elif ty == 'latch': F_(S.clack(.9, .9), t0, .26, pan)
     elif ty == 'air': F_(S.bp(S.noise(d), 300, 1600) * np.hanning(int(d * SR)), t0, .07, pan)
     elif ty == 'lift': F_(S.whoosh(d, .7), t0, .15, pan)
-    elif ty == 'seat': F_(S.click(.9, .8), t0, .24 * e.get('v', .8), pan); F_(S.thump(.5, 80), t0, .10, pan)
+    elif ty == 'seat': F_(S.lp(S.click(.9, .8), 2500), t0, .12 * e.get('v', .8), pan); F_(S.thump(.5, 80), t0, .14, pan)
     elif ty == 'dive': a_, b_, c_ = L2(S.rumble(d, .5), S.bp(S.noise(d), 1500, 5000), np.linspace(0, 1, int(d * SR)) ** 2); F_(a_ * .7 + b_ * c_ * .5, t0, .12, pan)
-    elif ty == 'iris': F_(S.whoosh(d, .8), t0, .16, pan); F_(glide(900, 1400, .3, .5) * S.env_exp(.3, .12), t0 + .05, .08, pan)
+    elif ty == 'iris': F_(S.lp(S.whoosh(d, .8), 2500), t0, .10, pan)
     elif ty == 'glass': F_(S.ding(.8), t0, .18, pan)
     elif ty == 'pop': F_(S.pop(.7), t0, .15, pan)
     elif ty == 'flood': F_(S.lp(glide(300, 1100, d, .6), 3500) * np.hanning(int(d * SR)), t0, .10, pan)
     elif ty == 'drain': F_(S.lp(glide(1100, 300, d, .6), 3500) * np.hanning(int(d * SR)), t0, .10, pan)
-    elif ty == 'whoosh': F_(S.whoosh(d, .7), t0, .12, pan)
+    elif ty == 'whoosh': F_(S.lp(S.whoosh(d, .7), 3000), t0, .08, pan)
     elif ty == 'train': a_, b_, h_ = L2(S.rumble(d, .6), S.bp(S.noise(d), 600, 2400), np.hanning(int(d * SR))); F_(a_ * h_ ** .5 * .8 + b_ * h_ ** 2 * .35, t0, .13, (pan + p1) / 2)
-    elif ty == 'trace': F_(S.lp(glide(500, 2400, d, .5), 5000) * np.hanning(int(d * SR)) ** .6, t0, .08, pan)
+    elif ty == 'trace': pass
 # room tone (very quiet), present through the near-silences
 room = np.zeros((N, 2)); r_ = S.lp(S.noise(DUR), 400) * .02; room[:, 0] = r_[:N]; room[:, 1] = S.lp(S.noise(DUR), 400)[:N] * .02
 
@@ -142,11 +156,11 @@ def duck_mid(x, amt):                                   # music yields 300 Hz-4 
     for ch in range(2):
         lo = S.lp(x[:, ch], 300); mid = S.bp(x[:, ch], 300, 4000); hi = S.hp(x[:, ch], 4000); out[:, ch] = lo + mid * (1 - amt * speak) + hi * (1 - .5 * amt * speak)
     return out
-mus_d = duck_mid(mus, .88); fol_d = fol * (1 - .35 * speak[:, None])
+mus_d = duck_mid(mus, .55); fol_d = fol * (1 - .6 * speak[:, None])
 rms = lambda x, m: np.sqrt(np.mean(x[m] ** 2) + 1e-12)
 m = speak > .5
 bed = mus_d + fol_d + room
-g = rms(voice, m) / rms(bed, m) / (10 ** (13 / 20))             # voice 13 dB over the bed
+g = rms(voice, m) / rms(bed, m) / (10 ** (9.5 / 20))             # voice 9.5 dB over the bed
 mix = voice + bed * g
 mix = np.stack([S.limit(mix[:, 0], .92), S.limit(mix[:, 1], .92)], 1)
 os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
