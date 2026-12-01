@@ -245,7 +245,7 @@ const ARC1 = arcPts(SITES.us, SITES.sg, 0.22), ARC2 = arcPts(SITES.sg, SITES.cn,
   const wall = new THREE.Mesh(mergeGeometries([clean(new THREE.BoxGeometry(30, 26, 3))]), M.redHatch); wall.position.copy(mid); wall.up.copy(nrm); wall.lookAt(mid.clone().add(tan)); globeG.add(wall); }
 const packs = []; for (let k = 0; k < 4; k++) { const m = add(globeG, [new THREE.BoxGeometry(6, 6, 6)], M.white); packs.push({ m, arc: k < 3 ? ARC1 : ARC2, k }); }
 function setGlobe(t) {
-  const u0 = t - SEC.s4[0];
+  const u0 = Math.max(0, t - SEC.s4[0]);
   for (const p of packs) { const per = p.arc === ARC1 ? 7 : 9, ph = ((u0 * 0.9 + p.k * 2.2) % per) / per, i = Math.min(p.arc.length - 2, Math.floor(ph * (p.arc.length - 1))), q = ph * (p.arc.length - 1) - i;
     p.m.position.copy(p.arc[i]).lerp(p.arc[i + 1], q); p.m.visible = p.arc === ARC1 ? u0 > 1.0 : u0 > 4.0; p.m.rotation.y = t * 2; }
 }
@@ -257,7 +257,7 @@ const candG = grp(), CND = [];
     const g = new THREE.Group(); const body = add(g, [box(7, Math.max(2.5, Math.abs(o - cl)), 7, 0, 0, 0)], down ? M.red : M.blue); body.position.y = Math.min(o, cl);
     add(g, [bar([0, lo, 0], [0, hi, 0], 0.7, 5)], M.dark); g.position.set(-132 + i * 10.2, 0, 0); candG.add(g); CND.push({ g, u, i, top: hi }); }
   add(candG, [bar([-140, 6, -30], [140, 6, -30], 0.6, 5)], M.dark); }
-function setCandles(t) { const u0 = (t - VO.m2 - 0.6) / 5.6; for (const c of CND) { const k = clamp((u0 - c.u * 0.92) / 0.12); c.g.scale.set(1, Math.max(0.001, back(k, 1.4)), 1); c.g.visible = k > 0.001; } }
+function setCandles(t) { const u0 = (t - VO.m2 - 0.6) / 5.6; if (!Number.isFinite(u0)) return; for (const c of CND) { const k = clamp((u0 - c.u * 0.92) / 0.12); c.g.scale.set(1, Math.max(0.001, back(k, 1.4)), 1); c.g.visible = k > 0.001; } }
 // ---------- D: the Capitol dome ----------
 const domeG = grp();
 { const prof = [[0, 120], [8, 118], [16, 112], [22, 104], [28, 94], [33, 82], [36, 70], [38, 58]].map(([x, y]) => new THREE.Vector2(x, y)); add(domeG, [new THREE.LatheGeometry(prof, 40)], M.white);
