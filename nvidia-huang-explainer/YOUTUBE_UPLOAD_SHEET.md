@@ -1,6 +1,6 @@
-# YouTube अपलोड शीट (हिंदी, 3:18, 16:9)
+# YouTube अपलोड शीट (हिंदी, 3:14, 16:9)
 
-**Video:** `jensen-huang-scandal-explained-hindi.mp4` (1920x1080, 24 fps, 198.3 s, −14.0 LUFS)  |  **Primary thumbnail:** `THUMBNAIL_1920x1080.jpg`  |  **Subtitles:** `subtitles_hi.srt`
+**Video:** `jensen-huang-scandal-explained-hindi.mp4` (1920x1080, 24 fps, 194.3 s, −14.2 LUFS)  |  **Primary thumbnail:** `THUMBNAIL_1920x1080.jpg`  |  **Subtitles:** `subtitles_hi.srt`
 
 **Title**
 ```

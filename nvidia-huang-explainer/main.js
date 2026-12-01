@@ -613,7 +613,7 @@ function s7(c, t) {
   tag(c, t, [VO.m2 + 0.4, VO.m2 + 12], proj3(candG.localToWorld(V3(first.g.position.x, first.top + 4, 0))), { dx: 40, dy: -110, name: 'शिखर · 6 अक्टूबर' });
   tag(c, t, [VO.m2 + 5.8, VO.m2 + 12], proj3(candG.localToWorld(V3(last.g.position.x, last.top + 4, 0))), { dx: -60, dy: 150, name: '20 नवंबर', accent: false });
   C(c, '≈ 2.7 ट्रिलियन $', 1560, 330, seg(t, VO.m2 + 6.6, VO.m2 + 7.6), `700 56px ${SANS}`, RED); C(c, 'की गिरावट', 1560, 396, seg(t, VO.m2 + 6.9, VO.m2 + 7.9), `500 34px ${SANS}`, GRAPH);
-  wipeText(c, 'गिनाई गई वजहें: ये विवाद · चिप कंपनियों की बिकवाली', 130, 260, seg(t, VO.m3, VO.m3 + 1.2), `600 30px ${SANS}`, GRAPH);
+  wipeText(c, 'गिनाई गई वजहें: ये विवाद · चिप कंपनियों की बिकवाली', 130, 350, seg(t, VO.m3, VO.m3 + 1.2), `600 30px ${SANS}`, GRAPH);
 }
 function s8(c, t) {
   const a = SEC.s8[0] + 0.3; heading(c, t, a, '23 नवंबर: वापसी', 'बोर्ड ने सभी पद बहाल किए');
@@ -628,7 +628,7 @@ function s9(c, t) {
   rbox(c, 150, 270, 1200, 300, { p: seg(t, a + 0.3, a + 1.0), lw: 3 }); wipeText(c, '24 नवंबर · कांग्रेस के स्टाफ़ को ब्रीफ़िंग', 190, 330, seg(t, a + 0.6, a + 1.6), `500 22px ${MONO}`, GRAPH, 0.5);
   body(c, t, VO.u2 + 0.3, ['इस बात का कोई सबूत नहीं कि चीनी एजेंसी ने', 'एलिस हुआंग को संबंध शुरू करने या', 'जेन्सन हुआंग की जासूसी करने को कहा था'], 190, 400, 38, INK, 1.2);
   const b = VO.u3; rbox(c, 150, 620, 1200, 160, { p: seg(t, b, b + 0.8), stroke: ACC, lw: 3.6 }); wipeText(c, 'अब · अमेरिकी कांग्रेस', 190, 680, seg(t, b + 0.4, b + 1.2), `500 22px ${MONO}`, ACC, 0.5); wipeText(c, 'जेन्सन हुआंग सवालों का सामना कर रहे हैं', 190, 740, seg(t, b + 0.7, b + 1.7), `700 40px ${SANS}`, INK);
-  const sp = seg(t, VO.u2 + 7.5, VO.u2 + 8.5); if (sp > 0) circle(c, 1620, 420, 130, sp, { stroke: RED, dash: [10, 8] }), C(c, 'सबूत', 1620, 410, sp, `700 40px ${SANS}`, RED), C(c, 'नहीं मिला', 1620, 460, sp, `700 40px ${SANS}`, RED);
+  // (the red 'no evidence' circle was removed: it overlapped the 3D dome)
 }
 function s10(c, t) {
   const a = SEC.s10[0] + 0.3; heading(c, t, a, 'निचोड़', 'क्या माना गया, क्या अब तक साबित नहीं'); camAt3('E', t, [0, 0]);
