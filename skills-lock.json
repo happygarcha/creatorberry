@@ -1,12 +1,12 @@
 {
-  "version": 2,
   "skills": {
     "huashu-art-motion": {
-      "source": "alchaincyf/huashu-art-motion",
-      "commit": "a97c45018d46e950d56d61981138e08f4e092909",
-      "sourceType": "github",
+      "commit": "9febcecee7e146cc2785beead188a5ae0e21eb65",
+      "computedHash": "63aeef6c951597de595992f405428e6a8e9297716c9ae203dfbee45b9e0c5af8",
       "skillPath": "SKILL.md",
-      "computedHash": "daecc7e7ed6d139f72dd798fb7a891988c964c07e4fa20c1856ea8df9e735098"
+      "source": "alchaincyf/huashu-art-motion",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
