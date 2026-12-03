@@ -19,6 +19,25 @@ const eng = [], gearG = new THREE.Group(); PL.add(gearG);
   add(gearG, [bar([20, -3, 0], [20, -7.2, 0], 0.4), bar([-4, -3, 4.5], [-4, -7.2, 4.5], 0.45), bar([-4, -3, -4.5], [-4, -7.2, -4.5], 0.45), bar([-4, -3, 8], [-4, -7.2, 8], 0.45), bar([-4, -3, -8], [-4, -7.2, -8], 0.45), ...[[20, 0], [-4, 4.5], [-4, -4.5], [-4, 8], [-4, -8]].map(([x, z]) => new THREE.CylinderGeometry(1.0, 1.0, 1.0, 14).rotateX(Math.PI / 2).translate(x, -7.4, z))], M.dark); }
 const smoke = []; { for (let i = 0; i < 16; i++) { const m = add(plane, [new THREE.SphereGeometry(1, 10, 8)], M.mid); smoke.push({ m, i }); } }
 const waterJet = add(PL, [bar([-8, 2, 11.5], [2, -3, 11.5], 0.35)], M.blue); waterJet.visible = false;     // the water-injection line to engine 3
+// ---------- engine 3 cutaway (the signature shot): nacelle, fan, core, and the one accent: the water-injection path ----------
+const engG = new THREE.Group(); root.add(engG); engG.visible = false; engG.position.set(0, 0, 0);
+const engFan = new THREE.Group(); engG.add(engFan); const engWater = [];
+{ const x = (r, len, x0, s = 40, open = false) => new THREE.CylinderGeometry(r, r, len, s, 1, open).rotateZ(Math.PI / 2).translate(x0, 0, 0);
+  add(engG, [x(44, 150, 0, 48, true), x(46, 4, -74, 48, true)], M.white);                                  // nacelle shell (cut open by the section plane)
+  add(engG, [x(16, 90, 6, 32), x(21, 30, -28, 32), x(14, 34, 52, 32)], M.metal2);                           // core: compressor, combustor, turbine
+  for (let i = 0; i < 5; i++) add(engG, [x(26 - i * 2.4, 3, -14 + i * 11, 36)], M.metal);                   // compressor stages
+  const bl = []; for (let k = 0; k < 26; k++) { const a = k * Math.PI * 2 / 26; bl.push(new THREE.BoxGeometry(5, 40, 1.2).translate(0, 22, 0).rotateX(a).translate(-60, 0, 0)); } add(engFan, bl, M.white); add(engFan, [x(8, 6, -60, 20)], M.dark);
+  add(engG, [new THREE.TorusGeometry(24, 1.8, 10, 40).rotateY(Math.PI / 2).translate(-34, 0, 0)], M.dark);   // the injection ring (dark: idle)
+  const ring = add(engG, [new THREE.TorusGeometry(24, 1.8, 10, 40).rotateY(Math.PI / 2).translate(-34, 0, 0)], M.blue); engWater.push(ring); ring.userData.kind = 'ring';
+  const line = add(engG, [bar([-34, 24, 0], [-34, 44.5, 0], 1.3), bar([-34, 44.5, 0], [-8, 62, 0], 1.3), bar([-8, 62, 0], [30, 62, 0], 1.3)], M.blue); engWater.push(line); line.userData.kind = 'line';
+  const nz = []; for (let k = 0; k < 12; k++) { const a = k * Math.PI * 2 / 12; nz.push(bar([-34, Math.cos(a) * 23, Math.sin(a) * 23], [-34, Math.cos(a) * 14, Math.sin(a) * 14], 0.8, 5)); } const spray = add(engG, nz, M.blue); engWater.push(spray); spray.userData.kind = 'spray'; }
+const drops = []; for (let i = 0; i < 36; i++) drops.push(add(engG, [new THREE.SphereGeometry(1.1, 8, 6)], M.blue));
+function setEng(t) {
+  const on = t >= VO.e2 - 0.3 && t < VO.m1 - 0.3; engG.visible = on; const pumpsOn = t < VO.e2 + 5.2, u = t - VO.e2;
+  engFan.rotation.x = pumpsOn ? t * 3.2 : Math.max(0, 3.2 * (VO.e2 + 5.2) - (t - VO.e2 - 5.2) * 0.4);
+  engWater[0].material = pumpsOn ? M.blue : M.mid; engWater[1].visible = u > 0.4; engWater[2].visible = pumpsOn && u > 1.2;
+  drops.forEach((d, i) => { const ph = ((t * 0.9 + i / drops.length) % 1), a = i * 2.399, r = lerp(23, 15, ph); d.visible = pumpsOn && u > 1.2 && ph > 0.02; d.position.set(-34 + ph * 18, Math.cos(a) * r, Math.sin(a) * r); });
+}
 // ---------- the world ----------
 const world = new THREE.Group(); root.add(world);
 add(world, [box(14000, 1, 9000, 4500, -1.05, 0)], M.ground);
@@ -40,6 +59,7 @@ const LAND = track([[113.8, [-2400, 120, -20, 0, -4, 0]], [117, [-1200, 45, -4, 
 const HOOK = track([[0, [2750, 57, 8, 0, 0, 0]], [14.5, [3500, 57, 8, 0, 0, 0]]]);
 function planeState(t) { return t < 14.5 ? HOOK(t) : (t < 113.8 ? FLIGHT(t) : LAND(t)); }
 function setPlane(t) {
+  setEng(t); const engOn = engG.visible; plane.visible = !engOn; world.visible = !engOn;
   const s = planeState(t); const [x, y, z, yaw, pitch, roll] = s; plane.position.set(x, y, z); plane.rotation.set(0, 0, 0); plane.rotation.order = 'YZX'; plane.rotation.y = -yaw * Math.PI / 180; plane.rotation.z = pitch * Math.PI / 180; plane.rotation.x = roll * Math.PI / 180;
   const fail = t >= VO.e1; eng[3].material = fail ? M.red : M.white; waterJet.visible = t >= VO.e2 && t < VO.e2 + 7;
   const gp = t < VO.m1 ? 1 : 1 - eio(seg(t, VO.m1 + 0.3, VO.m1 + 2.2)); const landing = t >= 113.8 ? eio(seg(t, 114.5, 116.5)) : 0; const g2 = t >= 113.8 ? Math.max(gp, landing) : gp; gearG.scale.set(1, Math.max(0.001, g2), 1); gearG.position.y = (1 - g2) * 3;
@@ -55,6 +75,7 @@ function camFrom(arr, jit, cam = mainCam) {
 }
 const lp = (a, b, u) => a + (b - a) * clamp(u);
 function camAt(t, jit = [0, 0]) {
+  if (t >= VO.e2 - 0.3 && t < VO.m1 - 0.3) { const u = eio(seg(t, VO.e2 - 0.3, VO.m1 - 0.3)); return camFrom([lp(18, -35, u), lp(10, 22, u), L_(620), -10, 4, 0, 0, -260], jit); }
   const s = planeState(t), px = s[0], py = s[1] + 4, pz = s[2], u = (a, b) => eio(seg(t, a, b));
   let az, el, d, ox = 0, oy = 120, tx = px, ty = py, tz = pz;
   if (t < VO.h2) { az = lp(25, 80, u(0, VO.h2)); el = 10; d = 150; }

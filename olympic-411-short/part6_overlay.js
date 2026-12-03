@@ -45,7 +45,7 @@ function miniMap(t) {
   rr(X, Y, w, h, 18, 'rgba(246,245,240,0.95)', INK, 3); c.save(); c.beginPath(); c.roundRect(X, Y, w, h, 18); c.clip();
   c.fillStyle = 'rgba(10,132,255,0.16)'; c.beginPath(); c.moveTo(sx(4300), sz(300)); c.lineTo(sx(7000), sz(300)); c.lineTo(sx(7000), sz(1800)); c.lineTo(sx(4300), sz(1800)); c.fill();
   c.strokeStyle = GRAPH; c.lineWidth = 2; c.fillStyle = 'rgba(20,20,20,0.10)'; c.beginPath(); c.ellipse(sx(6400), sz(-1900), (1800 / 7000) * (w - 20), (1800 / 4400) * (h - 20), 0, 0, Math.PI * 2); c.fill(); c.stroke();
-  text('एगालियो 469 m', sx(6400), sz(-1900) + 8, font(700, 22), INK, { align: 'center' });
+  text('एगालियो 469 m', sx(6400) - 30, sz(-1900) + 8, font(700, 22), INK, { align: 'center' });
   c.strokeStyle = '#c9c6bb'; c.lineWidth = 5; c.beginPath(); c.moveTo(sx(-1800), sz(0)); c.lineTo(sx(2400), sz(0)); c.stroke();
   const pts = []; for (let tt = 37.5; tt <= Math.min(t, VO.f1 - 0.1); tt += 0.8) { const p = planeState(tt); pts.push([sx(p[0]), sz(p[2])]); } c.strokeStyle = RED; c.lineWidth = 4; c.setLineDash([8, 6]); c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); c.setLineDash([]);
   const s = planeState(Math.min(t, VO.f1 - 0.1)); c.fillStyle = INK; c.beginPath(); c.arc(sx(s[0]), sz(s[2]), 9, 0, Math.PI * 2); c.fill(); c.restore();
@@ -82,10 +82,11 @@ function ctaCard(t) {
   c.save(); c.beginPath(); c.arc(540, 760, R, 0, Math.PI * 2); c.clip(); c.drawImage(LOGO, 540 - R, 760 - R, 2 * R, 2 * R); c.restore(); c.beginPath(); c.arc(540, 760, R + 8, 0, Math.PI * 2); c.lineWidth = 4; c.strokeStyle = INK; c.stroke();
   text('ZAPZAPPER', 540, 1100, font(800, 100, SANS), INK, { align: 'center', ls: 5 }); const s = 1 + 0.04 * Math.sin(u * 6); c.save(); c.translate(540, 1240); c.scale(s, s); rr(-210, -56, 420, 112, 56, INK); text('FOLLOW', 0, 24, font(800, 58, SANS), PAPER, { align: 'center', ls: 3 }); c.restore(); c.restore();
 }
+const engClip = new THREE.Plane(V3(0, 0, -1), 0);
 function frameAt(T) {
   drawPaper(); renderer.setRenderTarget(null); renderer.setClearColor(0xffffff, 0); renderer.clear(); c.clearRect(0, 0, PX, PY);
   const on3 = which3D(T); document.getElementById('gl').style.opacity = on3 ? clamp(seg(T, 0, 0.3)) * (1 - seg(T, VO.c1 - 0.4, VO.c1 - 0.1)) : 0;
-  if (on3 && !Q.get('no3d')) { renderView('main', { x: 0, y: 0, w: PX, h: PY }, (dt, j) => { const tt = clamp(T + dt, 0, FILM); setPlane(tt); return { cam: camAt(tt, j), clip: [] }; }, { guides: false }); setPlane(T); camAt(T); }
+  if (on3 && !Q.get('no3d')) { renderView('main', { x: 0, y: 0, w: PX, h: PY }, (dt, j) => { const tt = clamp(T + dt, 0, FILM); setPlane(tt); return { cam: camAt(tt, j), clip: engG.visible ? [engClip] : [] }; }, { guides: false }); setPlane(T); camAt(T); }
   if (T < VO.c1 - 0.2) { topBar(T); hookText(T); weightBar(T); hud(T); waterCard(T); miniMap(T); gaugeRing(T); verified(T); factCards(T); }
   ctaCard(T); if (T < VO.c1 - 0.1) captions(T);
 }

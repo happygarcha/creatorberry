@@ -16,8 +16,8 @@ const edgeMat = new THREE.ShaderMaterial({
     vec4 c = texture2D(tC, vUv); vec4 n0 = texture2D(tN, vUv); float z0 = iz(n0); bool f0 = n0.a > 0.;
     float hf = abs(c.a - .5) < .2 ? 1. : 0.;
     float dS = 99.;
-    for(int i=0;i<16;i++){
-      float a = float(i)*0.392699; vec2 d = vec2(cos(a), sin(a));
+    for(int i=0;i<8;i++){
+      float a = float(i)*0.785398; vec2 d = vec2(cos(a), sin(a));
       for(int k=1;k<=4;k++){ float r = float(k)*rS*0.3; vec2 o = vUv + d*px*r; vec4 s = texture2D(tN, o);
         if((s.a>0.) != f0){ dS = min(dS, r); }
         if(k<=2){ float ca = texture2D(tC, o).a; if(abs(ca - .5) < .2) hf = 1.; } }
