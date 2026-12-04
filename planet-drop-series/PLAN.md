@@ -67,3 +67,24 @@ Run one at a time, only when the user says "continue with <episode>".
 - Core: about 15 million °C (27 million °F), hot enough for fusion. Radiative zone: light takes about 170,000 years to get from the core to the top of the convection zone (NASA). Convection zone: below 2 million °C, big bubbles of hot plasma rise. Photosphere (the "surface"): about 5,500 °C; the Sun has no solid surface, it is a ball of plasma. Above it: chromosphere, transition zone, corona; the corona is hotter than the layers below it, an unsolved puzzle (NASA).
 - Parker Solar Probe: first spacecraft to fly through the corona (2021); about 700,000 km/h (430,000 mph) at closest approach (NASA).
 - NSSDC numbers: escape speed 617.6 km/s; central temperature 1.571e7 K; central pressure 2.477e11 bar; effective temperature 5,772 K.
+
+---
+# Series 2 (added on request): "What if you kept travelling from Earth, all the way to the edge of what humanity knows"
+Plan only; nothing produced. Assumed English like the solar-system series (tell me if you want Hindi). Same engine, same dark glowing 3D style, same full upload package. Each video is one leg of one continuous journey, with a distance gauge on screen (log scale) and the travel time at a stated speed (for example light speed, and Voyager 1's speed for contrast), so every episode is informative and the series feels like one trip.
+
+| # | Leg | What the viewer sees | Key numbers to verify before scripting (all marked TO VERIFY) |
+|---|---|---|---|
+| 1 | Earth to the Moon and Earth orbit | satellites, ISS, the Moon, Earth shrinking | Moon distance about 384,400 km (NSSDC fact sheet), light time about 1.3 s |
+| 2 | Inner solar system to the Sun | the planets we already covered, passing Mars orbit and the asteroid belt | 1 AU, light time about 8 min 20 s from the Sun (NASA) |
+| 3 | The outer solar system to the Kuiper belt and Pluto | Neptune, Kuiper belt, New Horizons | Pluto distance range, New Horizons flyby 2015 |
+| 4 | The edge of the Sun's reach: heliopause, then the Oort cloud | Voyager 1 and 2 as the only objects that crossed | Voyager 1 distance now, heliopause crossing dates (2012, 2018), Oort cloud estimated 2,000-100,000 AU (a hypothesis, no direct observation) |
+| 5 | The nearest stars | Proxima and Alpha Centauri, exoplanet Proxima b | 4.24 light-years, travel time at Voyager speed (tens of thousands of years) |
+| 6 | The Milky Way | spiral arms, our place in the Orion arm, the central black hole Sagittarius A* | galaxy diameter about 100,000 light-years, Sgr A* mass about 4 million Suns (EHT image 2022) |
+| 7 | The Local Group and Andromeda | Andromeda galaxy, the future collision | about 2.5 million light-years, merger in billions of years |
+| 8 | Galaxy clusters and superclusters | Virgo cluster, Laniakea | sizes from the 2014 Laniakea paper, label as a map definition |
+| 9 | The cosmic web | filaments and voids | void and filament scales (to verify) |
+| 10 | The edge of what we can see: the observable universe and the cosmic microwave background | the oldest light | about 13.8 billion years old, observable radius about 46 billion light-years (explain why it is larger than 13.8), CMB at 2.7 K (NASA/ESA Planck) |
+
+Honesty rules for this series: "keep travelling" is imaginary, label speeds and travel times as calculations; say clearly what is measured (nearby stars, our galaxy, the CMB), what is mapped (large structure) and what is hypothesis (Oort cloud, anything beyond the observable universe). The edge of the observable universe is not the edge of the universe.
+
+Order of production: tell me which series to start with; the planet series starts at the Sun, this one starts at Earth.
