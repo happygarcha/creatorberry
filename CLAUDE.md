@@ -8,6 +8,7 @@
   5. Hidden tags: comma-separated, English and Hindi (Devanagari) search terms, under 500 characters.
   6. Pinned comment: Hindi line, then English line, with a question that invites comments and the like / share / subscribe ask.
 - Also save the same text as `YOUTUBE_UPLOAD_SHEET_HI_EN.md` in the video's folder and commit it.
+- Exception: the English-language solar-system series (planet-drop-series, from the Sun episode on) gets an ENGLISH-ONLY upload package (same six parts and the exact-100-character title rule), saved as `YOUTUBE_UPLOAD_SHEET_EN.md`.
 
 ## Cartoon series endings (permanent rules, apply automatically; never ask again)
 - Every episode: finish the educational explanation, then a memorable final joke or funny reaction, then the standard animated end card.
