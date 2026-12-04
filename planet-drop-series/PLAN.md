@@ -88,3 +88,11 @@ Plan only; nothing produced. Assumed English like the solar-system series (tell 
 Honesty rules for this series: "keep travelling" is imaginary, label speeds and travel times as calculations; say clearly what is measured (nearby stars, our galaxy, the CMB), what is mapped (large structure) and what is hypothesis (Oort cloud, anything beyond the observable universe). The edge of the observable universe is not the edge of the universe.
 
 Order of production: tell me which series to start with; the planet series starts at the Sun, this one starts at Earth.
+
+## Series 2 visual direction (user decision): the cockpit
+- Language: English (confirmed).
+- The viewer sits inside a spaceship cockpit, the travelling vessel for the whole series. The cockpit has NO roof: a dashboard, seats, side consoles and a floor in the foreground, and the whole sky above and around it open, so the outside (planets, stars, galaxies) is seen clearly overhead and ahead.
+- Screens in the cockpit carry the information: a main distance gauge (log scale), speed and travel-time readout, a map screen showing our position, and a "target" screen for each leg (name, distance, key measured numbers, labelled as measured / mapped / hypothesis). Numbers only from the sourced list; no source text on screen.
+- Build: a fixed 3D cockpit model in the foreground (dark glowing style, emissive screen panels rendered as canvas textures), with the outside world rendered behind and above it; the camera has a slight sway and a small "engine rumble" shake. Reuse the Jupiter engine (glow shaders, particles, bloom), add a cockpit mesh and screen textures.
+- Each episode keeps the cockpit identical (same layout, same colours) so the series is recognisable; only the outside view and the screen contents change. A pilot silhouette or hands on the controls are optional (decide when production starts).
+- The same cockpit could also be reused as an intro frame for the planet series if you want, but that is not planned unless you ask.
