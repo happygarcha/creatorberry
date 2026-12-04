@@ -167,27 +167,27 @@ function captions(t) {
     for (const { w, wd } of ln) { const cur = t >= w[1] && t < w[2] + 0.02; if (cur) rr(x - 8, y - size * 0.82, wd + 16, size * 1.06, 12, YE); text(w[0], x + wd / 2, y, f, cur ? '#0a0f1a' : '#ffffff', { align: 'center', stroke: cur ? null : 'rgba(2,4,12,0.92)', lw: 14 }); x += wd + sp; } });
   c.restore();
 }
-function topBar(t) { c.save(); c.beginPath(); c.arc(96, 112, 36, 0, Math.PI * 2); c.clip(); c.drawImage(LOGO, 60, 76, 72, 72); c.restore(); c.beginPath(); c.arc(96, 112, 38, 0, Math.PI * 2); c.lineWidth = 3; c.strokeStyle = '#59c8ff'; c.stroke(); text('ZAPZAPPER', 150, 124, font(700, 32, SANS), '#eaf6ff', { ls: 3 }); text('JUPITER · एक तरफ़ा सफ़र', 1010, 122, font(500, 24, MONO), '#8fb4cc', { align: 'right', ls: 1 }); }
+function topBar(t) { c.save(); c.beginPath(); c.arc(96, 112, 36, 0, Math.PI * 2); c.clip(); c.drawImage(LOGO, 60, 76, 72, 72); c.restore(); c.beginPath(); c.arc(96, 112, 38, 0, Math.PI * 2); c.lineWidth = 3; c.strokeStyle = '#59c8ff'; c.stroke(); text('ZAPZAPPER', 150, 124, font(700, 32, SANS), '#eaf6ff', { ls: 3 }); text('JUPITER · वन-वे ट्रिप', 1010, 122, font(500, 24, MONO), '#8fb4cc', { align: 'right', ls: 1 }); }
 
 
 // ---------- layer table (schematic depth; numbers only where measured or modelled, and said so) ----------
 const PL = 'rgba(4,8,20,0.80)', EDGE = 'rgba(89,200,255,0.85)', TX = '#eaf6ff', DIM = '#8fb4cc', CY = '#59c8ff', OR = '#ffa05c';
 const LINFO = [
-  { y0: 1e9, y1: 0, n: 'अंतरिक्ष → वायुमंडल', p: '', t: '', note: '' },
-  { y0: 0, y1: -80, n: 'ऊपरी धुंध', p: '0.1 बार', t: '−161 °C', note: '' },
-  { y0: -80, y1: -200, n: 'अमोनिया बर्फ़ के बादल', p: '1 बार (बादलों की चोटी)', t: '−108 °C', note: 'हवाएँ 539 km/h तक' },
-  { y0: -200, y1: -320, n: 'अमोनियम हाइड्रोसल्फ़ाइड बादल', p: '', t: '', note: '' },
-  { y0: -320, y1: -440, n: 'पानी के बादल', p: '', t: '', note: 'तीनों परतें ≈ 71 km' },
-  { y0: -440, y1: -900, n: 'गहरा वायुमंडल', p: '≈ 22 बार (गैलीलियो)', t: '≈ 150 °C', note: 'यहीं गैलीलियो का संकेत बंद' },
-  { y0: -900, y1: -1500, n: 'घना तरल हाइड्रोजन', p: '', t: '', note: 'कोई साफ़ सतह नहीं' },
-  { y0: -1500, y1: -2300, n: 'तरल धात्विक हाइड्रोजन', p: '', t: '', note: 'बिजली की धाराएँ → चुंबकीय क्षेत्र' },
-  { y0: -2300, y1: -3001, n: 'धुंधला कोर', p: '≈ 4 से 4.5 करोड़ बार (अनुमान)', t: '≈ 20 से 30 हज़ार K (अनुमान)', note: 'ठोस नहीं, घुला हुआ' }];
+  { y0: 1e9, y1: 0, n: 'स्पेस → एटमॉस्फियर', p: '', t: '', note: '' },
+  { y0: 0, y1: -80, n: 'अपर हेज़ लेयर', p: '0.1 बार', t: '−161 °C', note: '' },
+  { y0: -80, y1: -200, n: 'अमोनिया आइस क्लाउड्स', p: '1 बार (क्लाउड टॉप)', t: '−108 °C', note: 'विंड 539 km/h तक' },
+  { y0: -200, y1: -320, n: 'अमोनियम हाइड्रोसल्फ़ाइड क्लाउड्स', p: '', t: '', note: '' },
+  { y0: -320, y1: -440, n: 'वॉटर क्लाउड्स', p: '', t: '', note: 'तीनों लेयर ≈ 71 km' },
+  { y0: -440, y1: -900, n: 'डीप एटमॉस्फियर', p: '≈ 22 बार (गैलीलियो)', t: '≈ 150 °C', note: 'यहीं गैलीलियो का सिग्नल बंद' },
+  { y0: -900, y1: -1500, n: 'डेंस लिक्विड हाइड्रोजन', p: '', t: '', note: 'कोई साफ़ सरफेस नहीं' },
+  { y0: -1500, y1: -2300, n: 'लिक्विड मेटैलिक हाइड्रोजन', p: '', t: '', note: 'बिजली की करंट → मैग्नेटिक फ़ील्ड' },
+  { y0: -2300, y1: -3001, n: 'धुंधला कोर', p: '≈ 4 से 4.5 करोड़ बार (एस्टिमेट)', t: '≈ 20 से 30 हज़ार K (एस्टिमेट)', note: 'सॉलिड नहीं, घुला हुआ' }];
 const layerAt = y => LINFO.find(L => y <= L.y0 && y > L.y1) || LINFO[LINFO.length - 1];
 function hud(t) {
   const a = seg(t, VO.j6 - 0.2, VO.j6 + 0.4) * (1 - seg(t, VO.j16 - 0.3, VO.j16 + 0.2)); if (a <= 0 || t < VO.j6) return; const L = layerAt(figY(t)); c.save(); c.globalAlpha = a;
   rr(50, 180, 700, 250, 20, PL, EDGE, 3); text(L.n, 80, 252, font(800, 48), TX);
-  if (L.p) text('दबाव', 80, 316, font(500, 26, MONO), DIM, { ls: 1 }), text(L.p, 190, 318, font(700, 34), CY);
-  if (L.t) text('ताप', 80, 366, font(500, 26, MONO), DIM, { ls: 1 }), text(L.t, 190, 368, font(700, 34), L.t.includes('अनुमान') ? OR : TX);
+  if (L.p) text('प्रेशर', 80, 316, font(500, 26, MONO), DIM, { ls: 1 }), text(L.p, 190, 318, font(700, 34), CY);
+  if (L.t) text('टेम्परेचर', 80, 366, font(500, 26, MONO), DIM, { ls: 1 }), text(L.t, 190, 368, font(700, 34), L.t.includes('एस्टिमेट') ? OR : TX);
   if (L.note) text(L.note, 80, 412, font(600, 28), DIM); c.restore();
 }
 function gauge(t) {
@@ -195,25 +195,25 @@ function gauge(t) {
   const X = 990, Y0 = 250, Y1 = 1250, f = y => Y0 + (Y1 - Y0) * (0 - y) / 3000;
   BOUND.forEach((b, i) => { const y1 = i + 1 < BOUND.length ? BOUND[i + 1] : -3000, col = colorAt(b - 6).map(v => Math.round(v * 255)); c.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},0.55)`; c.fillRect(X - 12, f(b), 24, f(y1) - f(b)); c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 1.5; c.strokeRect(X - 12, f(b), 24, f(y1) - f(b)); });
   const y = clamp(figY(t), -3000, 0); c.fillStyle = '#ffffff'; c.shadowColor = '#59c8ff'; c.shadowBlur = 16; c.beginPath(); c.arc(X, f(y), 12, 0, Math.PI * 2); c.fill(); c.shadowBlur = 0;
-  text('पैमाना योजनाबद्ध', X + 14, Y1 + 40, font(500, 22), DIM, { align: 'right' }); c.restore();
+  text('स्केल: सिर्फ़ स्कीमैटिक', X + 14, Y1 + 40, font(500, 22), DIM, { align: 'right' }); c.restore();
 }
 function shieldLabel(t) {
   const a = seg(t, VO.j6 + 1.5, VO.j6 + 2.5) * (1 - seg(t, VO.j16 - 0.3, VO.j16 + 0.2)); if (a <= 0) return; const p = proj3(V3(0, figY(t), -12)); c.save(); c.globalAlpha = a;
   c.strokeStyle = CY; c.lineWidth = 2; c.beginPath(); c.moveTo(p[0] + 70, p[1] - 70); c.lineTo(p[0] + 120, p[1] - 120); c.lineTo(p[0] + 330, p[1] - 120); c.stroke();
-  text('काल्पनिक कवच', p[0] + 130, p[1] - 130, font(700, 30), CY, { stroke: 'rgba(2,4,12,0.9)', lw: 8 }); c.restore();
+  text('इमैजिन्ड शील्ड', p[0] + 130, p[1] - 130, font(700, 30), CY, { stroke: 'rgba(2,4,12,0.9)', lw: 8 }); c.restore();
 }
 function title(t) {
   const a = seg(t, 0.5, 1.0) * (1 - seg(t, VO.j2 - 0.4, VO.j2)); if (a <= 0) return; c.save(); c.globalAlpha = a; rr(60, 190, 960, 240, 22, PL, EDGE, 3); text('जुपिटर में', 100, 330, font(800, 110), TX); text('गिरे तो?', 100, 410, font(800, 80), OR); c.restore();
 }
 function noteBar(t) {
-  const items = [[VO.j3, VO.j4, 'रेडिएशन: यूरोपा पर भी कुछ घंटों में जानलेवा (ESA)'], [VO.j4, VO.j5, 'गिरने की गति ≈ 59.5 km/s (भागने की गति)'], [VO.j5, VO.j6 + 1, 'गैलीलियो: 228 g · ≈ 16,000 °C शॉक वेव']];
+  const items = [[VO.j3, VO.j4, 'रेडिएशन: यूरोपा पर भी कुछ घंटों में जानलेवा (ESA)'], [VO.j4, VO.j5, 'स्पीड ≈ 59.5 km/s (एस्केप वेलोसिटी)'], [VO.j5, VO.j6 + 1, 'गैलीलियो: 228 g · ≈ 16,000 °C शॉक वेव']];
   for (const [a, b, s] of items) { const k = seg(t, a, a + 0.4) * (1 - seg(t, b - 0.3, b)); if (k > 0) { c.save(); c.globalAlpha = k; rr(50, 190, 980, 100, 18, PL, OR, 3); text(s, 80, 256, font(700, 40), TX); c.restore(); } }
 }
 function pullback(t) {
   const a = seg(t, VO.j16 + 0.8, VO.j16 + 1.6); if (a <= 0) return; c.save(); c.globalAlpha = a;
-  const labs = [['धुंध + बादल', 0.975], ['गहरा वायुमंडल', 0.875], ['तरल हाइड्रोजन', 0.71], ['धात्विक हाइड्रोजन', 0.44], ['धुंधला कोर', 0.13]];
+  const labs = [['हेज़ + क्लाउड्स', 0.975], ['डीप एटमॉस्फियर', 0.875], ['लिक्विड हाइड्रोजन', 0.71], ['मेटैलिक हाइड्रोजन', 0.44], ['धुंधला कोर', 0.13]];
   labs.forEach(([n, f], i) => { const p = proj3(V3(0, -9000 + CUTR * f, 1)); popIn(seg(t, VO.j16 + 1.2 + i * 0.4, VO.j16 + 1.7 + i * 0.4), p[0] + 40, p[1], () => { c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[0] + 60, p[1]); c.stroke(); text(n, p[0] + 70, p[1] + 11, font(700, 34), '#ffffff', { stroke: 'rgba(2,4,12,0.9)', lw: 9 }); }); });
-  text('पैमाना योजनाबद्ध · असली मोटाई अलग', 540, 1340, font(500, 26), DIM, { align: 'center' }); c.restore();
+  text('स्कीमैटिक स्केल · असली थिकनेस अलग', 540, 1340, font(500, 26), DIM, { align: 'center' }); c.restore();
 }
 function ctaCard(t) {
   const a = seg(t, VO.c1 - 0.3, VO.c1 + 0.3); if (a <= 0) return; c.save(); c.globalAlpha = a; c.fillStyle = '#02030a'; c.fillRect(0, 0, PX, PY); const u = t - VO.c1, R = 190 * (1 + 0.03 * Math.sin(u * 5));
