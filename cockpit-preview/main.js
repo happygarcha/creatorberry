@@ -50,10 +50,10 @@ for (const s of [-1, 1]) { bx(0.05, 0.03, 8.8, s * 1.9, 0.01, -0.6, TRIMC); bx(0
 bx(3.8, 0.9, 1.4, 0, 0.55, -3.0, HULL); bx(3.4, 0.05, 0.05, 0, 1.02, -2.28, TRIMC);
 for (const s of [-1, 1]) { const w = bx(2.1, 0.8, 1.2, s * 2.6, 0.45, -2.7, HULL, [0, -s * 0.6, 0]); bx(1.9, 0.05, 0.05, s * 2.25, 0.88, -2.1, TRIMC, [0, -s * 0.6, 0]); }
 bx(7.0, 1.4, 0.5, 0, 0.7, -3.9, HULL2);
-const cs = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 2.06), mk(centerTx)); cs.position.set(0, 1.45, -2.75); cs.rotation.x = -0.38; scene.add(cs);
+const cs = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 2.06), mk(centerTx)); cs.position.set(0, 1.82, -2.75); cs.rotation.x = -0.38; scene.add(cs);
 for (const [s, tx] of [[-1, leftTx], [1, rightTx]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.6), mk(tx)); m.position.set(s * 2.55, 1.3, -2.35); m.rotation.set(-0.38, -s * 0.6, 0, 'YXZ'); scene.add(m); }
 // screen bezels
-for (const [w, h, x, y, z, ry] of [[3.42, 2.16, 0, 1.45, -2.77, 0], [2.0, 1.7, -2.55, 1.3, -2.37, 0.6], [2.0, 1.7, 2.55, 1.3, -2.37, -0.6]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ color: 0x0a0e15, metalness: 0.9, roughness: 0.4 })); m.position.set(x, y, z); m.rotation.set(-0.38, ry, 0, 'YXZ'); scene.add(m); m.renderOrder = -1; }
+for (const [w, h, x, y, z, ry] of [[3.42, 2.16, 0, 1.82, -2.77, 0], [2.0, 1.7, -2.55, 1.3, -2.37, 0.6], [2.0, 1.7, 2.55, 1.3, -2.37, -0.6]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ color: 0x0a0e15, metalness: 0.9, roughness: 0.4 })); m.position.set(x, y, z); m.rotation.set(-0.38, ry, 0, 'YXZ'); scene.add(m); m.renderOrder = -1; }
 // A-pillars and an open arch frame (no glass, no roof)
 for (const s of [-1, 1]) { bx(0.16, 4.6, 0.2, s * 3.25, 2.1, -2.6, HULL, [0.0, 0, s * 0.18]); bx(0.07, 4.4, 0.06, s * 3.12, 2.1, -2.45, TRIMC, [0, 0, s * 0.18]); bx(0.14, 3.4, 0.18, s * 3.4, 1.5, 0.4, HULL, [0, 0, s * 0.1]); }
 
