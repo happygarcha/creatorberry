@@ -1,7 +1,7 @@
 ## Video uploads (permanent rule, apply to every finished video; never ask again)
 - Deliver the FULL PACKAGE AT ONCE in a single reply, without being asked: the final video file, exactly ONE primary thumbnail (not a set of options), and the paste-ready text written out in the reply so it can be copied. Do not split these across messages.
 - The paste-ready text is always BILINGUAL (Hindi | English) in this order and layout (see jupiter-fall/YOUTUBE_UPLOAD_SHEET_HI_EN.md as the model):
-  1. Title: Hindi title | English title (+ one emoji), use the room: 85 to 100 characters (YouTube's hard limit is 100), with the strongest keywords first; count the characters (emoji counts as 2) before delivering and state the count.
+  1. Title: Hindi title | English title (+ one emoji) followed by the 5 highest-usage hashtags INSIDE the title itself (for example #Shorts #Space #Science #Jupiter #Facts); the whole title including the hashtags, use the room: 85 to 100 characters (YouTube's hard limit is 100), with the strongest keywords first; count the characters (emoji counts as 2) before delivering and state the count.
   2. Description: Hindi paragraph(s), then English paragraph(s), the honesty note (estimates, schematic, imagined parts), a bilingual like / share / subscribe line, and the sources list.
   3. Hashtags: at least 5, chosen from tags with high usage (for example #Shorts #Space #Science #Facts #Universe #Education #DidYouKnow, plus the topic tag such as #Jupiter and one Hindi tag); put the three best first because YouTube shows only the first three above the title.
   4. Category: the YouTube category to select (usually Science & Technology, or Education), stated explicitly.
