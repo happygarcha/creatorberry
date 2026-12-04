@@ -1,7 +1,7 @@
 # YouTube upload sheet (Hindi | English): Jupiter fall (Shorts, 9:16, 179.9 s)
 
 ## Title
-जुपिटर में गिरे तो? | What If You Fell Into Jupiter? 🪐 #Shorts #Space #Science #Jupiter #Facts
+जुपिटर में गिरे तो क्या? | What If You Fell Into Jupiter? 🪐 #Shorts #Space #Science #Jupiter #Facts
 
 ## Description
 🇮🇳 अगर कोई इंसान जुपिटर में गिरे, तो हर लेयर पर उसके साथ क्या होगा? रेडिएशन बेल्ट से लेकर क्लाउड्स, डीप एटमॉस्फियर, लिक्विड और मेटैलिक हाइड्रोजन, और आख़िर में कोर तक, लेयर-बाय-लेयर एक इमैजिन्ड वन-वे ट्रिप।
