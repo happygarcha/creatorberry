@@ -96,3 +96,9 @@ Order of production: tell me which series to start with; the planet series start
 - Build: a fixed 3D cockpit model in the foreground (dark glowing style, emissive screen panels rendered as canvas textures), with the outside world rendered behind and above it; the camera has a slight sway and a small "engine rumble" shake. Reuse the Jupiter engine (glow shaders, particles, bloom), add a cockpit mesh and screen textures.
 - Each episode keeps the cockpit identical (same layout, same colours) so the series is recognisable; only the outside view and the screen contents change. A pilot silhouette or hands on the controls are optional (decide when production starts).
 - The same cockpit could also be reused as an intro frame for the planet series if you want, but that is not planned unless you ask.
+
+## Decision (user): Series 2 uses the roofless cockpit WITH a scale-zoom screen (option 1)
+- The centre screen is the zoom instrument, in the grammar of the library's Microscope style (itself a nod to Powers of Ten): a scale bar that shortens and jumps in a 1-2-5 sequence, a rolling "field of view" readout (how wide the window outside is, in km / AU / light-years), and the current distance. The numbers are computed from the leg's distance (scale = distance), and the screen says "calculated".
+- Outside the open cockpit, the view pulls back a notch on each jump; focus gives a short "breath" (slight blur) when the scale changes, and a quick focal sweep when we arrive at a leg's target.
+- Ten legs stay as planned (Earth/Moon, inner solar system, outer solar system, heliopause/Oort, nearest stars, Milky Way, Local Group, clusters, cosmic web, observable universe). Every leg ends with the scale bar at its new magnitude, so the series reads as one continuous zoom-out.
+- Facts file per leg (claim, source, status measured / mapped / hypothesis) before scripting, same as the planet series. Nothing is produced until the user says "start".
