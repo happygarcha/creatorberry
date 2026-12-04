@@ -1,5 +1,7 @@
 # "Dropped into every planet" series: plan and research (no videos made yet)
 
+**Language decision (user): every solar-system episode from the Sun onwards is in English** (English narration, English captions and on-screen labels, English upload package). Hindi did not work for this series. The Jupiter episode stays Hindi/Hinglish. Nothing is produced until the user says "start".
+
 Format (same as the Jupiter episode, "जुपिटर में गिरे तो?"): 9:16 Short, Hinglish narration (common English words like temperature, pressure, depth, layer), dark glowing 3D style, layer-by-layer HUD with only sourced numbers, on-screen "estimate" labels where values are model-dependent, LIKE / SHARE / SUBSCRIBE end card, full upload package (title, description with sources, hashtags, hidden tags, pinned comment, one thumbnail). Runtime up to 180 s. "More informative" = 9 to 10 beats of facts per video instead of 8, each beat carrying one measured number plus one "what would you feel / see" line, and one mission-data beat ("what we actually measured").
 
 ## Episode list (order: from the middle of the solar system outwards)
@@ -59,3 +61,9 @@ Run one at a time, only when the user says "continue with <episode>".
 - Mankovich and Fuller 2021 (Saturn ring seismology); Fortney et al. 2023 "Saturn's Interior After the Cassini Grand Finale"
 - UC Berkeley 2024 (Militzer) ice giant layers; Argonne APS superionic ice highlight
 - NASA Neptune facts page; Britannica Neptune data
+
+## Sun research notes added (NASA Science "Sun facts" page, fetched today)
+- Sun = 99.8% of the solar system's mass; more than 330,000 Earths of mass; 1.3 million Earths would fit inside; about 150 million km from Earth.
+- Core: about 15 million °C (27 million °F), hot enough for fusion. Radiative zone: light takes about 170,000 years to get from the core to the top of the convection zone (NASA). Convection zone: below 2 million °C, big bubbles of hot plasma rise. Photosphere (the "surface"): about 5,500 °C; the Sun has no solid surface, it is a ball of plasma. Above it: chromosphere, transition zone, corona; the corona is hotter than the layers below it, an unsolved puzzle (NASA).
+- Parker Solar Probe: first spacecraft to fly through the corona (2021); about 700,000 km/h (430,000 mph) at closest approach (NASA).
+- NSSDC numbers: escape speed 617.6 km/s; central temperature 1.571e7 K; central pressure 2.477e11 bar; effective temperature 5,772 K.
