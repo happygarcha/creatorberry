@@ -23,8 +23,11 @@ Sources / स्रोत:
 - Militzer et al. 2022, Planetary Science Journal (dilute core)
 - Mission Juno (SwRI): interior
 
+## Category
+Science & Technology
+
 ## Hashtags
-#Jupiter #जुपिटर #Space #Shorts #Science #ZapZapper
+#Shorts #Space #Science #Jupiter #Facts #Universe #जुपिटर
 
 ## Hidden tags
 jupiter, जुपिटर, jupiter fall, falling into jupiter, what if you fall into jupiter, जुपिटर में गिरे तो, jupiter core, jupiter layers, jupiter atmosphere, gas giant, metallic hydrogen, galileo probe, juno mission, space facts, space facts hindi, अंतरिक्ष, solar system, planet explained, 3d space explainer, science in hindi, hindi science video, zapzapper

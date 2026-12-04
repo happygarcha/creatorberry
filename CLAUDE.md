@@ -1,6 +1,13 @@
-## Video uploads
-- For every finished video, deliver the FULL PACKAGE AT ONCE in a single reply, without being asked: the final video file, exactly ONE primary thumbnail (not a set of options),
-  and the paste-ready title, description, hashtags, hidden tags and pinned comment, all written out in the reply so they can be copied. Do not split these across messages.
+## Video uploads (permanent rule, apply to every finished video; never ask again)
+- Deliver the FULL PACKAGE AT ONCE in a single reply, without being asked: the final video file, exactly ONE primary thumbnail (not a set of options), and the paste-ready text written out in the reply so it can be copied. Do not split these across messages.
+- The paste-ready text is always BILINGUAL (Hindi | English) in this order and layout (see jupiter-fall/YOUTUBE_UPLOAD_SHEET_HI_EN.md as the model):
+  1. Title: Hindi title | English title (+ one emoji), under 100 characters.
+  2. Description: Hindi paragraph(s), then English paragraph(s), the honesty note (estimates, schematic, imagined parts), a bilingual like / share / subscribe line, and the sources list.
+  3. Hashtags: at least 5, chosen from tags with high usage (for example #Shorts #Space #Science #Facts #Universe #Education #DidYouKnow, plus the topic tag such as #Jupiter and one Hindi tag); put the three best first because YouTube shows only the first three above the title.
+  4. Category: the YouTube category to select (usually Science & Technology, or Education), stated explicitly.
+  5. Hidden tags: comma-separated, English and Hindi (Devanagari) search terms, under 500 characters.
+  6. Pinned comment: Hindi line, then English line, with a question that invites comments and the like / share / subscribe ask.
+- Also save the same text as `YOUTUBE_UPLOAD_SHEET_HI_EN.md` in the video's folder and commit it.
 
 ## Cartoon series endings (permanent rules, apply automatically; never ask again)
 - Every episode: finish the educational explanation, then a memorable final joke or funny reaction, then the standard animated end card.
