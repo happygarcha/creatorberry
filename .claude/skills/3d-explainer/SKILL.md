@@ -15,8 +15,8 @@ Blender-built 3D news explainer (Professor of Claude ISRO / Cyclone Arnab style)
 6. Mix voice with small SFX: whoosh on every cut, low rumble under launches, wind under storms.
 
 ## Rules
-- Build every shot with Python (`bpy`) and render headless: `blender -b scene.blend -P build.py -- ...` with EEVEE. No stock footage or image generators.
+- Build every shot with Python (`bpy`) and render headless with EEVEE. This machine has no GPU or display, so wrap Blender in a virtual display: `xvfb-run -a blender -b scene.blend -P build.py -- ...` (verified working with Blender 4.0 + Mesa). No stock footage or image generators.
 - Time every word with forced alignment: `python3 scripts/align_words.py audio.mp3 script.txt align.json` (torchaudio MMS_FA; one script line per row; use `--window START END` to re-align a squeezed line). Every pop, cut and caption is driven from align.json. Never guess timings. Time every cut, number and caption.
-- India maps: use the official Natural Earth India point-of-view boundary (`ne_10m_admin_0_countries_ind`). Never draw the outline by hand.
+- India maps: use the official Natural Earth India point-of-view boundary (`ne_10m_admin_0_countries_ind`, already downloaded to `.claude/skills/_shared/assets/ne_10m_admin_0_countries_ind.geojson`; the India feature has NAME == 'India'). Never draw the outline by hand.
 - Show one still of every shot before the full render; ask before overwriting files.
 - Render 1080x1920 MP4 with the user's voice, plus a 720p copy under 20 MB (`bash scripts/whatsapp_copy.sh`).

@@ -14,3 +14,6 @@ Each skill carries its own `scripts/` copy of the helpers it uses. Sources live 
 | `roblox-town/scripts/clean_voice.py` | Shorten pauses, <= 8% speed-up, -16 LUFS |
 
 Machine needs: ffmpeg, Node (Playwright + Chromium), Python 3. Demucs / MediaPipe / rembg / Blender / Remotion are installed by the skills that need them.
+
+## Environment
+`bash .claude/skills/_shared/setup.sh` rebuilds everything in a fresh container (ffmpeg, Blender + xvfb, torch/torchaudio, whisper large-v3, demucs, rembg, MediaPipe models, India boundary data, 30 Google Font families). The container is ephemeral, so run it at the start of a new session. Blender needs `xvfb-run -a blender -b ...`. Rockwell/Optima are proprietary: Roboto Slab / Marcellus stand in. Remotion and three.js are installed per project with npm.
