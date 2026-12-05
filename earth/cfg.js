@@ -1,1 +1,1 @@
-window.CFG={frames:'t'};
+window.CFG={frames:'frames'};
