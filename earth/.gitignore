@@ -1,0 +1,9 @@
+frames/
+t/
+tt/
+d/
+stills/
+*.wav
+*.mp4
+*.log
+nohup.out
