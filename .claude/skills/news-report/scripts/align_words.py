@@ -14,8 +14,9 @@ if '--window' in sys.argv:
 bundle = torchaudio.pipelines.MMS_FA
 dev = 'cuda' if torch.cuda.is_available() else 'cpu'
 model = bundle.get_model().to(dev); D = bundle.get_dict(); SR = bundle.sample_rate
-wav, sr = torchaudio.load(audio); wav = wav.mean(0, keepdim=True)
-if sr != SR: wav = torchaudio.functional.resample(wav, sr, SR)
+import subprocess, numpy as np
+raw = subprocess.run(['ffmpeg','-v','error','-i',audio,'-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout
+wav = torch.from_numpy(np.frombuffer(raw, dtype=np.float32).copy()).unsqueeze(0)  # ffmpeg decode: no torchcodec needed
 off = 0.0
 if win: off = win[0]; wav = wav[:, int(win[0]*SR):int(win[1]*SR)]
 lines = [l.strip() for l in open(script, encoding='utf-8') if l.strip()]
