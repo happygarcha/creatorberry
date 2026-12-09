@@ -1,0 +1,72 @@
+[
+ {
+  "id": "m1",
+  "text": "Mars: the planet people dream of living on. Fall in from space, and you arrive at only five kilometres a second, less than half of Earth's speed, because Mars is about half our size.",
+  "pause": 0.5
+ },
+ {
+  "id": "m1b",
+  "text": "A day on Mars lasts twenty four hours and forty minutes, almost like ours, but its year lasts six hundred eighty seven Earth days.",
+  "pause": 0.5
+ },
+ {
+  "id": "m2",
+  "text": "The air is ninety five percent carbon dioxide, and more than a hundred times thinner than ours. It is so thin that liquid water cannot last on the surface, yet dust storms can still cover much of the planet.",
+  "pause": 0.5
+ },
+ {
+  "id": "m3",
+  "text": "High above, tiny Phobos races past, only six thousand kilometres up, circling Mars in about seven and a half hours. It is spiralling closer by two centimetres a year, and in around fifty million years it will be torn apart.",
+  "pause": 0.5
+ },
+ {
+  "id": "m4",
+  "text": "Now the surface. It averages about minus sixty degrees Celsius, climbing to twenty on a warm day and plunging to minus one hundred fifty three. And gravity is only thirty eight percent of Earth's, so a hundred kilogram person would weigh just thirty eight.",
+  "pause": 0.5
+ },
+ {
+  "id": "m5",
+  "text": "Look around. Olympus Mons is the tallest volcano known, about twenty one kilometres high, nearly two and a half times Everest. And the canyon Valles Marineris stretches almost four thousand kilometres, and is up to nine kilometres deep.",
+  "pause": 0.5
+ },
+ {
+  "id": "m6",
+  "text": "Robots are exploring right now. In 2021, NASA's Perseverance landed in Jezero Crater. Its helicopter Ingenuity made the first powered flight on another planet, and flew seventy two times. And its MOXIE experiment made oxygen out of the carbon dioxide air.",
+  "pause": 0.5
+ },
+ {
+  "id": "m7",
+  "text": "No human could survive down here without a suit, so ours is imagined. The full shaft to the centre is about three thousand three hundred ninety kilometres.",
+  "pause": 0.5
+ },
+ {
+  "id": "m8",
+  "text": "The crust under NASA's InSight lander is only about twenty five to forty kilometres thick. InSight recorded more than thirteen hundred marsquakes, the biggest around magnitude five, and one was even caused by a meteoroid impact.",
+  "pause": 0.5
+ },
+ {
+  "id": "m9",
+  "text": "Below lies the mantle, with a cold, rigid lid about five hundred kilometres thick. Mars has no global magnetic field today, but patches of its southern crust are strongly magnetised, a clue that it once had one.",
+  "pause": 0.5
+ },
+ {
+  "id": "m10",
+  "text": "Then the core, and a big surprise: InSight found it is liquid, with a radius of about eighteen hundred kilometres, more than half the radius of Mars. Later studies suggest it may be a little smaller. One 2025 study even suggests a small solid inner core, but that is a single result.",
+  "pause": 0.5
+ },
+ {
+  "id": "m11",
+  "text": "How do we know? InSight's seismometer listened to the quakes. Their waves bend and bounce inside the planet, like a giant ultrasound.",
+  "pause": 0.7
+ },
+ {
+  "id": "m12",
+  "text": "So pack light, you will weigh almost two thirds less. But do not forget the air!",
+  "pause": 1.0
+ },
+ {
+  "id": "c1",
+  "text": "Like, share and subscribe for the next planet!",
+  "pause": 0
+ }
+]
