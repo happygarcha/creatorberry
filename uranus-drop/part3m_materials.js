@@ -2,8 +2,8 @@
 const NOISE = `float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}`;
 const PV = `uniform float uT; uniform float uWind; uniform float uSz; uniform float uFar; uniform float uK; attribute float aSize; attribute float aAlpha; attribute vec3 aCol; varying vec3 vC; varying float vA;
-void main(){ vec3 p = position; if (uWind>0.5){ float yy=p.y; float atm = step(-1050.0, yy); float w = atm*(8.0 + 70.0*smoothstep(-1050.0, 0.0, yy)); p.x = mod(p.x + uT*w + 280.0, 560.0) - 280.0;
-    float man = step(yy, -1050.0)*step(-1450.0, yy); float cor = step(yy, -1450.0);
+void main(){ vec3 p = position; if (uWind>0.5){ float yy=p.y; float atm = step(-1100.0, yy); float w = atm*(8.0 + 70.0*smoothstep(-1100.0, 0.0, yy)); p.x = mod(p.x + uT*w + 280.0, 560.0) - 280.0;
+    float man = step(yy, -1100.0)*step(-2400.0, yy); float cor = step(yy, -2400.0);
     p.z += atm*sin(uT*0.4+yy*0.05)*8.0 + cor*26.0*cos(uT*0.5+yy*0.013+p.x*0.01); p.x += cor*20.0*sin(uT*0.4+yy*0.017+p.z*0.012); p.y += man*22.0*sin(uT*0.6+p.x*0.02+p.z*0.025) + atm*4.0*sin(uT*0.5 + p.x*0.03); }
   vec4 mv = modelViewMatrix*vec4(p,1.0); float d=-mv.z; gl_Position = projectionMatrix*mv; gl_PointSize = clamp(aSize*uSz/max(d,1.0), 1.0, 380.0);
   float nf = uFar>0.5 ? 1.0 : smoothstep(40.0,230.0,d)*(1.0-smoothstep(1800.0,3400.0,d)); vC = aCol; vA = aAlpha*nf*uK; }`;
@@ -44,17 +44,15 @@ const SUNM = new THREE.ShaderMaterial({ vertexShader: `varying vec3 vP; varying 
 // ---- Saturn: banded gas giant globe + ring disc ----
 const SATM = new THREE.ShaderMaterial({ vertexShader: `varying vec3 vP; varying vec3 vN; varying vec3 vV; void main(){ vP=position; vN=normalize(normalMatrix*normal); vec4 mv=modelViewMatrix*vec4(position,1.0); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`,
   fragmentShader: `uniform float uT; uniform float uA; varying vec3 vP; varying vec3 vN; varying vec3 vV; ${NOISE}
-  void main(){ vec3 n=normalize(vP); float lon=atan(n.z,n.x), lat=asin(n.y); vec2 q=vec2((lon - uT*0.02)*2.0, lat*3.0); q.x += 0.5*vn(q*vec2(1.0,6.0)+uT*0.03);
-    float band = 0.5+0.5*sin(lat*26.0 + vn(vec2(lon*2.0,lat*8.0))*2.0); float sh = vn(vec2(q.x*3.0, lat*40.0))*0.35;
-    vec3 c = mix(vec3(0.93,0.80,0.52), vec3(0.78,0.60,0.34), band); c = mix(c, vec3(1.0,0.93,0.72), sh); c = mix(c, vec3(0.55,0.42,0.28), smoothstep(0.95,1.4,lat)*0.5);
-    float hx = smoothstep(1.2,1.35,lat); c = mix(c, vec3(0.38,0.34,0.30), hx*(0.5+0.5*sin(lon*6.0)*0.5));
-    vec3 N=normalize(vN); vec3 L=normalize(vec3(-0.8,0.3,0.6)); float lit = 0.08 + 0.98*smoothstep(-0.1,0.55,dot(N,L)); float rim=pow(1.0-abs(dot(N,normalize(vV))),3.0);
-    vec3 col = c*lit + vec3(1.0,0.85,0.55)*rim*0.7*(0.25+0.75*smoothstep(-0.3,0.4,dot(N,L))); gl_FragColor=vec4(col,uA); }`,
+  void main(){ vec3 n=normalize(vP); float lon=atan(n.z,n.x), lat=asin(n.y); float band = 0.5+0.5*sin(lat*9.0 + vn(vec2(lon*2.0,lat*5.0))*1.2);
+    vec3 c = mix(vec3(0.55,0.85,0.88), vec3(0.62,0.92,0.93), band); c = mix(c, vec3(0.80,0.97,0.96), smoothstep(0.8,1.5,lat)*0.7);
+    vec3 N=normalize(vN); vec3 L=normalize(vec3(-0.8,0.3,0.6)); float lit = 0.10 + 0.95*smoothstep(-0.1,0.55,dot(N,L)); float rim=pow(1.0-abs(dot(N,normalize(vV))),3.0);
+    vec3 col = c*lit + vec3(0.5,0.95,1.0)*rim*0.7*(0.25+0.75*smoothstep(-0.3,0.4,dot(N,L))); gl_FragColor=vec4(col,uA); }`,
   transparent: true, uniforms: { uT: { value: 0 }, uA: { value: 1 } } });
 const RINGM = new THREE.ShaderMaterial({ vertexShader: `varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
   fragmentShader: `uniform float uA; varying vec3 vP; ${NOISE}
-  void main(){ float r=length(vP.xy)/430.0; float t=(r-1.25)/(2.25-1.25); if(t<0.0||t>1.0) discard; float g=smoothstep(0.58,0.60,t)*(1.0-smoothstep(0.63,0.66,t)); float bands=0.55+0.45*sin(t*95.0+vn(vec2(t*40.0,1.0))*4.0); float a=(0.25+0.75*smoothstep(0.0,0.12,t))*bands*(1.0-g)*(1.0-smoothstep(0.93,1.0,t)); vec3 c=mix(vec3(0.62,0.52,0.40), vec3(0.95,0.88,0.72), bands); gl_FragColor=vec4(c, a*uA); }`,
-  transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uA: { value: 0.9 } } });
+  void main(){ float r=length(vP.xy)/430.0; float t=(r-1.5)/0.6; if(t<0.0||t>1.0) discard; float m=0.0; for(int i=0;i<13;i++){ float c=0.03+float(i)*0.0775; m=max(m, smoothstep(0.012,0.0,abs(t-c))); } float eps = smoothstep(0.02,0.0,abs(t-0.97)); vec3 col=mix(vec3(0.55,0.66,0.74), vec3(0.85,0.55,0.5), step(0.9,t)); gl_FragColor=vec4(col, clamp(m*0.85+eps*0.4,0.0,1.0)*uA); }`,
+  transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uA: { value: 0.95 } } });
 const VENM = SATM;
 function genVenusTex(W = 1024) {
   const r = mulberry(31); function layer(F) { const g = new Float32Array(F * F); for (let i = 0; i < g.length; i++) g[i] = r(); return (x, y) => { x = x * F; y = y * F; const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0, sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy), a = (i, j) => g[((j % F + F) % F) * F + ((i % F + F) % F)]; return (a(x0, y0) * (1 - sx) + a(x0 + 1, y0) * sx) * (1 - sy) + (a(x0, y0 + 1) * (1 - sx) + a(x0 + 1, y0 + 1) * sx) * sy; }; }

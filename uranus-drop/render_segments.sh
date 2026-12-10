@@ -1,11 +1,12 @@
 #!/bin/sh
-# renders the film in three independent segments (a crash only loses one), then joins them
-set -e
-H=/home/user/creatorberry/uranus-drop; export PATH=$HOME/tools/ffbin:$PATH; cd /root/lemo-opuscar
+# renders the film in short independent chunks (retry on crash), then joins them
+H=/home/user/creatorberry/uranus-drop; export PATH=$HOME/tools/ffbin:$PATH; export LEMO_ANGLE=swiftshader; cd /root/lemo-opuscar
 END=$(python3 -c "import json;print(json.load(open('$H/timeline.json'))['end'])")
-for seg in "0 60 a" "60 120 b" "120 $END c"; do set -- $seg
-  [ -f "$H/out/seg_$3.mp4" ] || node core/render/video.mjs "$H" --fps 24 --workers 3 --size 1080x1920 --q "jit=2&ss=1&from=$1&to=$2" --out "$H/out/seg_$3.mp4"
+: > "$H/out/list.txt"
+a=0; while [ $(python3 -c "print(1 if $a < $END else 0)") = 1 ]; do b=$(python3 -c "print(min($a+(10 if $a<100 else (2 if $a<110 else (1 if $a<116 else 5))),$END))")
+  f="$H/out/ck_$a.mp4"
+  if [ ! -f "$f" ]; then n=0; until node core/render/video.mjs "$H" --fps 24 --workers 1 --size 1080x1920 --q "jit=2&ss=1&from=$a&to=$b" --out "$f"; do n=$((n+1)); rm -f "$f"; [ $n -ge 40 ] && exit 1; done; fi
+  echo "file 'ck_$a.mp4'" >> "$H/out/list.txt"; a=$b
 done
-printf "file 'seg_a.mp4'\nfile 'seg_b.mp4'\nfile 'seg_c.mp4'\n" > "$H/out/list.txt"
 ffmpeg -y -loglevel error -f concat -safe 0 -i "$H/out/list.txt" -c copy "$H/out/video.mp4"
 echo "done video"
