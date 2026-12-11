@@ -1,12 +1,21 @@
 #!/bin/sh
-# renders the film in short independent chunks (retry on crash), then joins them
-H=/home/user/creatorberry/neptune-drop; export PATH=$HOME/tools/ffbin:$PATH; export LEMO_ANGLE=swiftshader; cd /root/lemo-opuscar
+# short chunks; each chunk is checked for blank frames and retried (default GL, then swiftshader)
+H=/home/user/creatorberry/neptune-drop; export PATH=$HOME/tools/ffbin:$PATH; cd /root/lemo-opuscar
 END=$(python3 -c "import json;print(json.load(open('$H/timeline.json'))['end'])")
-: > "$H/out/list.txt"
-a=0; while [ $(python3 -c "print(1 if $a < $END else 0)") = 1 ]; do b=$(python3 -c "print(min($a+(10 if $a<100 else (2 if $a<110 else (1 if $a<116 else 5))),$END))")
+: > "$H/out/list.txt"; a=0
+while [ $(python3 -c "print(1 if $a < $END else 0)") = 1 ]; do b=$(python3 -c "print(min($a+5,$END))")
   f="$H/out/ck_$a.mp4"
-  if [ ! -f "$f" ]; then n=0; until node core/render/video.mjs "$H" --fps 24 --workers 1 --size 1080x1920 --q "jit=2&ss=1&from=$a&to=$b" --out "$f"; do n=$((n+1)); rm -f "$f"; [ $n -ge 40 ] && exit 1; done; fi
-  echo "file 'ck_$a.mp4'" >> "$H/out/list.txt"; a=$b
+  if [ ! -f "$f" ]; then n=0
+    while : ; do
+      n=$((n+1)); [ $n -ge 25 ] && exit 1
+      if [ $n -gt 6 ]; then export LEMO_ANGLE=swiftshader; fi
+      node core/render/video.mjs "$H" --fps 24 --workers 1 --size 1080x1920 --q "jit=2&ss=1&from=$a&to=$b" --out "$f" >/dev/null 2>&1 || { rm -f "$f"; continue; }
+      m=$(ffmpeg -i "$f" -vf "scale=108:192,signalstats,metadata=print:key=lavfi.signalstats.YAVG" -an -f null - 2>&1 | grep YAVG | sed 's/.*=//' | awk 'BEGIN{m=99}{if($1<m)m=$1}END{print m}')
+      if [ $(python3 -c "print(1 if $m>=3 else 0)") = 1 ]; then break; fi
+      rm -f "$f"
+    done
+  fi
+  echo "file 'ck_$a.mp4'" >> "$H/out/list.txt"; echo "ok $a"; a=$b
 done
 ffmpeg -y -loglevel error -f concat -safe 0 -i "$H/out/list.txt" -c copy "$H/out/video.mp4"
 echo "done video"

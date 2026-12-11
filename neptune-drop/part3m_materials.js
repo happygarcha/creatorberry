@@ -44,14 +44,15 @@ const SUNM = new THREE.ShaderMaterial({ vertexShader: `varying vec3 vP; varying 
 // ---- Saturn: banded gas giant globe + ring disc ----
 const SATM = new THREE.ShaderMaterial({ vertexShader: `varying vec3 vP; varying vec3 vN; varying vec3 vV; void main(){ vP=position; vN=normalize(normalMatrix*normal); vec4 mv=modelViewMatrix*vec4(position,1.0); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`,
   fragmentShader: `uniform float uT; uniform float uA; varying vec3 vP; varying vec3 vN; varying vec3 vV; ${NOISE}
-  void main(){ vec3 n=normalize(vP); float lon=atan(n.z,n.x), lat=asin(n.y); float band = 0.5+0.5*sin(lat*9.0 + vn(vec2(lon*2.0,lat*5.0))*1.2);
-    vec3 c = mix(vec3(0.55,0.85,0.88), vec3(0.62,0.92,0.93), band); c = mix(c, vec3(0.80,0.97,0.96), smoothstep(0.8,1.5,lat)*0.7);
+  void main(){ vec3 n=normalize(vP); float lon=atan(n.z,n.x), lat=asin(n.y); float band = 0.5+0.5*sin(lat*14.0 + vn(vec2(lon*2.0,lat*6.0))*1.6);
+    vec3 c = mix(vec3(0.10,0.25,0.85), vec3(0.18,0.42,0.98), band); float cir = smoothstep(0.72,0.9, vn(vec2((lon-uT*0.01)*6.0, lat*34.0))); c = mix(c, vec3(0.85,0.92,1.0), cir*0.5);
+    float dx=(lon-0.9)/0.34, dy=(lat+0.35)/0.14; float sp=smoothstep(1.0,0.35,dx*dx+dy*dy); c=mix(c, vec3(0.03,0.07,0.30), sp*0.9);
     vec3 N=normalize(vN); vec3 L=normalize(vec3(-0.8,0.3,0.6)); float lit = 0.10 + 0.95*smoothstep(-0.1,0.55,dot(N,L)); float rim=pow(1.0-abs(dot(N,normalize(vV))),3.0);
-    vec3 col = c*lit + vec3(0.5,0.95,1.0)*rim*0.7*(0.25+0.75*smoothstep(-0.3,0.4,dot(N,L))); gl_FragColor=vec4(col,uA); }`,
+    vec3 col = c*lit + vec3(0.3,0.55,1.0)*rim*0.8*(0.25+0.75*smoothstep(-0.3,0.4,dot(N,L))); gl_FragColor=vec4(col,uA); }`,
   transparent: true, uniforms: { uT: { value: 0 }, uA: { value: 1 } } });
 const RINGM = new THREE.ShaderMaterial({ vertexShader: `varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
   fragmentShader: `uniform float uA; varying vec3 vP; ${NOISE}
-  void main(){ float r=length(vP.xy)/430.0; float t=(r-1.5)/0.6; if(t<0.0||t>1.0) discard; float m=0.0; for(int i=0;i<13;i++){ float c=0.03+float(i)*0.0775; m=max(m, smoothstep(0.012,0.0,abs(t-c))); } float eps = smoothstep(0.02,0.0,abs(t-0.97)); vec3 col=mix(vec3(0.55,0.66,0.74), vec3(0.85,0.55,0.5), step(0.9,t)); gl_FragColor=vec4(col, clamp(m*0.85+eps*0.4,0.0,1.0)*uA); }`,
+  void main(){ float r=length(vP.xy)/430.0; float t=(r-1.6)/1.0; if(t<0.0||t>1.0) discard; float m=0.0; float cs[5]; cs[0]=0.09; cs[1]=0.55; cs[2]=0.62; cs[3]=0.68; cs[4]=0.94; for(int i=0;i<5;i++){ m=max(m, smoothstep(0.014,0.0,abs(t-cs[i]))*(i==4?1.0:0.55)); } float an=atan(vP.y,vP.x); float arc=smoothstep(0.5,1.0,0.5+0.5*sin(an*2.0)); float ad=smoothstep(0.02,0.0,abs(t-0.94))*arc; gl_FragColor=vec4(vec3(0.62,0.74,0.95), clamp(m*0.55+ad*0.6,0.0,1.0)*uA); }`,
   transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uA: { value: 0.95 } } });
 const VENM = SATM;
 function genVenusTex(W = 1024) {

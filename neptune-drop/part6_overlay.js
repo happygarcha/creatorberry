@@ -16,22 +16,22 @@ function captions(t) {
     for (const { w, wd } of ln) { const cur = t >= w[1] && t < w[2] + 0.02; if (cur) rr(x - 8, y - size * 0.82, wd + 16, size * 1.06, 12, YE); text(w[0], x + wd / 2, y, f, cur ? '#0a0f1a' : '#ffffff', { align: 'center', stroke: cur ? null : 'rgba(2,4,12,0.92)', lw: 14 }); x += wd + sp; } });
   c.restore();
 }
-function topBar(t) { c.save(); c.beginPath(); c.arc(96, 112, 36, 0, Math.PI * 2); c.clip(); c.drawImage(LOGO, 60, 76, 72, 72); c.restore(); c.beginPath(); c.arc(96, 112, 38, 0, Math.PI * 2); c.lineWidth = 3; c.strokeStyle = '#59c8ff'; c.stroke(); text('ZAPZAPPER', 150, 124, font(700, 32, SANS), '#eaf6ff', { ls: 3 }); text('URANUS · ONE-WAY TRIP', 1010, 122, font(500, 24, MONO), '#8fb4cc', { align: 'right', ls: 1 }); }
+function topBar(t) { c.save(); c.beginPath(); c.arc(96, 112, 36, 0, Math.PI * 2); c.clip(); c.drawImage(LOGO, 60, 76, 72, 72); c.restore(); c.beginPath(); c.arc(96, 112, 38, 0, Math.PI * 2); c.lineWidth = 3; c.strokeStyle = '#59c8ff'; c.stroke(); text('ZAPZAPPER', 150, 124, font(700, 32, SANS), '#eaf6ff', { ls: 3 }); text('NEPTUNE · ONE-WAY TRIP', 1010, 122, font(500, 24, MONO), '#8fb4cc', { align: 'right', ls: 1 }); }
 
 
 // ---------- layer table ----------
-const PL = 'rgba(4,8,20,0.80)', EDGE = 'rgba(89,200,255,0.85)', TX = '#eaf6ff', DIM = '#8fb4cc', CY = '#59c8ff', OR = '#ffa05c', GR = '#7dffb0', GOLD = '#8ff0ff';
-const KMT = [[0, 0], [-250, 300], [-3400, 25362]];
+const PL = 'rgba(4,8,20,0.80)', EDGE = 'rgba(89,200,255,0.85)', TX = '#eaf6ff', DIM = '#8fb4cc', CY = '#59c8ff', OR = '#ffa05c', GR = '#7dffb0', GOLD = '#7fb2ff';
+const KMT = [[0, 0], [-250, 300], [-3400, 24764]];
 function interp(tb, y) { if (y >= 0) return 0; for (let i = 0; i < tb.length - 1; i++) { const [y0, v0] = tb[i], [y1, v1] = tb[i + 1]; if (y <= y0 && y >= y1) return v0 + (v1 - v0) * (y0 - y) / (y0 - y1); } return tb[tb.length - 1][1]; }
 const fmt = v => Math.round(v).toLocaleString('en-US');
 const depKm = y => interp(KMT, y);
 const LINFO = [
   { y0: 1e9, y1: 0, n: 'Space', rows: [], note: '' },
-  { y0: 0, y1: -250, n: 'Upper air', rows: [['AIR', '82% H₂ · 15% He · 2% CH₄'], ['WINDS', 'up to ≈ 900 km/h']], note: '−197 °C at the 1-bar level · min −224 °C' },
-  { y0: -250, y1: -650, n: 'Methane haze', rows: [['DEPTH', y => '≈ ' + fmt(depKm(y)) + ' km'], ['STATE', 'Cold gas, ice-crystal clouds']], note: 'Methane makes it blue-green' },
-  { y0: -650, y1: -1100, n: 'Hot icy fluid', rows: [['DEPTH', y => '≈ ' + fmt(depKm(y)) + ' km'], ['STATE', 'Water, methane, ammonia']], note: 'Called “ices” though hot · >80% of the mass' },
-  { y0: -1100, y1: -2400, n: 'Deep icy fluid', rows: [['DEPTH', y => '≈ ' + fmt(depKm(y)) + ' km'], ['STATE', 'Hot, dense fluid']], note: 'Diamond rain · superionic water: ideas only', est: true },
-  { y0: -2400, y1: -3401, n: 'Rocky core', rows: [['DEPTH', y => '≈ ' + fmt(depKm(y)) + ' km'], ['STATE', 'Small rocky core']], note: '≈ 5,000 °C · size is a model estimate', est: true }];
+  { y0: 0, y1: -250, n: 'Upper air', rows: [['AIR', '80% H₂ · 19% He · 1.5% CH₄'], ['WINDS', 'over 2,000 km/h']], note: '−201 °C at the 1-bar level' },
+  { y0: -250, y1: -650, n: 'Methane haze', rows: [['DEPTH', y => '≈ ' + fmt(depKm(y)) + ' km'], ['STATE', 'Cold gas, methane clouds']], note: 'Methane makes it deep blue' },
+  { y0: -650, y1: -1100, n: 'Hot icy fluid', rows: [['DEPTH', y => '≈ ' + fmt(depKm(y)) + ' km'], ['STATE', 'Water, methane, ammonia']], note: 'Over 80% of the mass · densest giant planet' },
+  { y0: -1100, y1: -2400, n: 'Deep icy fluid', rows: [['DEPTH', y => '≈ ' + fmt(depKm(y)) + ' km'], ['STATE', 'Hot, dense fluid']], note: 'Diamond rain: a hypothesis', est: true },
+  { y0: -2400, y1: -3401, n: 'Rocky core', rows: [['DEPTH', y => '≈ ' + fmt(depKm(y)) + ' km'], ['STATE', 'Small rocky core']], note: '≈ Earth’s mass · size and heat are models', est: true }];
 const layerAt = y => LINFO.find(L => y <= L.y0 && y > L.y1) || LINFO[LINFO.length - 1];
 const fadeCut = t => 1 - seg(t, CUT0 - 0.3, CUT0 + 0.2);
 function hud(t) {
@@ -53,79 +53,81 @@ function shieldLabel(t) {
   text('IMAGINED SUIT', p[0] + 130, p[1] - 130, font(700, 30), CY, { stroke: 'rgba(2,4,12,0.9)', lw: 8 }); c.restore();
 }
 function title(t) {
-  const a = seg(t, 0.5, 1.0) * (1 - seg(t, VO.s1 + 6, VO.s1 + 7)); if (a <= 0) return; c.save(); c.globalAlpha = a; rr(60, 190, 960, 240, 22, PL, EDGE, 3); text('Falling into', 100, 318, font(800, 84), TX); text('Uranus', 100, 410, font(800, 110), GOLD); c.restore();
+  const a = seg(t, 0.5, 1.0) * (1 - seg(t, VO.s1 + 6, VO.s1 + 7)); if (a <= 0) return; c.save(); c.globalAlpha = a; rr(60, 190, 960, 240, 22, PL, EDGE, 3); text('Falling into', 100, 318, font(800, 84), TX); text('Neptune', 100, 410, font(800, 110), GOLD); c.restore();
 }
 const PY0 = 470;
 function pbox(a, h, col, title_) { c.save(); c.globalAlpha = a; rr(50, PY0, 860, h, 20, PL, col, 3); text(title_, 80, PY0 + 48, font(500, 24, MONO), DIM, { ls: 2 }); }
 const win = (t, a, b) => seg(t, a, a + 0.5) * (1 - seg(t, b - 0.4, b));
 function hbar(x, y, w, h, col, label, val, vcol = TX) { c.fillStyle = col; c.beginPath(); c.roundRect(x, y, Math.max(6, w), h, 8); c.fill(); if (label) text(label, x + 12, y + h - 10, font(800, h * 0.58), '#08101c'); if (val) text(val, x + w + 14, y + h - 8, font(800, h * 0.7), vcol); }
 function sizeP(t) {
-  const a = win(t, VO.s1 + 6.6, BE('s1') + 0.3); if (a <= 0) return; const k = eo(seg(t, VO.s1 + 6.9, VO.s1 + 9)); pbox(a, 300, GOLD, 'URANUS VS EARTH · WIDTH');
-  hbar(80, PY0 + 80, 700 * 0.25 * k, 46, '#59c8ff', 'EARTH', '12,742 km'); hbar(80, PY0 + 140, 700 * k, 46, '#8ff0ff', 'URANUS', fmt(50724 * k) + ' km');
-  text('About 4× wider than Earth', 80, PY0 + 232, font(800, 34), TX); text('arrival 21.3 km/s · density 1.27 g/cm³', 80, PY0 + 276, font(600, 26), CY); c.restore();
+  const a = win(t, VO.s1 + 6.6, BE('s1') + 0.3); if (a <= 0) return; const k = eo(seg(t, VO.s1 + 6.9, VO.s1 + 9)); pbox(a, 300, GOLD, 'NEPTUNE VS EARTH · WIDTH');
+  hbar(80, PY0 + 80, 700 * 0.257 * k, 46, '#59c8ff', 'EARTH', '12,742 km'); hbar(80, PY0 + 140, 700 * k, 46, '#7fb2ff', 'NEPTUNE', fmt(49528 * k) + ' km');
+  text('About 4× wider · 30× farther from the Sun', 80, PY0 + 232, font(800, 32), TX); text('arrival 23.5 km/s · density 1.64 g/cm³', 80, PY0 + 276, font(600, 26), CY); c.restore();
 }
 function ringsP(t) {
-  const a = win(t, VO.s2 + 0.6, BE('s2') + 0.3); if (a <= 0) return; pbox(a, 300, '#9fb6c8', 'URANUS’ RINGS');
-  const n = Math.min(13, Math.floor(seg(t, VO.s2 + 1.4, VO.s2 + 5) * 13.99)); text(String(n), 80, PY0 + 140, font(800, 100), TX); text('rings', 190, PY0 + 140, font(700, 40), DIM);
-  for (let i = 0; i < 13; i++) { const on = i < n; c.fillStyle = i < 9 ? (on ? '#9fb6c8' : 'rgba(159,182,200,0.15)') : (i === 11 ? (on ? '#d98b7f' : 'rgba(217,139,127,0.15)') : (on ? '#7fb8ff' : 'rgba(127,184,255,0.15)')); c.fillRect(80 + i * 60, PY0 + 175, 44, 10 + i * 1.5); }
-  const k1 = seg(t, W('s2', 6), W('s2', 6) + 0.6); text('9 narrow dark inner rings', 80, PY0 + 248, font(700, 28), '#c8d6e2', { alpha: k1 }); const k2 = seg(t, W('s2', 12), W('s2', 12) + 0.6); text('2 faint outer: reddish + blue', 80, PY0 + 284, font(700, 28), '#f0b0a0', { alpha: k2 }); c.restore();
+  const a = win(t, VO.s2 + 0.6, BE('s2') + 0.3); if (a <= 0) return; pbox(a, 300, '#9fb6c8', 'NEPTUNE’S RINGS');
+  const n = Math.min(5, Math.floor(seg(t, T_RING, T_RING + 1.5) * 5.99)), m = Math.min(4, Math.floor(seg(t, W('s2', 9), W('s2', 9) + 1.2) * 4.99));
+  text(String(n), 80, PY0 + 140, font(800, 90), TX); text('main rings', 170, PY0 + 140, font(700, 36), DIM); text('+ ' + m, 470, PY0 + 140, font(800, 90), '#bfe0ff'); text('bright arcs', 600, PY0 + 140, font(700, 36), DIM);
+  const k = seg(t, W('s2', 12), W('s2', 12) + 0.7); text('Webb, 2022: clearest view in 30+ years', 80, PY0 + 215, font(800, 32), GOLD, { alpha: k }); text('Galle · Leverrier · Lassell · Arago · Adams', 80, PY0 + 262, font(600, 24), DIM, { alpha: k }); c.restore();
 }
 function moonP(t) {
-  const a = win(t, VO.s2b + 0.4, BE('s2b') + 0.2); if (a <= 0) return; pbox(a, 300, '#9fb6c8', 'MOONS OF URANUS');
-  text('28', 80, PY0 + 135, font(800, 100), TX); text('known moons', 230, PY0 + 135, font(700, 36), DIM);
-  const k1 = seg(t, T_TINY, T_TINY + 0.7); text('+ 1 spotted by Webb, 2025 · ≈ 10 km wide', 80, PY0 + 200, font(700, 28), GOLD, { alpha: k1 }); const k2 = seg(t, W('s2b', 23), W('s2b', 23) + 0.7); text('Named for Shakespeare & Pope characters', 80, PY0 + 255, font(700, 28), '#bfe8ff', { alpha: k2 }); c.restore();
+  const a = win(t, VO.s2b + 0.4, BE('s2b') + 0.2); if (a <= 0) return; pbox(a, 320, '#e8b8b8', 'MOONS OF NEPTUNE');
+  text('16', 80, PY0 + 135, font(800, 100), TX); text('known moons · named for sea gods', 210, PY0 + 135, font(700, 30), DIM);
+  const k1 = seg(t, T_TRI, T_TRI + 0.7); text('TRITON · orbits backwards', 80, PY0 + 195, font(800, 32), '#ffb8b8', { alpha: k1 }); const k2 = seg(t, W('s2b', 17), W('s2b', 17) + 0.7); text('−235 °C · a captured Kuiper Belt object?', 80, PY0 + 238, font(700, 26), '#bfe8ff', { alpha: k2 }); const k3 = seg(t, T_GEY, T_GEY + 0.7); text('geysers more than 8 km high', 80, PY0 + 285, font(700, 28), GOLD, { alpha: k3 }); c.restore();
 }
 function tiltP(t) {
-  const a = win(t, VO.s3 + 0.4, BE('s3') + 0.2); if (a <= 0) return; const k = eo(seg(t, VO.s3 + 0.8, VO.s3 + 4)); pbox(a, 300, GOLD, 'AXIAL TILT');
-  const drawP = (cx, deg, col, lb) => { c.save(); c.translate(cx, PY0 + 175); c.rotate(deg * Math.PI / 180); c.strokeStyle = '#ffffff'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, -70); c.lineTo(0, 70); c.stroke(); c.fillStyle = col; c.beginPath(); c.arc(0, 0, 42, 0, 7); c.fill(); c.restore(); text(lb, cx, PY0 + 270, font(700, 22), DIM, { align: 'center' }); };
-  drawP(150, 23.4 * k, '#59c8ff', 'EARTH 23°'); drawP(330, 97.77 * k, '#8ff0ff', 'URANUS 98°');
-  text('almost 98°', 480, PY0 + 150, font(800, 52), TX); const k2 = seg(t, W('s3', 14), W('s3', 14) + 0.7); text('maybe an ancient collision', 480, PY0 + 195, font(600, 26), DIM, { alpha: k2 }); const k3 = seg(t, W('s3', 24), W('s3', 24) + 0.7); text('Sun over one pole for', 480, PY0 + 235, font(700, 28), CY, { alpha: k3 }); text('nearly ¼ of the 84-year orbit', 480, PY0 + 270, font(700, 28), CY, { alpha: k3 }); c.restore();
+  const a = win(t, VO.s3 + 0.4, BE('s3') + 0.2); if (a <= 0) return; pbox(a, 300, GOLD, '1846 · FOUND BY MATHS');
+  const k1 = seg(t, W('s3', 10), W('s3', 10) + 0.7), k2 = seg(t, W('s3', 19), W('s3', 19) + 0.7);
+  text('Le Verrier', 80, PY0 + 115, font(800, 46), TX, { alpha: k1 }); text('predicted where it must be', 80, PY0 + 160, font(600, 28), DIM, { alpha: k1 });
+  c.save(); c.globalAlpha *= k2; c.strokeStyle = '#7fb2ff'; c.lineWidth = 5; c.beginPath(); c.moveTo(80, PY0 + 195); c.lineTo(520 * k2, PY0 + 195); c.stroke(); c.restore();
+  text('Galle', 80, PY0 + 245, font(800, 46), GOLD, { alpha: k2 }); text('found it on his first night', 260, PY0 + 245, font(700, 30), CY, { alpha: k2 }); c.restore();
 }
 function herP(t) {
-  const a = win(t, VO.s3b + 0.4, BE('s3b') + 0.2); if (a <= 0) return; pbox(a, 270, '#bfe8ff', 'DISCOVERY & SEASONS');
-  text('1781 · William Herschel', 80, PY0 + 115, font(800, 44), TX); const k = seg(t, W('s3b', 6), W('s3b', 6) + 0.6); text('first thought: a comet', 80, PY0 + 165, font(700, 32), GOLD, { alpha: k });
-  const k2 = seg(t, W('s3b', 13), W('s3b', 13) + 0.6); text('each season ≈ 21 years', 80, PY0 + 225, font(800, 36), CY, { alpha: k2 }); c.restore();
+  const a = win(t, VO.s3b + 0.4, BE('s3b') + 0.2); if (a <= 0) return; pbox(a, 300, '#9cc7ff', 'STORMS COME AND GO');
+  const k = eo(seg(t, W('s3b', 8), W('s3b', 8) + 2)); c.save(); c.translate(150, PY0 + 190); c.fillStyle = '#2a4fd0'; c.beginPath(); c.arc(0, 0, 38, 0, 7); c.fill(); c.fillStyle = '#071a66'; c.beginPath(); c.ellipse(8, 6, 60 * k, 30 * k, 0, 0, 7); c.fill(); c.restore();
+  text('Great Dark Spot (1989)', 260, PY0 + 150, font(800, 34), TX); const k1 = seg(t, W('s3b', 11), W('s3b', 11) + 0.6); text('big enough to hold Earth · now gone', 260, PY0 + 192, font(700, 26), CY, { alpha: k1 });
+  const k2 = seg(t, W('s3b', 22), W('s3b', 22) + 0.7); text('Clouds follow the Sun’s cycle', 260, PY0 + 245, font(800, 30), GOLD, { alpha: k2 }); text('Hubble: 29 years of data', 260, PY0 + 280, font(600, 24), DIM, { alpha: k2 }); c.restore();
 }
 function dayP(t) {
-  const a = win(t, VO.s4 + 0.3, BE('s4') + 0.2); if (a <= 0) return; const k = eo(seg(t, VO.s4 + 0.6, VO.s4 + 2.5)), k2 = eo(seg(t, W('s4', 12), W('s4', 12) + 2.2)); pbox(a, 300, GOLD, 'A DAY AND A YEAR ON URANUS');
-  text('DAY', 80, PY0 + 90, font(500, 22, MONO), DIM, { ls: 1 }); hbar(80, PY0 + 100, 560 * (17.24 / 24) * k, 36, '#8ff0ff', 'URANUS', '17 h'); hbar(80, PY0 + 142, 560 * k, 30, '#59c8ff', 'EARTH', '24 h');
-  text('YEAR', 80, PY0 + 215, font(500, 22, MONO), DIM, { ls: 1 }); hbar(80, PY0 + 225, 560 * k2, 30, '#8ff0ff', 'URANUS', k2 > 0.5 ? '≈ 84 Earth years' : ''); hbar(80, PY0 + 262, 560 / 84 * k2, 26, '#59c8ff', 'EARTH', k2 > 0.5 ? '1 year' : ''); c.restore();
+  const a = win(t, VO.s4 + 0.3, BE('s4') + 0.2); if (a <= 0) return; const k = eo(seg(t, VO.s4 + 0.6, VO.s4 + 2.5)), k2 = eo(seg(t, W('s4', 9), W('s4', 9) + 2.2)); pbox(a, 320, GOLD, 'A DAY AND A YEAR ON NEPTUNE');
+  text('DAY', 80, PY0 + 90, font(500, 22, MONO), DIM, { ls: 1 }); hbar(80, PY0 + 100, 560 * (16.11 / 24) * k, 36, '#7fb2ff', 'NEPTUNE', '16 h'); hbar(80, PY0 + 142, 560 * k, 30, '#59c8ff', 'EARTH', '24 h');
+  text('YEAR', 80, PY0 + 215, font(500, 22, MONO), DIM, { ls: 1 }); hbar(80, PY0 + 225, 560 * k2, 30, '#7fb2ff', 'NEPTUNE', k2 > 0.5 ? '≈ 165 Earth years' : ''); hbar(80, PY0 + 262, 560 / 165 * k2, 26, '#59c8ff', 'EARTH', k2 > 0.5 ? '1 year' : '');
+  const k3 = seg(t, W('s4', 22), W('s4', 22) + 0.7); text('first full orbit since discovery: 2011', 80, PY0 + 312, font(700, 26), '#bfe8ff', { alpha: k3 }); c.restore();
 }
 function airP(t) {
-  const a = win(t, VO.s5 + 0.5, BE('s5')); if (a <= 0) return; const k = eo(seg(t, VO.s5 + 1, VO.s5 + 3.5)); pbox(a, 290, GOLD, 'URANUS’ AIR');
-  let x = 80; [['H₂ 82.5%', 82.5, '#8ff0ff'], ['He 15.2%', 15.2, '#59c8ff'], ['', 2.3, '#7dffb0']].forEach(([lb, v, col]) => { const w = 780 * v / 100 * k; c.fillStyle = col; c.fillRect(x, PY0 + 80, w, 56); if (lb && w > 120) text(lb, x + 12, PY0 + 118, font(800, 28), '#08101c'); x += w; });
-  text('+ methane 2.3% · absorbs red light → blue-green', 80, PY0 + 175, font(600, 26), DIM); const v = 900 * eo(seg(t, W('s5', 27), W('s5', 27) + 2.2)); text('winds ≈ ' + fmt(v) + ' km/h', 80, PY0 + 245, font(800, 56), TX); c.restore();
+  const a = win(t, VO.s5 + 0.5, BE('s5')); if (a <= 0) return; const k = eo(seg(t, VO.s5 + 1, VO.s5 + 3.5)); pbox(a, 290, GOLD, 'NEPTUNE’S AIR');
+  let x = 80; [['H₂ 80%', 80, '#7fb2ff'], ['He 19%', 19, '#59c8ff'], ['', 1.5, '#7dffb0']].forEach(([lb, v, col]) => { const w = 780 * v / 100 * k; c.fillStyle = col; c.fillRect(x, PY0 + 80, w, 56); if (lb && w > 120) text(lb, x + 12, PY0 + 118, font(800, 28), '#08101c'); x += w; });
+  text('+ methane 1.5% · absorbs red light → deep blue', 80, PY0 + 175, font(600, 26), DIM); const v = 2000 * eo(seg(t, W('s5', 24), W('s5', 24) + 2.2)); text('winds > ' + fmt(v) + ' km/h', 80, PY0 + 245, font(800, 56), TX); c.restore();
 }
 function coldP(t) {
-  const a = win(t, VO.s6 + 0.5, BE('s6')); if (a <= 0) return; const k = eo(seg(t, VO.s6 + 0.8, VO.s6 + 3)); pbox(a, 300, '#9cc7ff', 'COLD & A WOBBLY MAGNETIC FIELD');
-  text('−197 °C at the 1-bar level', 80, PY0 + 100, font(800, 40), TX); const k1 = seg(t, W('s6', 15), W('s6', 15) + 0.6); text('as low as −224 °C higher up', 80, PY0 + 145, font(800, 34), CY, { alpha: k1 });
-  const k2 = seg(t, W('s6', 26), W('s6', 26) + 0.7); c.save(); c.globalAlpha *= k2; c.translate(170, PY0 + 225); c.fillStyle = '#8ff0ff'; c.beginPath(); c.arc(0, 0, 36, 0, 7); c.fill(); c.strokeStyle = '#ffffff'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, -62); c.lineTo(0, 62); c.stroke(); c.strokeStyle = '#ff9fe0'; c.lineWidth = 4; c.save(); c.translate(12, 0); c.rotate(59 * Math.PI / 180); c.beginPath(); c.moveTo(0, -66); c.lineTo(0, 66); c.stroke(); c.restore(); c.restore();
-  text('field tilted 59°, offset ⅓ of radius', 300, PY0 + 215, font(700, 28), '#ff9fe0', { alpha: k2 }); const k3 = seg(t, W('s6', 43), W('s6', 43) + 0.7); text('Webb 2025: auroras at magnetic poles', 300, PY0 + 262, font(700, 26), GR, { alpha: k3 }); c.restore();
+  const a = win(t, VO.s6 + 0.5, BE('s6')); if (a <= 0) return; pbox(a, 300, '#9cc7ff', 'COLD & A TILTED MAGNETIC FIELD');
+  text('−201 °C at the 1-bar level', 80, PY0 + 105, font(800, 42), TX);
+  const k2 = seg(t, T_AUR, T_AUR + 0.7); c.save(); c.globalAlpha *= k2; c.translate(170, PY0 + 215); c.fillStyle = '#7fb2ff'; c.beginPath(); c.arc(0, 0, 36, 0, 7); c.fill(); c.strokeStyle = '#ffffff'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, -62); c.lineTo(0, 62); c.stroke(); c.strokeStyle = '#ff9fe0'; c.lineWidth = 4; c.save(); c.translate(18, 0); c.rotate(47 * Math.PI / 180); c.beginPath(); c.moveTo(0, -66); c.lineTo(0, 66); c.stroke(); c.restore(); c.restore();
+  text('field tilted 47°, offset ≈ ½ radius', 300, PY0 + 205, font(700, 28), '#ff9fe0', { alpha: k2 }); const k3 = seg(t, W('s6', 30), W('s6', 30) + 0.7); text('Webb: auroras at mid-latitudes', 300, PY0 + 250, font(700, 28), GR, { alpha: k3 }); text('far from the poles', 300, PY0 + 284, font(600, 24), DIM, { alpha: k3 }); c.restore();
 }
 function stateP(t) {
-  const a = win(t, VO.s7 + 0.4, BE('s7')); if (a <= 0) return; pbox(a, 280, '#8fc4ff', 'THE “ICES” · HOT FLUID');
+  const a = win(t, VO.s7 + 0.4, BE('s7')); if (a <= 0) return; pbox(a, 300, '#8fc4ff', 'HOT ICY FLUID');
   const rows = [['WATER', '#4aa8ff', VO.s7 + 4], ['METHANE', '#7dffb0', VO.s7 + 5], ['AMMONIA', '#d6a2ff', VO.s7 + 6]]; rows.forEach(([n, col, t0], i) => { const kk = seg(t, t0, t0 + 0.6); c.fillStyle = col; c.beginPath(); c.roundRect(80, PY0 + 75 + i * 46, Math.max(4, 560 * kk), 36, 8); c.fill(); text(n, 92, PY0 + 103 + i * 46, font(800, 26), '#08101c', { alpha: kk }); });
-  const k = seg(t, W('s7', 27), W('s7', 27) + 0.8); text('over 80% of the planet’s mass', 80, PY0 + 245, font(800, 36), GOLD, { alpha: k }); c.restore();
+  const k = seg(t, W('s7', 15), W('s7', 15) + 0.8); text('over 80% of the planet’s mass', 80, PY0 + 245, font(800, 34), GOLD, { alpha: k }); const k2 = seg(t, W('s7', 23), W('s7', 23) + 0.8); text('densest of the giant planets', 80, PY0 + 285, font(700, 28), CY, { alpha: k2 }); c.restore();
 }
 function voyP(t) {
-  const a = win(t, T_VOY - 0.2, BE('s9')); if (a <= 0) return; pbox(a, 380, '#e8d9b8', 'VOYAGER 2 · FLYBY 24 JAN 1986');
-  const k = eo(seg(t, T_VOY, T_VOY + 8)); c.save(); c.translate(240, PY0 + 230); c.fillStyle = '#8ff0ff'; c.beginPath(); c.arc(0, 0, 60, 0, 7); c.fill(); const px = -300 + 600 * k, py = -100 - 20 * Math.sin(k * 3.14); c.strokeStyle = 'rgba(255,255,255,0.35)'; c.setLineDash([8, 8]); c.beginPath(); c.moveTo(-300, -100); c.quadraticCurveTo(0, -140, 300, -100); c.stroke(); c.setLineDash([]); c.fillStyle = '#ffffff'; c.fillRect(px - 8, py - 5, 16, 10); c.fillRect(px - 20, py - 1, 12, 2); c.fillRect(px + 8, py - 1, 12, 2);
-  const k2 = seg(t, W('s9', 30), W('s9', 30) + 0.8); if (k2 > 0) { c.globalAlpha *= k2; c.strokeStyle = '#ff9fe0'; c.lineWidth = 3; c.beginPath(); c.arc(0, -105, 36 + 6 * Math.sin(t * 5), 0, 7); c.stroke(); } c.restore();
-  text('≈ 81,500 km above the clouds · the only visit ever', 80, PY0 + 335, font(700, 26), TX); const k3 = seg(t, W('s9', 30), W('s9', 30) + 0.8); text('plasmoid found in old data (2020)', 80, PY0 + 368, font(700, 26), '#ff9fe0', { alpha: k3 }); c.restore();
+  const a = win(t, T_VOY - 0.2, BE('s9')); if (a <= 0) return; pbox(a, 380, '#e8d9b8', 'VOYAGER 2 · FLYBY 25 AUG 1989');
+  const k = eo(seg(t, T_VOY, T_VOY + 7)); c.save(); c.translate(240, PY0 + 230); c.fillStyle = '#4a7bff'; c.beginPath(); c.arc(0, 0, 60, 0, 7); c.fill(); const px = -300 + 600 * k, py = -85 - 18 * Math.sin(k * 3.14); c.strokeStyle = 'rgba(255,255,255,0.35)'; c.setLineDash([8, 8]); c.beginPath(); c.moveTo(-300, -85); c.quadraticCurveTo(0, -120, 300, -85); c.stroke(); c.setLineDash([]); c.fillStyle = '#ffffff'; c.fillRect(px - 8, py - 5, 16, 10); c.fillRect(px - 20, py - 1, 12, 2); c.fillRect(px + 8, py - 1, 12, 2); c.restore();
+  text('≈ 4,800 km above the cloud tops · the only visit ever', 80, PY0 + 335, font(700, 26), TX); const k3 = seg(t, W('s9', 27), W('s9', 27) + 0.8); text('found 6 new moons + 4 new rings', 80, PY0 + 368, font(700, 26), '#ffd6a0', { alpha: k3 }); c.restore();
 }
 function coreP(t) {
-  const a = win(t, VO.s10 + 0.4, BE('s10')); if (a <= 0) return; pbox(a, 330, '#ffc2f0', 'DEEP INSIDE · IDEAS & ESTIMATES');
-  const k1 = seg(t, T_DIA, T_DIA + 0.6); text('💎 Diamond rain: a hypothesis', 80, PY0 + 100, font(800, 34), '#bfefff', { alpha: k1 }); text('tiny lab diamonds · never seen on Uranus', 80, PY0 + 136, font(600, 24), DIM, { alpha: k1 });
-  const k2 = seg(t, T_SUP, T_SUP + 0.6); text('Superionic water: a hypothesis', 80, PY0 + 190, font(800, 34), '#d6a2ff', { alpha: k2 }); text('hot “ice” with flowing hydrogen', 80, PY0 + 226, font(600, 24), DIM, { alpha: k2 });
-  const k3 = seg(t, T_CORE - 0.3, T_CORE + 0.6); text('Small rocky core ≈ 5,000 °C', 80, PY0 + 290, font(800, 36), OR, { alpha: k3 }); c.restore();
+  const a = win(t, VO.s10 + 0.4, BE('s10')); if (a <= 0) return; pbox(a, 300, '#ffc2f0', 'DEEP INSIDE · IDEAS & ESTIMATES');
+  const k1 = seg(t, T_DIA, T_DIA + 0.6); text('💎 Diamond rain: a hypothesis', 80, PY0 + 100, font(800, 34), '#bfefff', { alpha: k1 }); text('methane splits under pressure · lab-made diamonds', 80, PY0 + 136, font(600, 24), DIM, { alpha: k1 });
+  const k3 = seg(t, T_CORE - 0.3, T_CORE + 0.6); text('Small rocky core', 80, PY0 + 200, font(800, 38), OR, { alpha: k3 }); const k4 = seg(t, W('s10', 22), W('s10', 22) + 0.6); text('about the mass of Earth', 80, PY0 + 245, font(700, 30), '#ffd2a8', { alpha: k4 }); const k5 = seg(t, W('s10', 27), W('s10', 27) + 0.6); text('thousands of degrees · a model', 80, PY0 + 283, font(700, 26), '#ffd2a8', { alpha: k5 }); c.restore();
 }
 function missP(t) {
-  const a = win(t, VO.s11 + 0.4, VO.s12 - 0.1); if (a <= 0) return; pbox(a, 300, CY, 'WHAT NEXT?');
-  text('Uranus Orbiter & Probe', 80, PY0 + 115, font(800, 46), TX); const k1 = seg(t, W('s11', 11), W('s11', 11) + 0.7); text('top-priority flagship · 2023 decadal survey', 80, PY0 + 170, font(700, 28), GOLD, { alpha: k1 }); const k2 = seg(t, W('s11', 26), W('s11', 26) + 0.7); text('no firm launch date yet', 80, PY0 + 225, font(800, 34), '#ff9fe0', { alpha: k2 }); c.restore();
+  const a = win(t, VO.s11 + 0.4, VO.s12 - 0.1); if (a <= 0) return; pbox(a, 300, CY, 'NEPTUNE’S INNER HEAT');
+  const k = eo(seg(t, W('s11', 4), W('s11', 4) + 2)); hbar(80, PY0 + 85, 280 * k, 40, '#59c8ff', 'FROM SUN', '1×'); hbar(80, PY0 + 140, 600 * k, 40, '#ff9f6a', 'GIVEN OFF', k > 0.9 ? '> 2×' : '');
+  const k2 = seg(t, W('s11', 25), W('s11', 25) + 0.7); text('Only visitor: Voyager 2', 80, PY0 + 235, font(800, 36), TX, { alpha: k2 }); text('most of what we know is decades old', 80, PY0 + 275, font(700, 28), GOLD, { alpha: k2 }); c.restore();
 }
 function pullback(t) {
   const a = seg(t, CUT0 + 0.5, CUT0 + 1.2); if (a <= 0) return; c.save(); c.globalAlpha = a;
-  const labs = [['Rocky core', 'small · ≈ 5,000 °C · model', 0.0, CUT0 + 0.9], ['Deep icy fluid', 'hot, dense, no surface', 0.6, CUT0 + 1.8], ['Hot icy fluid', 'water, methane, ammonia', 0.84, CUT0 + 2.7], ['Hydrogen–helium air', '', 0.97, CUT0 + 3.6]];
+  const labs = [['Rocky core', 'small · ≈ Earth’s mass · model', 0.0, CUT0 + 0.9], ['Deep icy fluid', 'diamond rain: a hypothesis', 0.6, CUT0 + 1.8], ['Hot icy fluid', 'water, methane, ammonia', 0.84, CUT0 + 2.7], ['Hydrogen–helium air', '', 0.97, CUT0 + 3.6]];
   const OFF = [0, -45, -5, 20]; labs.forEach(([n, v, f, tt0], li) => { const p = proj3(V3(0, -9000 - CUTR * f, 1)); p[1] += OFF[li]; popIn(seg(t, tt0 - 0.2, tt0 + 0.3), p[0] + 40, p[1], () => { c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[0] + 60, p[1]); c.stroke(); text(n, p[0] + 70, p[1] + 4, font(700, 36), '#ffffff', { stroke: 'rgba(2,4,12,0.9)', lw: 9 }); text(v, p[0] + 70, p[1] + 40, font(600, 26), '#cdf6ff', { stroke: 'rgba(2,4,12,0.9)', lw: 7 }); }); });
   text('NOT TO SCALE · LAYER BOUNDARIES SCHEMATIC · INTERIOR IS A MODEL', 540, 1700, font(500, 24), DIM, { align: 'center' }); c.restore();
 }
@@ -153,9 +155,9 @@ function frameAt(T) {
   ctaCard(T); if (T < VO.c1 - 0.1) captions(T);
 }
 function buildEV() {
-  const ev = [{ t: 0.3, type: 'whoosh', d: 0.6, pan: 0 }, { t: VO.s1 + 6, type: 'dive', d: T_RING - VO.s1 - 8, pan: 0 }, { t: T_RING - 1.2, type: 'ringpass', pan: 0 }, { t: T_MOON - 1.5, type: 'train', d: 7, pan: -0.6, pan1: 0.6 }, { t: T_TINY, type: 'plink', pan: 0.5 },
-    { t: VO.s3 + 0.8, type: 'zone', pan: 0 }, { t: VO.s5, type: 'wind', d: DU.s5 + 3, pan: 0 }, { t: VO.s6 + 0.4, type: 'cold', d: 3, pan: 0 }, { t: T_AUR, type: 'aurora', d: 8, pan: 0 }, { t: T_ICE, type: 'gurgle', d: 8, pan: 0 }, { t: VO.s10 - 3, type: 'hum', d: 8, pan: 0 },
-    { t: VO.s8 + 0.7, type: 'latch', pan: 0 }, { t: VO.s8 + 1.1, type: 'seat', pan: 0, v: 0.8 }, { t: T_VOY, type: 'telemetry', d: 8, pan: 0 }, { t: T_PLS, type: 'orbit', d: 6, pan: 0 }, { t: T_DIA, type: 'ringpass', pan: 0 }, { t: T_SUP, type: 'hum', d: 6, pan: 0 }, { t: T_CORE - 0.3, type: 'boom', pan: 0 }, { t: T_CORE, type: 'rumble', d: 8, pan: 0 },
+  const ev = [{ t: 0.3, type: 'whoosh', d: 0.6, pan: 0 }, { t: VO.s1 + 6, type: 'dive', d: T_RING - VO.s1 - 8, pan: 0 }, { t: T_RING - 1.2, type: 'ringpass', pan: 0 }, { t: T_MOON - 1, type: 'train', d: 8, pan: -0.6, pan1: 0.6 }, { t: T_GEY, type: 'sizzle', d: 4, pan: 0.3 },
+    { t: VO.s3 + 0.8, type: 'zone', pan: 0 }, { t: VO.s3b, type: 'orbit', d: 6, pan: 0 }, { t: VO.s5, type: 'wind', d: DU.s5 + 3, pan: 0 }, { t: VO.s6 + 0.4, type: 'cold', d: 3, pan: 0 }, { t: T_AUR, type: 'aurora', d: 8, pan: 0 }, { t: T_ICE, type: 'gurgle', d: 8, pan: 0 }, { t: VO.s10 - 3, type: 'hum', d: 8, pan: 0 },
+    { t: VO.s8 + 0.7, type: 'latch', pan: 0 }, { t: VO.s8 + 1.1, type: 'seat', pan: 0, v: 0.8 }, { t: T_VOY, type: 'telemetry', d: 8, pan: 0 }, { t: T_DIA, type: 'ringpass', pan: 0 }, { t: T_CORE - 0.3, type: 'boom', pan: 0 }, { t: T_CORE, type: 'rumble', d: 8, pan: 0 },
     { t: VO.s11 + 0.8, type: 'ripple', d: 6, pan: 0 }, { t: CUT0 - 0.2, type: 'whoosh', d: 1.2, pan: 0 }];
   for (const id of ['s2', 's5', 's7', 's9', 's10']) ev.push({ t: VO[id], type: 'tick', pan: 0.2 });
   return ev.filter(e => e.t >= FROM && e.t < TO).sort((a, b) => a.t - b.t).map(e => ({ ...e, t: +(e.t - FROM).toFixed(4) }));
