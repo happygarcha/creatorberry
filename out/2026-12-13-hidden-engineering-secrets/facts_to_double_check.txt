@@ -1,0 +1,55 @@
+FACTS TO DOUBLE-CHECK BEFORE PUBLISHING (verify against the source; wording in the script is already hedged where noted)
+
+ELEVATOR
+1. Elisha Otis public demonstration of the safety elevator, 1854, New York (Exhibition of the Industry of All Nations / Crystal Palace); a rope was cut on a raised platform.
+   Source: Otis Elevator Company history; Smithsonian / Britannica "Elisha Otis".
+2. Elevator ropes are built with a large safety factor (many times the rated load).
+   Source: ASME A17.1 / CSA B44 (rope safety factors); check the exact factor if you want to quote it.
+3. Governor trips the safety at roughly 115% of rated speed (script says "roughly fifteen percent faster").
+   Source: ASME A17.1 governor tripping-speed requirement. Wording is hedged; confirm for your region (Canada: CSA B44).
+4. 1945 B-25 crash into the Empire State Building; Betty Lou Oliver fell about 75 floors in an elevator and survived; recognised by Guinness World Records as the longest survived elevator fall. Cables piling up / air cushion are commonly cited, not proven, contributors.
+   Source: Guinness World Records; Smithsonian Magazine; NYT archive July 1945.
+
+SEAT BELT
+5. Inertia-sensitive (vehicle-sensitive) and webbing-sensitive locking in the retractor - general design description.
+   Source: NHTSA / FMVSS 209 description; manufacturer technical docs.
+6. Pretensioner fires a pyrotechnic charge in a crash and retracts the belt in a fraction of a second (no exact figure is stated in the script).
+   Source: SAE papers / manufacturer documentation.
+7. Force limiter via torsion bar lets webbing pay out on purpose.
+   Source: same as above.
+8. Three-point belt designed by Nils Bohlin (Volvo), 1959; Volvo opened the patent to other makers.
+   Source: Volvo Cars heritage; US Patent 3,043,625.
+9. NHTSA estimate: seat belts save roughly 15,000 lives per year in the US (NHTSA estimates ~14,900-15,000 for recent years; check the newest report and update the number if needed).
+   Source: NHTSA "Lives Saved in 20xx by Restraint Use and Minimum-Drinking-Age Laws".
+
+MICROWAVE
+10. Household microwave frequency 2.45 GHz -> wavelength about 12.2 cm (c / f).
+    Source: FDA; physics (3e8 / 2.45e9 = 0.122 m).
+11. Visible light 400-700 nm, i.e. under a thousandth of a millimetre; ratio to 12 cm is a few hundred thousand times.
+    Source: NASA / any optics reference.
+12. Door screen holes about 1-2 mm across (typical, varies by oven).
+    Source: FDA "Microwave Oven Radiation"; teardown references. Hedged as "typically around".
+13. Faraday cage named after Michael Faraday, experiments 1836.
+    Source: Britannica "Faraday cage".
+14. US rule: at least two independent interlocks; leakage limit 5 mW/cm2 at 5 cm or more from the surface over the life of the oven.
+    Source: 21 CFR 1030.10 (US FDA). The limit differs in other countries; the script says "United States".
+
+ESCALATOR
+15. Comb plate teeth mesh with grooves (cleats) in the step treads; comb plate can move and trips a safety switch if an object jams.
+    Source: ASME A17.1 / EN 115 descriptions; Otis/Schindler technical pages.
+16. Nominal speed about 0.5 m/s (0.5-0.65 m/s); capacity several thousand people per hour.
+    Source: manufacturer data sheets; ISO/EN 115.
+17. First moving-staircase patent 1859 (Nathan Ames); Jesse Reno's inclined belt at Coney Island 1896.
+    Source: Britannica "escalator"; Smithsonian / Library of Congress.
+18. Most escalator injuries are falls; soft-footwear entrapments have been reported.
+    Source: US CPSC statements; check the current statistic before quoting a number.
+
+BRIDGES
+19. Steel thermal expansion coefficient about 12 x 10^-6 per degC. Calculation: 12e-6 x 1,000 m x 50 degC = 0.6 m = 60 cm.
+    Source: engineering references (e.g. Engineering ToolBox); the arithmetic is the script's own, state it as an estimate.
+20. Finger-type expansion joints, bearings, and integral (jointless) bridge designs for shorter bridges.
+    Source: FHWA bridge design guidance; state DOT bridge manuals.
+21. Expansion joints are among the most maintenance-prone bridge components.
+    Source: FHWA "Bridge Preservation Guide".
+
+GENERAL: nothing in the script is a medical or safety instruction; the safety advice (stand in the middle, replace belt after a crash, do not use a damaged microwave) is common-sense guidance - check it against manufacturer manuals.
