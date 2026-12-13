@@ -1,0 +1,67 @@
+[
+ {
+  "id": "s1",
+  "text": "Welcome aboard. Today we travel from Earth to the Moon. In a jet airliner, flying non stop, it would take about eighteen days. Let's go a little faster.",
+  "pause": 0.5
+ },
+ {
+  "id": "s2",
+  "text": "Off the ground, the air thins fast. About one hundred kilometres up is the Kármán line, the international border of space. The United States uses eighty kilometres, so the border depends on who you ask.",
+  "pause": 0.5
+ },
+ {
+  "id": "s2b",
+  "text": "To leave Earth's pull for good, a spacecraft needs about eleven point two kilometres a second, more than thirty times the speed of sound.",
+  "pause": 0.5
+ },
+ {
+  "id": "s3",
+  "text": "At about four hundred kilometres, the International Space Station races past at about eight kilometres a second, circling Earth every ninety minutes, so its crew sees sixteen sunrises every day. People have lived on board continuously since November 2000.",
+  "pause": 0.5
+ },
+ {
+  "id": "s3b",
+  "text": "This low orbit is crowded: about seventeen thousand working satellites circle Earth now, nearly two thirds of them Starlink, plus tens of thousands of pieces of debris bigger than ten centimetres.",
+  "pause": 0.5
+ },
+ {
+  "id": "s4",
+  "text": "Higher up, at about twenty thousand kilometres, about thirty GPS satellites circle twice a day. At thirty five thousand seven hundred eighty six kilometres, a satellite takes exactly one day to orbit, matching Earth's spin, so it hovers over one spot. That is geostationary orbit.",
+  "pause": 0.5
+ },
+ {
+  "id": "s5",
+  "text": "And then there is almost nothing, for a very long way, until the Moon: three hundred eighty four thousand four hundred kilometres away on average, and between three hundred sixty three thousand and four hundred five thousand as it swings around. Light makes that trip in one point three seconds.",
+  "pause": 0.5
+ },
+ {
+  "id": "s5b",
+  "text": "At the speed of Voyager 1, about seventeen kilometres a second, we would arrive in about six hours. The Apollo astronauts took about three days.",
+  "pause": 0.5
+ },
+ {
+  "id": "s6",
+  "text": "The Moon is about a quarter of Earth's width, and it is slowly drifting away, by about three point eight centimetres a year. It always shows us the same face, because it spins once for every orbit.",
+  "pause": 0.5
+ },
+ {
+  "id": "s7",
+  "text": "Here is a wow fact. Line up the other seven planets side by side, and they almost fit in the gap between Earth and the Moon. They only fit when the Moon is at its farthest point.",
+  "pause": 0.7
+ },
+ {
+  "id": "s8",
+  "text": "Apollo 8, in 1968, was the first crew to leave Earth orbit, and they took the famous Earthrise photo. In 2026, Artemis II flew astronauts around the Moon again.",
+  "pause": 1.0
+ },
+ {
+  "id": "s9",
+  "text": "So the Moon is our nearest neighbour in space, and it is still farther than any road trip you have ever taken!",
+  "pause": 1.0
+ },
+ {
+  "id": "c1",
+  "text": "Like, share and subscribe for the next leg of the journey!",
+  "pause": 0.5
+ }
+]
