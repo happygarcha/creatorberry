@@ -1,0 +1,10 @@
+earth 0 19.5
+sun 19.5 106.2
+mercury 106.2 153.5
+venus 153.5 209.7
+mars 209.7 288.0
+jupiter 288.0 354.0
+saturn 354.0 407.5
+uranus 407.5 448.0
+neptune 448.0 506.4
+lineup 506.4 530.9
