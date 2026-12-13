@@ -1,0 +1,14 @@
+Facts to double-check before publishing (nothing here was verified live this session beyond NASA's own published numbers; recheck each):
+1. ~65 days free-fall from Earth's orbit to the Sun (computed result, ~64.6 days; physics calculation, assumes zero sideways speed).
+2. Sun = 99.8% of solar system mass; surface ~5,500 C; core ~15 million C (NASA Sun fact sheet, science.nasa.gov/sun).
+3. Photon escape time from core 10,000 to 170,000 years (commonly cited range; estimates vary by source/model).
+4. Light reaches Earth in ~8 min 20 s.
+5. Parker Solar Probe shield ~1,400 C (NASA/APL; about 2,500 F).
+6. Mercury: smallest planet, ~40% wider than the Moon; escape speed 4.25 km/s; day 430 C / night -180 C; solar day ~176 Earth days; year 88 days (NASA Mercury fact sheet).
+7. Venus: surface ~465 C; pressure ~92x Earth; sulphuric acid clouds ~50-60 km; Venera 13 survived ~127 min in 1982 (NASA NSSDCA).
+8. Mars: pressure <1% of Earth (~0.6%); gravity 38%; Perseverance entry speed ~20,000 km/h (about 12,000 mph); Olympus Mons ~22 km (~2.5x Everest); fluid-boiling claim follows from low pressure (Armstrong limit), never tested on humans.
+9. Jupiter: >2.5x mass of all other planets; escape speed ~59.5 km/s; Galileo probe 1995 entry ~170,000 km/h, reached ~150 km depth, ~150 C (NASA Galileo mission pages). Great Red Spot observed >150 years.
+10. Saturn: mean density 0.687 g/cm3 (less than water); equatorial winds ~1,800 km/h; day ~10.5 h; rings ~10 m thick in places (NASA); Cassini ended in Saturn 15 Sept 2017.
+11. Uranus: axial tilt ~98 degrees; coldest recorded atmosphere ~ -224 C; season ~21 years; Voyager 2 flyby Jan 1986.
+12. Neptune: winds ~2,000 km/h; sunlight takes ~4 hours; year ~165 Earth years; found 1846 by calculation; Voyager 2 flyby 1989. Diamond rain is a hypothesis from lab experiments.
+Sources: science.nasa.gov planet fact sheets; nssdc.gsfc.nasa.gov planetary fact sheets.

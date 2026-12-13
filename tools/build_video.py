@@ -46,7 +46,7 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
         f.write(hdr)
         for a,b,t in ev:
             f.write(f"Dialogue: 0,{ass_time(max(0,a))},{ass_time(b)},Cap,,0,0,0,,{t.replace(chr(10),' ')}\n")
-def main(plan_p,timings_p,vo_wav,outdir,total):
+def main(plan_p,timings_p,vo_wav,outdir,total,ov=None):
     plan=json.load(open(plan_p)); timings=json.load(open(timings_p)); os.makedirs(outdir,exist_ok=True)
     scenes=[]
     for k,sc in enumerate(plan):
@@ -56,6 +56,8 @@ def main(plan_p,timings_p,vo_wav,outdir,total):
             D=T[i]+(XF if i<n-1 else 0)
             cmd+=["-ss",f"{c['ss']:.3f}","-t",f"{D:.3f}","-i",c["file"]]
         cmd+=["-f","lavfi","-i",f"color=c=white@0.85:s={W}x8:r={FPS}"]
+        last_scene=(k==len(plan)-1 and ov)
+        if last_scene: cmd+=["-loop","1","-framerate",str(FPS),"-t",f"{sc['end']-sc['start']:.3f}","-i",ov]
         fc=[]
         for i in range(n):
             fc.append(f"[{i}:v]fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,format=yuv420p,setpts=PTS-STARTPTS[v{i}]")
@@ -65,10 +67,16 @@ def main(plan_p,timings_p,vo_wav,outdir,total):
         ass=f"{outdir}/scene_{k:02d}.ass"; write_ass(ass,caption_events(timings,sc["start"],sc["end"]))
         off=sc["start"]
         fc.append(f"[{last}]subtitles={ass}[cap]")
-        fc.append(f"[cap][{n}:v]overlay=x='-W+W*(t+{off:.3f})/{total:.3f}':y=H-h:shortest=1[out]")
+        if last_scene:
+            S=max(0,sc["end"]-sc["start"]-11)
+            fc.append(f"[{n+1}:v]format=rgba,fade=t=in:st={S:.2f}:d=0.6:alpha=1[ov]")
+            fc.append(f"[cap][ov]overlay=0:0:shortest=1[cap2]")
+            cap="cap2"
+        else: cap="cap"
+        fc.append(f"[{cap}][{n}:v]overlay=x='-W+W*(t+{off:.3f})/{total:.3f}':y=H-h:shortest=1[out]")
         cmd+=["-filter_complex",";".join(fc),"-map","[out]","-t",f"{sc['end']-sc['start']:.3f}","-r",str(FPS),
               "-c:v","libx264","-preset","medium","-crf","20","-pix_fmt","yuv420p","-g","60","-an",out]
         run(cmd); scenes.append(out); print("scene",k,sc["scene"],f"{sc['end']-sc['start']:.1f}s",len(T),"clips",flush=True)
     lst=f"{outdir}/list.txt"; open(lst,"w").write("".join(f"file '{os.path.abspath(s)}'\n" for s in scenes))
     run(["ffmpeg","-y","-hide_banner","-loglevel","error","-f","concat","-safe","0","-i",lst,"-c","copy",f"{outdir}/video_only.mp4"])
-if __name__=="__main__": main(sys.argv[1],sys.argv[2],sys.argv[3],sys.argv[4],float(sys.argv[5]))
+if __name__=="__main__": main(sys.argv[1],sys.argv[2],sys.argv[3],sys.argv[4],float(sys.argv[5]),sys.argv[6] if len(sys.argv)>6 else None)

@@ -5,7 +5,8 @@ sources are used least-often-first; related footage is used when nothing matches
 import json, sys, math, collections
 MIN,MAX=3.2,6.8
 timings=json.load(open(sys.argv[1])); pool=json.load(open(sys.argv[2])); tail=float(sys.argv[4]) if len(sys.argv)>4 else 1.0
-for p in pool: p["cur"]=0.4; p["used"]=0
+BAD=json.load(open(sys.argv[5])) if len(sys.argv)>5 else {}
+for p in pool: p["cur"]=p.get("start",0.4); p["used"]=0; p["lim"]=p.get("end",p["dur"])
 # group sentences into shots inside each section
 secs=collections.OrderedDict()
 for it in timings: secs.setdefault(it["sec"],[]).append(it)
@@ -31,14 +32,19 @@ for si,name in enumerate(names):
     clips=[]
     for start,L,k in shots:
         best=None
-        for p in pool:
-            room=p["dur"]-p["cur"]-0.3
+        for strict in (True,False):
+          for p in pool:
+            for bt in sorted(BAD.get(p["file"],[])):
+                if bt+2.6>p["cur"] and bt-0.6<p["cur"]+L+0.3: p["cur"]=bt+2.6
+            room=p["lim"]-p["cur"]-0.3
             if room<L+0.3: continue
+            if strict and name not in p["sections"] and not (set(k)&set(p["tags"])): continue
             sc=3*len(set(k)&set(p["tags"]))+(4 if name in p["sections"] else 0)-3*p["used"]
             if best is None or sc>best[0]: best=(sc,p)
+          if best: break
         if best is None:
             # out of fresh footage: restart the least-used source from its beginning (different shot only if >L away)
-            p=min(pool,key=lambda x:(x["used"],-len(set(k)&set(x["tags"])))); p["cur"]=0.4; best=(0,p); log.append(f"REUSE {p['file']} at {start:.1f}s")
+            p=min(pool,key=lambda x:(x["used"],-len(set(k)&set(x["tags"])))); p["cur"]=p.get("start",0.4); best=(0,p); log.append(f"REUSE {p['file']} at {start:.1f}s")
         p=best[1]; clips.append({"file":p["file"],"ss":round(p["cur"],3),"d":round(L,3),"tags":p["tags"][:3]})
         p["cur"]+=L+0.3+1.0; p["used"]+=1
     plan.append({"scene":name,"start":round(s0,3),"end":round(s1,3),"clips":clips})
