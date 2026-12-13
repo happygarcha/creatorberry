@@ -1,0 +1,1 @@
+mix.py of legs 1-3 = shared head + generic score + shared tail

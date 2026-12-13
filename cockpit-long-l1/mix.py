@@ -69,26 +69,20 @@ def slide_down(f0, f1, d, v=1.0):                        # a falling string line
     t = tt(d); f = f0 * (f1 / f0) ** (t / d); ph = 2 * np.pi * np.cumsum(f) / SR
     x = np.sin(ph) + .5 * np.sin(2 * ph) + .3 * np.sin(3 * ph); return S.lp(x, 1800) * np.minimum(t / .5, 1) * np.minimum((d - t) / .8, 1) * v
 note = lambda m_: mf(m_)
-# --- Mars score: sparse, lonely, wide open (D minor with open fifths), warming a little for the robots, dark in the core
-CH = [(0.3, V['s2'], [50, 57, 62], .24), (V['s2'], V['s3'], [50, 57, 65], .30), (V['s3'], V['s4'], [48, 55, 62, 67], .30), (V['s4'], V['s5'], [50, 57, 62, 66], .32), (V['s5'], V['s6'], [55, 62, 66, 71], .32), (V['s6'], V['s7'], [48, 55, 60], .34),
-      (V['s7'], V['s9'], [49, 56, 62], .44), (V['s9'], V['s10'], [50, 57, 65], .46), (V['s10'], V['s11'], [50, 56, 62, 68], .50), (V['s11'], V['s12'], [50, 57, 62], .38), (V['s12'], V['c1'], [50, 57, 62, 66], .32)]
-for a_, b_, ch, g_ in CH:
-    for m_ in ch: put(cello(note(m_), b_ - a_ + 1.6, 1.0, 1500), a_ - .4, g_ / len(ch) * 1.7, 0.0)
-def ostinato(a_, b_, bpm, g0, g1, holds=()):
+# --- generic cockpit score: slow D-minor pad per line, a low pulse that builds, sparse glockenspiel at the line starts
+IDS = sorted(V, key=lambda k: V[k]); PROG = [[50, 57, 62], [50, 57, 65], [48, 55, 62, 67], [50, 57, 62, 66], [55, 62, 66, 71], [46, 53, 62, 65], [49, 56, 62]]
+for i, k in enumerate(IDS):
+    a_ = V[k]; b_ = V[IDS[i + 1]] if i + 1 < len(IDS) else FILM_END; ch = PROG[i % len(PROG)]
+    for m_ in ch: put(cello(note(m_), b_ - a_ + 1.6, 1.0, 1500), a_ - .4, .30 / len(ch) * 1.7, 0.0)
+    put(glock(mf([74, 77, 81, 86][i % 4]), 1.8), a_ + .5, .12, -.3 + .2 * (i % 4))
+def ostinato(a_, b_, bpm, g0, g1):
     step = 60 / bpm / 2; t_ = a_; i = 0; pat = [50, 50, 50, 53, 50, 50, 51, 50]
     while t_ < b_:
-        if not any(h0 <= t_ < h1 for h0, h1 in holds): put(pulse_note(note(pat[i % 8]), 1.0), t_, lerp(g0, g1, (t_ - a_) / max(b_ - a_, 1e-6)) * (1.35 if i % 4 == 0 else 1.0), -.1 + .2 * (i % 2))
-        t_ += step; i += 1
-ostinato(V['s3'], V['s4'], 64, .08, .14); ostinato(V['s6'], V['s9'], 72, .14, .26); ostinato(V['s9'], V['s10'], 82, .28, .38); ostinato(V['s10'], V['s11'], 92, .38, .46); ostinato(V['s11'], V['s12'], 76, .30, .20)
-put(slide_down(note(74), note(50), 26.0, 1.0), V['s2'] + 2, .12, 0)
-for a_, d_, f_ in [(V['s9'], 14, note(86)), (V['s10'], 14, note(87))]: put(tremolo(f_, d_, 1.0), a_, .10, .3)
-for t_, d_ in [(V['s6'] + 3, 1.2), (V['s9'] - 1.2, 1.2), (V['s10'] - 1.4, 1.4)]: put(riser(d_, 1.0), max(t_, 0), .20, 0)
-for t_, f_ in [(V['s10'] + .1, 38)]: put(braam(note(f_ + 12), 2.4, 1.0), t_, .36, 0)
-for i, p_ in enumerate([74, 77, 81, 86]): put(glock(mf(p_), 1.8), V['s1'] + .6 + i * .3, .13, -.3 + .2 * i)
-for i, p_ in enumerate([79, 83, 86, 91]): put(glock(mf(p_), 1.8), V['s5'] + 1.0 + i * .3, .12, -.3 + .2 * i)
-for i, p_ in enumerate([62, 66, 69, 74, 78]): put(glock(mf(p_), 1.6), V['s12'] + 3.0 + i * .4, .13, -.4 + .2 * i)
-for k, p_ in enumerate([62, 66, 69]): put(glock(mf(p_ + 12), 1.6), V['c1'] + .2 + k * .35, .16, -.2 + .2 * k)
-put(glock(mf(74), 2.4), V['c1'] + 1.5, .14, 0)
+        put(pulse_note(note(pat[i % 8]), 1.0), t_, lerp(g0, g1, (t_ - a_) / max(b_ - a_, 1e-6)) * (1.35 if i % 4 == 0 else 1.0), -.1 + .2 * (i % 2)); t_ += step; i += 1
+LASTV = EN(IDS[-2]) if 'c1' in V else FILM_END
+ostinato(V[IDS[0]] + 4, LASTV, 72, .08, .20)
+for k, p_ in enumerate([62, 66, 69]):
+    if 'c1' in V: put(glock(mf(p_ + 12), 1.6), V['c1'] + .2 + k * .35, .16, -.2 + .2 * k)
 mus = mus * 1.0
 
 # ---------------- foley from the picture events ----------------
