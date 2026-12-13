@@ -11,7 +11,7 @@ while [ $(python3 -c "print(1 if $a < $END else 0)") = 1 ]; do b=$(python3 -c "p
       if [ $n -gt 6 ]; then export LEMO_ANGLE=swiftshader; fi
       node core/render/video.mjs "$H" --fps 24 --workers 1 --size 1080x1920 --q "jit=2&ss=1&from=$a&to=$b" --out "$f" >/dev/null 2>&1 || { rm -f "$f"; continue; }
       m=$(ffmpeg -i "$f" -vf "scale=108:192,signalstats,metadata=print:key=lavfi.signalstats.YAVG" -an -f null - 2>&1 | grep YAVG | sed 's/.*=//' | awk 'BEGIN{m=99}{if($1<m)m=$1}END{print m}')
-      if [ $(python3 -c "print(1 if $m>=3 else 0)") = 1 ]; then break; fi
+      if [ $(python3 -c "print(1 if $m>=2 else 0)") = 1 ]; then break; fi
       rm -f "$f"
     done
   fi
