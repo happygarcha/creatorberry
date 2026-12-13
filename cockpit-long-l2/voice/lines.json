@@ -1,0 +1,52 @@
+[
+ {
+  "id": "s1",
+  "text": "Leg two: the inner solar system. From the Moon, we turn toward the Sun. Earth's average distance from the Sun is about one hundred forty nine point six million kilometres, called one astronomical unit.",
+  "pause": 0.5
+ },
+ {
+  "id": "s1b",
+  "text": "Light takes eight minutes and twenty seconds to cross it. At the speed of Voyager 1, we would need about a hundred days.",
+  "pause": 0.5
+ },
+ {
+  "id": "s2",
+  "text": "The Sun is about one point four million kilometres wide, one hundred nine Earths side by side, and it holds ninety nine point eight six percent of all the mass in the solar system. Its surface is about fifty five hundred degrees Celsius, and its core about fifteen million.",
+  "pause": 0.5
+ },
+ {
+  "id": "s3",
+  "text": "Mercury orbits at about four tenths of Earth's distance. It is the fastest planet, at about forty seven kilometres a second, and circles the Sun every eighty eight days. With almost no air, it swings from about four hundred thirty degrees by day to minus one hundred eighty at night.",
+  "pause": 0.5
+ },
+ {
+  "id": "s4",
+  "text": "Venus is even hotter: about four hundred sixty five degrees Celsius, hot enough to melt lead, under air with ninety times the pressure of Earth's. It spins backwards, so slowly that one day, two hundred forty three Earth days, is longer than its year of two hundred twenty five.",
+  "pause": 0.5
+ },
+ {
+  "id": "s5",
+  "text": "Earth, one unit out, races around the Sun at about thirty kilometres a second, over one hundred thousand kilometres an hour, and it is the only place we know with life.",
+  "pause": 0.5
+ },
+ {
+  "id": "s6",
+  "text": "Mars, about one point five two units out, is half of Earth's width. It is home to Olympus Mons, a volcano about twenty two kilometres high, roughly two and a half times taller than Everest. Sunlight takes about thirteen minutes to get there.",
+  "pause": 0.5
+ },
+ {
+  "id": "s7",
+  "text": "Past Mars lies the asteroid belt, between about two point two and three point two units out. It looks crowded in films, but its rocks are so spread out that every spacecraft that crossed it passed safely. The biggest object, Ceres, is about nine hundred forty kilometres wide, a dwarf planet holding about a third of the belt's mass.",
+  "pause": 0.7
+ },
+ {
+  "id": "s8",
+  "text": "Here is a wow fact. Every second, the Sun turns about four million tonnes of its own matter into energy, and it has been doing that for four point six billion years.",
+  "pause": 1.0
+ },
+ {
+  "id": "s9",
+  "text": "So the inner solar system is small and rocky, and the giants lie ahead.",
+  "pause": 1.0
+ }
+]
