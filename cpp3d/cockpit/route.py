@@ -1,5 +1,5 @@
-# Route data for the cockpit film. Ship cruises at 0.1c. Distances along one straight line from Earth (idealised, planets aligned).
-AU=1.495978707e11; LY=9.4607304725808e15; C=299792458.0; V=0.1*C
+# Route data for the cockpit film. Ship cruises at Voyager 1's real speed, 17 km/s. Distances along one straight line from Earth (idealised, planets aligned).
+AU=1.495978707e11; LY=9.4607304725808e15; C=299792458.0; V=17000.0  # Voyager 1: about 17 km/s
 # (id, name, visual kind, leg distance from previous stop in metres)
 STOPS=[
  ("earth","EARTH","earth",0.0),
@@ -24,11 +24,13 @@ STOPS=[
  ("edge","EDGE OF THE OBSERVABLE UNIVERSE","cmb",None,4.65e10*LY),
 ]
 def fmt_time(s):
+    D=86400.0; Y=D*365.25
     if s<120: return f"{s:.1f} SECONDS"
     if s<7200: return f"{s/60:.0f} MINUTES"
-    if s<172800: return f"{s/3600:.1f} HOURS"
-    if s<86400*365*2: return f"{s/86400:.0f} DAYS" if s<86400*365 else f"{s/86400/365.25:.1f} YEARS"
-    y=s/(86400*365.25)
+    if s<2*D: return f"{s/3600:.1f} HOURS"
+    if s<Y: return f"{s/D:,.0f} DAYS"
+    if s<10*Y: return f"{s/D:,.0f} DAYS ({s/Y:.1f} YEARS)"
+    y=s/Y
     if y<1e6: return f"{y:,.0f} YEARS"
     if y<9.5e8: return f"{y/1e6:,.0f} MILLION YEARS"
     if y<1e12: return f"{y/1e9:,.1f} BILLION YEARS"
@@ -36,7 +38,8 @@ def fmt_time(s):
 def fmt_dist(m):
     if m<1e11: return f"{m/1000:,.0f} KM"
     if m<1e14: return f"{m/AU:,.2f} AU"
-    if m<1.5e15: return f"{m/AU:,.0f} AU"
+    if m<1.5e15:
+        return f"{m/AU:,.0f} AU" if m<2.9e13 else f"{m/AU:,.0f} AU ({m/LY:.3f} LY)"
     ly=m/LY
     if ly<1e6: return f"{ly:,.1f} LIGHT YEARS" if ly<100 else f"{ly:,.0f} LIGHT YEARS"
     if ly<9.5e8: return f"{ly/1e6:,.1f} MILLION LIGHT YEARS"

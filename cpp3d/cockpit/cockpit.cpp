@@ -15,12 +15,12 @@ static const double AU_=1.495978707e11,LY_=9.4607304725808e15;
 // ---------- number formatting (port of route.py) ----------
 static string commas(double v,int dec){char b[64];snprintf(b,64,"%.*f",dec,v);string s=b,ip=s,fp;size_t p=s.find('.');if(p!=string::npos){ip=s.substr(0,p);fp=s.substr(p);}
  string o;int n=ip.size();for(int i=0;i<n;i++){o+=ip[i];if((n-i-1)%3==0&&i<n-1)o+=',';}return o+fp;}
-static string fmtTime(double s){
- if(s<120)return commas(s,1)+" SECONDS";if(s<7200)return commas(s/60,0)+" MINUTES";if(s<172800)return commas(s/3600,1)+" HOURS";
- if(s<86400.*365*2)return s<86400.*365?commas(s/86400,0)+" DAYS":commas(s/86400/365.25,1)+" YEARS";
- double y=s/(86400*365.25);if(y<1e6)return commas(y,0)+" YEARS";if(y<9.5e8)return commas(y/1e6,0)+" MILLION YEARS";if(y<1e12)return commas(y/1e9,1)+" BILLION YEARS";return commas(y/1e12,1)+" TRILLION YEARS";}
+static string fmtTime(double s){const double D=86400.,Y=D*365.25;
+ if(s<120)return commas(s,1)+" SECONDS";if(s<7200)return commas(s/60,0)+" MINUTES";if(s<2*D)return commas(s/3600,1)+" HOURS";
+ if(s<Y)return commas(s/D,0)+" DAYS";if(s<10*Y)return commas(s/D,0)+" DAYS ("+commas(s/Y,1)+" YEARS)";
+ double y=s/Y;if(y<1e6)return commas(y,0)+" YEARS";if(y<9.5e8)return commas(y/1e6,0)+" MILLION YEARS";if(y<1e12)return commas(y/1e9,1)+" BILLION YEARS";return commas(y/1e12,1)+" TRILLION YEARS";}
 static string fmtDist(double m){
- if(m<1e11)return commas(m/1000,0)+" KM";if(m<1e14)return commas(m/AU_,2)+" AU";if(m<1.5e15)return commas(m/AU_,0)+" AU";
+ if(m<1e11)return commas(m/1000,0)+" KM";if(m<1e14)return commas(m/AU_,2)+" AU";if(m<1.5e15){if(m<2.9e13)return commas(m/AU_,0)+" AU";char b[32];snprintf(b,32," AU (%.3f LY)",m/LY_);return commas(m/AU_,0)+b;}
  double ly=m/LY_;if(ly<1e6)return ly<100?commas(ly,1)+" LIGHT YEARS":commas(ly,0)+" LIGHT YEARS";if(ly<9.5e8)return commas(ly/1e6,1)+" MILLION LIGHT YEARS";return commas(ly/1e9,1)+" BILLION LIGHT YEARS";}
 
 // ---------- text via atlas ----------
@@ -60,11 +60,26 @@ static F ridge(V p,int o){F v=fbm(p,o);return 1.f-fabsf(2.f*v-1.f);}
 static V outsideScene(const Stop&S,F tl,F t,V rd,F *rangeKm){
  F dur=(F)(S.t1-S.t0);F u=clampf(tl/dur);const string&id=S.id;int sk=sphereK(id);*rangeKm=-1;
  if(sk>=0){Cam C;C.k=sk;C.t=t;C.u=u;C.rho=0;C.L=nrm(V(-.75f,.35f,-.5f));
-  F dEnd=4.2f,dStart=11.f;if(sk==SUN){dEnd=6.5f;dStart=40.f;}if(sk==SATURN){dEnd=6.6f;dStart=15.f;}if(sk==URANUS){dEnd=5.f;dStart=12.f;}if(sk==JUPITER){dEnd=4.6f;dStart=13.f;}
+  F dEnd=3.5f,dStart=11.f;if(sk==SUN){dEnd=5.2f;dStart=40.f;}if(sk==SATURN){dEnd=5.6f;dStart=15.f;}if(sk==URANUS){dEnd=4.3f;dStart=12.f;}if(sk==JUPITER){dEnd=3.8f;dStart=13.f;}if(sk==EARTH){dEnd=3.4f;}
   F x=clampf((tl-1.2f)/(fminf(dur,19.f)-1.2f));F d=dEnd+(dStart-dEnd)*powf(1.f-x,2.2f);d-= (tl>19.f)?.02f*(tl-19.f):0;
-  if(sk==EARTH){d=3.7f+.25f*sinf(tl*.2f);F lv=clampf((tl-(dur-9.f))/9.f);d+=lv*lv*10.f;}
-  C.d=d;C.pos=V(0,0,-d);C.fwd=V(0,0,1);C.right=V(1,0,0);C.up=V(0,1,0);C.fov=.85f;*rangeKm=(d-1.f)*radKm(sk);
-  return render(C,rd,0,0);}
+  if(sk==EARTH){d=3.3f+.2f*sinf(tl*.2f);F lv=clampf((tl-(dur-9.f))/9.f);d+=lv*lv*10.f;}
+  F az=-.55f+.95f*u,el=(sk==SATURN||sk==URANUS?.55f:.16f)+.07f*sinf(tl*.15f);C.d=d;C.pos=V(sinf(az)*cosf(el),sinf(el),-cosf(az)*cosf(el))*d;C.fwd=nrm(C.pos*-1.f);
+  C.right=nrm(cross(V(0,1,0),C.fwd));C.up=cross(C.fwd,C.right);C.fov=.85f;*rangeKm=(d-1.f)*radKm(sk);C.L=nrm(V(-.6f,.3f,-.7f));
+  V rdw=C.right*rd.x+C.up*rd.y+C.fwd*rd.z;
+  V col=render(C,rdw,0,0);
+  struct Mn{F orb,r,sp,ph;V tint;int k;};Mn mn[4];int nm=0;
+  if(sk==EARTH){mn[nm++]={3.4f,.27f,.18f,1.2f,V(1,1,1),MOON};}
+  if(sk==MARS){mn[nm++]={1.9f,.07f,1.1f,.5f,V(.7f,.6f,.5f),MERCURY};mn[nm++]={2.6f,.05f,.6f,2.4f,V(.7f,.6f,.5f),MERCURY};}
+  if(sk==JUPITER){mn[nm++]={2.0f,.12f,.5f,.3f,V(1.2f,1.f,.5f),MOON};mn[nm++]={2.6f,.11f,.35f,2.f,V(.9f,.9f,1.f),MOON};mn[nm++]={3.4f,.17f,.22f,4.f,V(.8f,.75f,.7f),MOON};mn[nm++]={4.4f,.16f,.13f,5.5f,V(.7f,.65f,.6f),MOON};}
+  if(sk==SATURN){mn[nm++]={3.6f,.15f,.16f,.9f,V(1.1f,.8f,.5f),MOON};mn[nm++]={4.4f,.07f,.1f,3.f,V(.95f,.95f,1.f),MOON};}
+  if(sk==URANUS){mn[nm++]={2.6f,.07f,.3f,.2f,V(.8f,.85f,.9f),MOON};mn[nm++]={3.3f,.08f,.2f,2.f,V(.7f,.7f,.75f),MOON};}
+  if(sk==NEPTUNE){mn[nm++]={2.7f,.1f,.25f,1.f,V(1.f,.9f,.9f),MOON};}
+  if(sk==PLUTO){mn[nm++]={2.0f,.45f,.15f,.4f,V(.7f,.6f,.55f),MOON};}
+  if(nm){F bp=dot(C.pos,rdw);F dp=bp*bp-(dot(C.pos,C.pos)-1.f);F tp=1e9f;if(dp>0&&-bp-sqrtf(dp)>0)tp=-bp-sqrtf(dp);
+   for(int i=0;i<nm;i++){F th=mn[i].ph+mn[i].sp*t;V ce(mn[i].orb*cosf(th),mn[i].orb*.18f*sinf(th*.7f+i),mn[i].orb*sinf(th));bool hit;F tt;
+    V mc=shadeSphere(mn[i].k,C,C.pos,rdw,t,&hit,&tt,ce,mn[i].r,t*.2f);if(hit&&tt<tp)col=mc*mn[i].tint;}}
+  return col;}
+
  F a=rd.x/rd.z,b=rd.y/rd.z;F r2=a*a+b*b;
  if(id=="oort"){V col=stars(rd,.6f)*.7f;
   for(int l=0;l<6;l++){F zf=fmodf(l/6.f+t*.045f,1.f);F al=sinf(zf*PI);F s=6.f+60.f*powf(1.f-zf,1.4f);F px=a*s+l*5.7f,py=b*s+l*2.9f;int X=(int)floorf(px),Y=(int)floorf(py);
@@ -121,6 +136,10 @@ static V outsideScene(const Stop&S,F tl,F t,V rd,F *rangeKm){
   F dim=id=="outro"?(1.f-.55f*sstep(0.f,.7f,u)):1.f;return st+cm*(.4f*f*dim);}
  return V(.02f,.02f,.04f);}
 
+static V dustSpecks(V rd,F t){F a=rd.x/rd.z,b=rd.y/rd.z;F r=sqrtf(a*a+b*b);F ang=atan2f(b,a);V col;
+ for(int l=0;l<2;l++){int N=140+l*110;F bf=(ang+PI)/(2.f*PI)*N;int bi=(int)floorf(bf);F fr=bf-bi;F h=h3(bi,l+11,5);F ph=fmodf(h*7.f+t*(.07f+.05f*l)*(1.f+h),1.f);F rs=.02f+ph*ph*1.9f;
+  F w=expf(-powf((fr-.5f)*5.f,2.f));F rad=expf(-powf((r-rs)/(.003f+.012f*rs),2.f));col=col+V(.7f,.8f,1.f)*(w*rad*sinf(ph*PI)*(.5f+h)*.3f);}
+ return col;}
 // ---------- warp streaks overlay ----------
 static V warpStreaks(V rd,F t,F tl,F *flash){F w=sstep(0.f,.7f,tl)*(1.f-sstep(1.6f,3.3f,tl));*flash=0;if(w<=0.001f)return V();
  F a=rd.x/rd.z,b=rd.y/rd.z;F r=sqrtf(a*a+b*b);F ang=atan2f(b,a);V col;
@@ -129,20 +148,20 @@ static V warpStreaks(V rd,F t,F tl,F *flash){F w=sstep(0.f,.7f,tl)*(1.f-sstep(1.
  *flash=sstep(.35f,1.1f,tl)*(1.f-sstep(1.1f,2.2f,tl))*.25f;return col*w*1.0f;}
 
 // ---------- cockpit ----------
-static const F TF=.78f;
+static const F TF=.85f;
 static F ledBlink(F t,int i,F rate){return h3(i,(int)(t*rate+i),3)>.5f?1.f:.15f;}
 struct ScrBox{F x0,x1,yt,yb;};
-static const ScrBox SL={-1.34f,-.50f,-.25f,-.76f},SC={-.43f,.43f,-.25f,-.76f},SR={.50f,1.34f,-.25f,-.76f};
+static const ScrBox SL={-1.45f,-.52f,-.30f,-.84f},SC={-.45f,.45f,-.30f,-.84f},SR={.52f,1.45f,-.30f,-.84f};
 
 static void line(V&c,const char*s,int lim,F x,F yt,F h,V col,F px,F py,F pw,int al){F cv=textCov(s,lim,x,yt,h,px,py,pw,al);if(cv>0)c=c+col*cv;}
 static V screenFx(F px,F py,int ypix,F t){return V();}
 
 static V drawLeft(const FD&D,F px,F py,F pw,F t){const ScrBox&B=SL;V c(.01f,.035f,.05f);
  V cy(.25f,.95f,1.1f),am(1.5f,1.0f,.3f),dim(.12f,.4f,.5f);
- line(c,"ROUTE LOG",99,B.x0+.03f,B.yt-.012f,.032f,cy,px,py,pw,0);line(c,"0.1 C",99,B.x1-.03f,B.yt-.012f,.032f,dim*1.6f,px,py,pw,2);
+ line(c,"ROUTE LOG",99,B.x0+.03f,B.yt-.012f,.032f,cy,px,py,pw,0);line(c,"17 KM/S",99,B.x1-.03f,B.yt-.012f,.032f,dim*1.6f,px,py,pw,2);
  if(fabsf(py-(B.yt-.052f))<.0012f)c=c+cy*.5f;
  F ry0=B.yt-.07f,pitch=.062f;F S=D.scroll;
- for(int i=(int)floorf(S)-2;i<=(int)floorf(S)+4;i++){if(i<0||i>=(int)D.route.size())continue;F yt=ry0-(i-S+2.f)*pitch;if(yt>B.yt-.06f||yt-.04f<B.yb+.045f)continue;
+ for(int i=(int)floorf(S)-2;i<=(int)floorf(S)+4;i++){if(i<0||i>=(int)D.route.size())continue;F yt=ry0-(i-S+2.f)*pitch;if(yt>B.yt-.06f||yt-.04f<B.yb+.10f)continue;
   bool cur=(i==D.cur);bool past=i<D.cur;F fadeA=1.f;V col=cur?am:(past?dim:cy*.75f);char b[80];snprintf(b,80,"%02d %s",i+1,D.route[i].c_str());
   if(cur){F hl=(py<yt+.006f&&py>yt-.042f&&px>B.x0+.02f&&px<B.x1-.02f)?1.f:0.f;c=c+V(.35f,.2f,.02f)*hl*.55f;}
   F hh=.034f;F mw=(B.x1-B.x0-.14f)/(strlen(b)*.5f);hh=fminf(hh,mw);line(c,b,99,B.x0+.085f,yt,hh,col*fadeA,px,py,pw,0);
@@ -159,7 +178,7 @@ static V drawCenter(const FD&D,F px,F py,F pw,F t){const ScrBox&B=SC;V c(.012f,.
  F nh=fminf(.07f,(B.x1-B.x0-.06f)/(D.name.size()*.5f));int lim=(int)(fmaxf(tl-.4f,0.f)*38.f);
  line(c,D.name.c_str(),lim,cx,B.yt-.052f,nh,am,px,py,pw,1);
  if(fabsf(py-(B.yt-.142f))<.0012f&&px>B.x0+.02f&&px<B.x1-.02f)c=c+cy*.6f;
- const char*lab[5]={"LEG DISTANCE","LEG TIME AT 0.1 C","TOTAL FROM EARTH","TOTAL TIME","LIGHT TAKES"};const string*val[5]={&D.legD,&D.legT,&D.totD,&D.totT,&D.light};
+ const char*lab[5]={"LEG DISTANCE","LEG TIME AT 17 KM/S","TOTAL FROM EARTH","TOTAL TIME","LIGHT TAKES"};const string*val[5]={&D.legD,&D.legT,&D.totD,&D.totT,&D.light};
  for(int k=0;k<5;k++){F yt=B.yt-.158f-k*.066f;F t0=2.3f+k*.75f;int lm=(int)(fmaxf(tl-t0,0.f)*34.f);if(lm<=0)continue;
   line(c,lab[k],lm,B.x0+.03f,yt-.012f,.024f,cy*.9f,px,py,pw,0);
   F lw=strlen(lab[k])*.012f+.05f;F vh=fminf(.04f,(B.x1-B.x0-.06f-lw)/(val[k]->size()*.5f));
@@ -174,18 +193,18 @@ static V drawRight(const FD&D,F px,F py,F pw,F t){const ScrBox&B=SR;V c(.01f,.03
  const char*lab[3]={"ELAPSED","DISTANCE","ARRIVAL IN"};const string*val[3]={&D.elapsed,&D.dist,&D.eta};
  for(int k=0;k<3;k++){F yt=B.yt-.19f-k*.07f;line(c,lab[k],99,B.x0+.03f,yt-.01f,.024f,dim*1.6f,px,py,pw,0);F lw=strlen(lab[k])*.012f+.05f;F vh=fminf(.036f,(B.x1-B.x0-.06f-lw)/(val[k]->size()*.5f));
   line(c,val[k]->c_str(),99,B.x1-.03f,yt,vh,k==2?am:cy*1.2f,px,py,pw,2);}
- const char*gl[3]={"PWR","SHD","NAV"};for(int k=0;k<3;k++){F yt=B.yt-.415f-k*.0f;F yy=-.64f-k*.035f;line(c,gl[k],99,B.x0+.03f,yy+.012f,.022f,dim*1.7f,px,py,pw,0);
+ const char*gl[3]={"PWR","SHD","NAV"};for(int k=0;k<3;k++){F yy=B.yt-.41f-k*.036f;line(c,gl[k],99,B.x0+.03f,yy+.012f,.022f,dim*1.7f,px,py,pw,0);
   if(py<yy+.003f&&py>yy-.01f&&px>B.x0+.1f&&px<B.x1-.03f){F f=(px-(B.x0+.1f))/(B.x1-B.x0-.13f);F lv=.72f+.2f*sinf(t*(.7f+k*.4f)+k*2.f)+.05f*h3((int)(t*8),k,1);c=c+(f<lv?cy*.9f:dim*.3f);}}
  (void)0;return c;}
 
 struct Cp{V col;bool window;};
 static V cockpit(const FD&D,F X,F Y,F pw,F t,int ypix,int xpix,bool*window){*window=false;V col;
- if(Y<-.15f){ // console
-  V base=mixv(V(.012f,.014f,.02f),V(.03f,.034f,.045f),clampf((Y+.78f)/.63f));F pan=sinf(X*40.f)*sinf(Y*40.f);base=base*(1.f+.15f*(pan>.98f?1.f:0.f));
-  base=base+D.amb*.05f*clampf(1.f-(-Y-.15f)*2.f);col=base;
-  if(Y>-.17f)col=V(.55f,.7f,.9f)*(.5f+.4f*ledBlink(t,1,.4f))*.7f+D.amb*.3f; // light lip
+ if(Y<-.2f){ // console
+  V base=mixv(V(.012f,.014f,.02f),V(.03f,.034f,.045f),clampf((Y+.85f)/.65f));F pan=sinf(X*40.f)*sinf(Y*40.f);base=base*(1.f+.15f*(pan>.98f?1.f:0.f));
+  base=base+D.amb*.05f*clampf(1.f-(-Y-.2f)*2.f);col=base;
+  if(Y>-.22f)col=V(.55f,.7f,.9f)*(.5f+.4f*ledBlink(t,1,.4f))*.7f+D.amb*.3f; // light lip
   // LED row
-  if(Y<-.18f&&Y>-.235f){F gx=fmodf(X+3.f,.055f);int gi=(int)floorf((X+3.f)/.055f);F dx=gx-.0275f,dy=Y+.2075f;F d2=dx*dx+dy*dy;if(d2<.0095f*.0095f){int cc=h3(gi,1,1)*3;V lc=cc==0?V(.2f,1.2f,.4f):cc==1?V(1.4f,.9f,.2f):V(.3f,.9f,1.4f);col=lc*(.25f+1.4f*ledBlink(t,gi,.6f+h3(gi,2,2)));}}
+  if(Y<-.235f&&Y>-.29f){F gx=fmodf(X+3.f,.055f);int gi=(int)floorf((X+3.f)/.055f);F dx=gx-.0275f,dy=Y+.2625f;F d2=dx*dx+dy*dy;if(d2<.0095f*.0095f){int cc=h3(gi,1,1)*3;V lc=cc==0?V(.2f,1.2f,.4f):cc==1?V(1.4f,.9f,.2f):V(.3f,.9f,1.4f);col=lc*(.25f+1.4f*ledBlink(t,gi,.6f+h3(gi,2,2)));}}
   const ScrBox*B[3]={&SL,&SC,&SR};
   for(int i=0;i<3;i++){const ScrBox&b=*B[i];F bz=.012f;
    if(X>b.x0-bz&&X<b.x1+bz&&Y<b.yt+bz&&Y>b.yb-bz){
@@ -195,19 +214,17 @@ static V cockpit(const FD&D,F X,F Y,F pw,F t,int ypix,int xpix,bool*window){*win
     else col=V(.004f,.005f,.008f)+V(.2f,.55f,.7f)*.07f*(fabsf(X-(b.x0+b.x1)*.5f)<(b.x1-b.x0)*.5f+bz*.5f?1.f:0.f);}
    F glow=expf(-powf(fmaxf(fmaxf(b.x0-X,X-b.x1),fmaxf(fmaxf(Y-b.yt,b.yb-Y),0.f)),2.f)*900.f);col=col+V(.01f,.05f,.07f)*glow*.8f;}
   return col;}
- // above console: geometry
- F s=1e9f;int hit=0;F sx=fabsf(X)>1e-5f?2.8f/fabsf(X):1e9f,sc=Y>1e-5f?1.7f/Y:1e9f,sz=2.4f;s=fminf(sz,fminf(sx,sc));
- if(s==sz){F Px=X*s,Py=Y*s;F wedge=2.3f-.15f*(Py+.5f);F top=1.5f;
-  if(fabsf(Px)<wedge&&Py<top){*window=true;
-   F dbd=fminf(wedge-fabsf(Px),top-Py);F rim=expf(-dbd*70.f);return V(.2f,.55f,.8f)*rim*.35f;}
-  V pan=mixv(V(.035f,.04f,.05f),V(.06f,.065f,.08f),h3((int)floorf(Px*3.f),(int)floorf(Py*3.f),1)*.2f);F seam=fabsf(fmodf(Py+10.f,.5f)-.25f)<.006f?.5f:1.f;pan=pan*seam;
-  F dbd=fminf(wedge-fabsf(Px),top-Py);F rim=expf(-fabsf(dbd)*60.f);col=pan+D.amb*.12f+V(.2f,.6f,.9f)*rim*.5f;
-  F dvx=fmodf(fabsf(Px)+5.f,.3f)-.15f,dvy=fmodf(Py+5.f,.5f)-.25f;if(dvx*dvx+dvy*dvy<.0008f)col=col+V(.12f,.12f,.14f);
-  return col;}
- if(s==sx){F Pz=s,Py=Y*s;V pan=mixv(V(.02f,.024f,.03f),V(.05f,.055f,.07f),clampf(.5f+Py*.3f));F seam=fabsf(fmodf(Pz+10.f,.45f)-.225f)<.008f?.4f:1.f;col=pan*seam+D.amb*.06f;
-  F strip=exp(-powf((Py-.35f)*18.f,2.f));col=col+V(.35f,.7f,1.f)*strip*(.5f+.5f*sinf(Pz*6.f-t*2.f))*.55f;return col;}
- {F Px=X*s,Pz=s;V pan=mixv(V(.03f,.035f,.045f),V(.07f,.075f,.09f),clampf(Pz*.25f));F seam=fabsf(fmodf(Pz*2.f+20.f,1.f)-.5f)<.01f?.4f:1.f;col=pan*seam+D.amb*.05f;
-  F strip=expf(-powf((fabsf(Px)-.9f)*14.f,2.f));col=col+V(.8f,.9f,1.f)*strip*.9f;return col;}}
+ // open canopy window with slim frame
+ F ax=fabsf(X);F xin=1.30f-.17f*Y;F ytop=.74f-.05f*X*X;
+ if(ax<xin&&Y<ytop){*window=true;F dbd=fminf(xin-ax,ytop-Y);return V(.2f,.55f,.8f)*expf(-dbd*90.f)*.25f;}
+ F sdx=ax-xin;
+ if(Y>=ytop&&ax<xin+.3f){F dy=Y-ytop;V cc=mixv(V(.05f,.055f,.07f),V(.02f,.022f,.03f),clampf(dy*6.f));if(dy<.012f)cc=cc+V(.35f,.65f,.9f)*.8f;
+  F gx=fmodf(X+4.f,.07f),gy=fmodf(Y+4.f,.05f);int gi=(int)floorf((X+4.f)/.07f);
+  if(dy>.03f){F dx2=gx-.035f,dy2=gy-.025f;if(dx2*dx2+dy2*dy2<.0001f)cc=cc+V(.9f,.5f,.2f)*(.1f+.45f*ledBlink(t,gi,.5f));}
+  return cc+D.amb*.1f;}
+ if(sdx<.07f){F q=sdx/.07f;V cc=mixv(V(.09f,.1f,.12f),V(.03f,.032f,.04f),q);if(q<.08f)cc=cc+V(.4f,.7f,1.f)*.6f;F seam=fabsf(fmodf(Y+9.f,.22f)-.11f)<.004f?.5f:1.f;return cc*seam+D.amb*.1f;}
+ {F u=ax-xin-.07f;V cc=mixv(V(.03f,.034f,.044f),V(.012f,.014f,.02f),clampf(u*3.f));F seam=fabsf(fmodf(u*8.f+Y*1.5f+20.f,1.f)-.5f)<.02f?.5f:1.f;
+  F strip=expf(-powf((Y-.25f-u*.4f)*20.f,2.f));return cc*seam+D.amb*.05f+V(.35f,.7f,1.f)*strip*(.4f+.4f*sinf(u*10.f-t*2.f))*.5f;}}
 
 int main(int argc,char**argv){
  MWK=.22f;int W=atoi(argv[1]),H=atoi(argv[2]);int FPS=atoi(argv[3]);
@@ -226,17 +243,17 @@ int main(int argc,char**argv){
   F x=clampf((F)(D.tl/(D.dur-1.2)));F p=ci==0?0.f:1.f-powf(1.f-x,3.f);D.p=p;double prevM=ci>0?ST[pi].totM:0,prevS=ci>0?ST[pi].totS:0;
   double m=prevM+(S.totM-prevM)*p,sec=prevS+(S.totS-prevS)*p;D.elapsed=fmtTime(sec);D.dist=fmtDist(m);
   D.eta=ci==0?string("STANDBY"):(p>.999f?string("ARRIVED"):fmtTime((S.totS-sec)));
-  F ig=ci==0?sstep((F)(S.t1-S.t0-6.),(F)(S.t1-S.t0),(F)D.tl):1.f;snprintf(b,64,"%.3f C",.1f*ig);D.speed=b;snprintf(b,64,"%s KM/S",commas(29979.2458*ig,0).c_str());D.speedKm=b;
+  F ig=ci==0?sstep((F)(S.t1-S.t0-6.),(F)(S.t1-S.t0),(F)D.tl):1.f;snprintf(b,64,"%.0f KM/S",17.f*ig);D.speed=b;snprintf(b,64,"%s KM/H",commas(61200.*ig,0).c_str());D.speedKm=b;
   D.scaleFill=clampf(log10f((F)fmax(m,1e6)/1e6f)/log10f((F)(maxM/1e6)));
   D.sphere=sphereK(S.id)>=0;
   // outside geometry for the window
-  F pitch=.2f;F cp=cosf(pitch),sp=sinf(pitch);F sway=.012f*sinf((F)tt*.27f),swy=.008f*sinf((F)tt*.19f+1.f);
+  F pitch=.265f;F cp=cosf(pitch),sp=sinf(pitch);F sway=.012f*sinf((F)tt*.27f),swy=.008f*sinf((F)tt*.19f+1.f);
   auto outRay=[&](F X,F Y){V r=nrm(V(X,Y,1.f));F y2=r.y*cp-r.z*sp,z2=r.y*sp+r.z*cp;return nrm(V(r.x+sway,y2+swy,z2));};
   bool usePrev=ci>0&&D.tl<1.25;
   auto outCol=[&](V q,F*rk,F*fl)->V{V c;F rg;
    if(usePrev)c=outsideScene(ST[pi],(F)(ST[pi].t1-ST[pi].t0+D.tl),(F)tt,q,&rg);else c=outsideScene(S,(F)D.tl,(F)tt,q,&rg);
    *fl=0;V ws;if(ci>0){ws=warpStreaks(q,(F)tt,(F)D.tl,fl);}
-   F cut=clampf(ws.x*.6f+ws.y*.6f+ws.z*.6f);c=c*(1.f-.9f*cut)+ws;*rk=rg;return c;};
+   F cut=clampf(ws.x*.6f+ws.y*.6f+ws.z*.6f);c=c*(1.f-.9f*cut)+ws+dustSpecks(q,(F)tt)*(1.f-cut);*rk=rg;return c;};
   // ambient light from the window colour + range readout
   {F xs[5]={-.5f,0.f,.5f,0.f,.3f},ys[5]={.1f,.2f,.1f,0.f,.4f};V a;F rk=-1,fl;for(int i=0;i<5;i++){F r2;F f2;V c=outCol(outRay(xs[i],ys[i]),&r2,&f2);a=a+c*.2f;if(i==1)rk=r2;}
    D.amb=a*V(1,1,1);D.rangeS=rk>0?"RANGE  "+fmtDist(rk*1000.0):string();D.tgt="TARGET LOCK  "+S.name;}
@@ -246,12 +263,12 @@ int main(int argc,char**argv){
     if(win){F rk,fl;V q=outRay(X,Y);V c=outCol(q,&rk,&fl);
      // HUD
      F cvv=0;F ccx=0,ccy=tanf(pitch);F rr=sqrtf(X*X+(Y-ccy)*(Y-ccy));if(D.sphere||true){cvv+=expf(-powf((rr-.30f)*260.f,2.f))*.0f;}
-     {F bx0=-.78f,bx1=.78f,by0=-.09f,by1=.58f,L=.07f,th=.0035f;auto cn=[&](F cx,F cy,F sx2,F sy2){F dx=(X-cx)*sx2,dy=(Y-cy)*sy2;if(dx>-th&&dx<L&&dy>-th&&dy<th)cvv+=1.f;if(dy>-th&&dy<L&&dx>-th&&dx<th)cvv+=1.f;};
+     {F bx0=-1.12f,bx1=1.12f,by0=-.12f,by1=.66f,L=.08f,th=.004f;auto cn=[&](F cx,F cy,F sx2,F sy2){F dx=(X-cx)*sx2,dy=(Y-cy)*sy2;if(dx>-th&&dx<L&&dy>-th&&dy<th)cvv+=1.f;if(dy>-th&&dy<L&&dx>-th&&dx<th)cvv+=1.f;};
       cn(bx0,by1,1,-1);cn(bx1,by1,-1,-1);cn(bx0,by0,1,1);cn(bx1,by0,-1,1);}
      {F dxr=fabsf(X-ccx),dyr=fabsf(Y-ccy);if(D.sphere&&D.tl>2.5){if(fabsf(rr-.045f)<.002f)cvv+=.7f;if((dxr<.0015f&&dyr>.06f&&dyr<.09f)||(dyr<.0015f&&dxr>.06f&&dxr<.09f))cvv+=.7f;}}
      V hud(.3f,1.f,1.1f);col=col+c+hud*(cvv*.6f);
-     F tc=0;tc+=textCov(D.tgt.c_str(),(int)(fmaxf((F)D.tl-.3f,0.f)*40.f),-.74f,.555f,.036f,X,Y,pwX,0);
-     if(!D.rangeS.empty())tc+=textCov(D.rangeS.c_str(),999,-.74f,.51f,.03f,X,Y,pwX,0);
+     F tc=0;tc+=textCov(D.tgt.c_str(),(int)(fmaxf((F)D.tl-.3f,0.f)*40.f),-1.08f,.625f,.04f,X,Y,pwX,0);
+     if(!D.rangeS.empty())tc+=textCov(D.rangeS.c_str(),999,-1.08f,.575f,.032f,X,Y,pwX,0);
      col=col+V(.3f,1.f,1.1f)*(tc*.9f);
      if(fl>0)col=col+V(.6f,.8f,1.f)*fl;
      // glass: faint diagonal sheen
