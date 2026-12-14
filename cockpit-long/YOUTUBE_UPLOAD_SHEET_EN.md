@@ -49,8 +49,8 @@ NASA NSSDC Moon fact sheet; NASA International Space Station facts; GPS.gov spac
 ## 4. Category
 Science & Technology
 
-## 5. Hidden tags (505 characters)
-space, solar system, planets, Earth to Neptune, journey through the solar system, spaceship cockpit, scale of the universe, how far is the Moon, how far is the Sun, Kármán line, International Space Station, GPS satellites, geostationary orbit, Moon distance, Apollo 8, Artemis II, Mercury, Venus, Mars, asteroid belt, Ceres, Jupiter, Saturn, Uranus, Neptune, Voyager 1, Voyager 2, light travel time, astronomical unit, space facts, science explained, astronomy, अंतरिक्ष, सौर मंडल, ग्रह, नेपच्यून, चंद्रमा
+## 5. Hidden tags (469 characters)
+space, solar system, planets, Earth to Neptune, journey through the solar system, spaceship cockpit, scale of the universe, how far is the Moon, Kármán line, International Space Station, GPS satellites, geostationary orbit, Moon distance, Apollo 8, Artemis II, Mars, asteroid belt, Ceres, Jupiter, Saturn, Uranus, Neptune, Voyager 1, Voyager 2, light travel time, astronomical unit, space facts, science explained, astronomy, अंतरिक्ष, सौर मंडल, ग्रह, नेपच्यून, चंद्रमा
 
 ## 6. Pinned comment
 Which planet surprised you the most on this trip, and how far would YOU fly before turning back? Tell us below! If you enjoyed the journey, like, share and subscribe so we can keep flying out into the universe!
