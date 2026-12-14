@@ -1,0 +1,32 @@
+Come on a journey from Earth to the edge of everything we can see, from inside a spaceship cockpit. We fly one straight line at 17 km/s, the real speed of Voyager 1, and stop at every planet, then the edge of the solar system, the nearest star, the centre of the Milky Way, Andromeda, the Virgo cluster, the Great Attractor, the cosmic web and the edge of the observable universe. At every stop the ship's computers show the real distance and the real travel time in hours, days, years and light years, for that leg and the total from Earth.
+
+CHAPTERS
+0:00 Earth, the starting point
+0:38 Moon
+0:55 Venus
+1:20 Mercury
+1:44 The Sun
+2:12 Mars
+2:40 Jupiter
+3:07 Saturn
+3:31 Uranus
+3:55 Neptune
+4:19 Pluto
+4:41 Edge Of The Sun's Bubble
+5:05 Oort Cloud
+5:33 Proxima Centauri
+6:00 Centre Of The Milky Way
+6:31 Andromeda Galaxy
+6:58 Virgo Cluster
+7:13 Great Attractor
+7:35 The Cosmic Web
+7:55 Edge Of The Observable Universe
+8:30 The end
+
+HONEST LIMITS: one straight line, planets assumed lined up, constant 17 km/s, no acceleration or braking time. Real spacecraft use curved paths and gravity assists, so real trips differ. The cockpit and every image are an original 3D animation, not real photos.
+
+Subscribe to Zapzapper for hidden engineering and "what if" explainers. Comment where we should go next.
+
+Visuals: original 3D animation rendered in C++ (artistic, not to scale). Voice-over generated with Kokoro text-to-speech (AI voice). No stock footage, no music.
+
+#space #universe #solarsystem #voyager #scale

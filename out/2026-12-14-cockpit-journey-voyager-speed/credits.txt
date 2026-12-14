@@ -1,0 +1,4 @@
+Visuals: original procedural 3D rendered in C++ (source: cpp3d/cockpit/cockpit.cpp and cpp3d/day2/planets.cpp in the repo). No stock footage, no other creators' footage.
+Voice: generated with Kokoro (am_adam). No music.
+Channel logo (end frame): Zapzapper avatar, owned by the channel.
+Independent review: the skill's required review by GPT-6.3-Astra with Video Tool was NOT available; only self-review by frame sampling was done.

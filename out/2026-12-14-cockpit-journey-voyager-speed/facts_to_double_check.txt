@@ -1,0 +1,11 @@
+FACTS TO DOUBLE-CHECK BEFORE UPLOAD (numbers are computed at v = 17 km/s, Voyager 1's approximate speed (~16.9 km/s), straight line, planets aligned)
+- Route: Earth-Moon 384,400 km; Venus 0.277 AU from Earth at closest; Mercury 0.33 AU; Sun 0.382 AU further; Mars/Jupiter/Saturn/Uranus/Neptune/Pluto use mean orbital radii as legs (1.524, 3.68, 4.34, 9.65, 10.88, 9.4 AU in our model). Real distances vary a lot with orbital position. Check cpp3d/cockpit/route.py.
+- Heliopause ~120 AU total (Voyager 1 crossed in 2012 at ~121 AU). NASA: Voyager 1 needs ~300 years to reach the Oort cloud's inner edge (estimates of the edge vary).. Oort cloud inner edge ~2,000 AU (estimates range 1,000-5,000 AU); never directly observed.
+- Proxima Centauri 4.24 ly; at 17 km/s -> ~74,800 years (~15x recorded history of ~5,000 years). Voyager 1 speed ~17 km/s.
+- Edge: 820 trillion years = ~59,000x the universe's age (13.8 billion years). Andromeda 44 billion years = ~3.2x.
+- Milky Way centre ~26,000 ly; Sgr A* ~4 million solar masses; Sun orbits galaxy every ~230 million years; galaxy ~100,000 ly across.
+- Andromeda ~2.5 million ly, ~1 trillion stars, merger with Milky Way in ~4.5 billion years.
+- Virgo cluster ~54 million ly (some sources 53-65), >1,000 galaxies. Great Attractor ~220 million ly (Laniakea supercluster). Sloan Great Wall >1 billion ly. Cosmic-web voids hundreds of millions of ly.
+- Edge of observable universe 46.5 billion ly (comoving). Because space expands, even light could never reach those regions.
+- CMB released ~380,000 years after the Big Bang.
+- Solar-system facts: Moon drifts away 3.8 cm/yr; Venera landers survived ~2 h; Venus surface ~465 C; Mercury year 88 days, -180 to 430 C; Sun 99.8% of system mass, light ~8 min; Mars gravity 38%; Perseverance ~7 months; Olympus Mons ~22 km; Juno 5 yr; Great Red Spot observed >150 yr; Jupiter >2.5x mass of all other planets; Cassini 7 yr; Saturn ring ~10 m thick in places; Saturn density < water; Voyager 2 8.5 yr to Uranus, 12 yr to Neptune; Uranus tilt ~98 deg; Neptune winds ~2,000 km/h; New Horizons 9.5 yr; Pluto year 248 yr; Pluto smaller than the Moon.
