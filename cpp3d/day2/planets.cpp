@@ -36,13 +36,14 @@ static F craters(V p,F scale,F seed){V q=p*scale;int X=(int)floorf(q.x),Y=(int)f
  return hgt;}
 // --- camera/scene helpers
 static V rotY(V p,F a){F c=cosf(a),s=sinf(a);return V(p.x*c+p.z*s,p.y,-p.x*s+p.z*c);}
+static F MWK=1.f;
 static V stars(V d,F bright){V c;F m=0;for(int s=0;s<2;s++){F sc=s?170.f:70.f;V q=d*sc;int X=(int)floorf(q.x),Y=(int)floorf(q.y),Z=(int)floorf(q.z);F r=h3(X+s*5,Y,Z);
   if(r>0.985f){V ce(X+.5f,Y+.5f,Z+.5f);F dd=len(q-ce-V(h3(X,Y+1,Z)-.5f,h3(X,Y,Z+1)-.5f,h3(X+1,Y,Z)-.5f)*.6f);F b=expf(-dd*dd*90.f)*(0.3f+(r-.985f)*40.f);m+=b;
    c=c+V(1.f,.9f+.1f*h3(X,Y+2,Z),.8f+.2f*h3(X+3,Y,Z))*b;}}
- F mw=fbm(d*3.f+V(4,2,1),4);F band=expf(-powf(d.y*2.2f+0.3f*sinf(d.x*2.f),2.f)*3.f);c=c+V(.35f,.38f,.5f)*(band*mw*mw*.9f);return c*bright;}
+ F mw=fbm(d*3.f+V(4,2,1),4);F band=expf(-powf(d.y*2.2f+0.3f*sinf(d.x*2.f),2.f)*3.f);c=c+V(.35f,.38f,.5f)*(band*mw*mw*.9f*MWK);return c*bright;}
 struct Pal{V c[6];};
 static V ramp(const V*c,int n,F t){t=clampf(t)*(n-1);int i=(int)t;if(i>=n-1)return c[n-1];return mixv(c[i],c[i+1],t-i);}
-enum K{EARTH,SUN,MERCURY,VENUS,MARS,JUPITER,SATURN,URANUS,NEPTUNE,LINEUP};
+enum K{EARTH,SUN,MERCURY,VENUS,MARS,JUPITER,SATURN,URANUS,NEPTUNE,LINEUP,MOON,PLUTO};
 struct Seg{int k;double t0,t1;};
 static vector<Seg> segs;
 static int kindOf(const string&s){const char*n[]={"earth","sun","mercury","venus","mars","jupiter","saturn","uranus","neptune","lineup"};for(int i=0;i<10;i++)if(s==n[i])return i;return 0;}
@@ -54,6 +55,8 @@ static V albedo(int k,V p,F t,F *spec,F *emis){*spec=0;*emis=0;
   V c=mixv(ocean,ground,land);*spec=(1-land)*.6f;F cl=fbm(p*3.6f+V(t*.01f,0,0),6);cl=sstep(.5f,.72f,cl);c=mixv(c,V(.95f,.95f,.97f),cl*.9f);*spec*=(1-cl);return c;}
  case MERCURY:{F h=fbm(p*5.f,8);F cr=craters(p,9.f,3.f)+craters(p,22.f,8.f)*.6f+craters(p,60.f,2.f)*.4f+craters(p,170.f,6.f)*.3f+craters(p,520.f,4.f)*.2f;F g=.17f+.2f*h+cr*.09f;g=clampf(g,.05f,.9f);return V(g*1.02f,g*.97f,g*.92f);}
  case MARS:{F h=fbm(p*4.f,8);F cr=craters(p,12.f,5.f)*.5f+craters(p,40.f,1.f)*.35f+craters(p,160.f,2.f)*.3f+craters(p,500.f,9.f)*.2f;V c=mixv(V(.55f,.22f,.1f),V(.78f,.45f,.25f),h);c=c*(1+cr*.25f);F d=fbm(p*14.f,4);c=c*(.8f+.4f*d);F cap=sstep(.86f,.93f,fabsf(p.y));return mixv(c,V(.9f,.9f,.92f),cap);}
+ case MOON:{F h=fbm(p*4.f,8);F mar=sstep(.5f,.6f,fbm(p*1.7f+V(5,2,1),4));F cr=craters(p,14.f,3.f)*.6f+craters(p,50.f,8.f)*.4f+craters(p,200.f,5.f)*.3f;F g=.36f+.2f*h+cr*.06f;g*=1.f-.45f*mar;g=clampf(g,.06f,.95f);return V(g,g*.985f,g*.95f);}
+ case PLUTO:{F h=fbm(p*4.f,7);F cr=craters(p,30.f,2.f)*.3f;V c=mixv(V(.62f,.45f,.35f),V(.85f,.75f,.65f),h);F lon=atan2f(p.z,p.x);F dd=((lon-1.2f)*(lon-1.2f))/(.5f*.5f)+((p.y-.1f)*(p.y-.1f))/(.35f*.35f);F heart=expf(-dd*.9f);c=mixv(c,V(.95f,.92f,.88f),heart*.9f);F dk=sstep(.25f,.0f,fabsf(p.y+.1f))*sstep(.3f,.6f,fbm(p*3.f+V(2,2,2),4));c=mixv(c,V(.32f,.14f,.1f),dk*.8f);return c*(1.f+cr*.15f);}
  case VENUS:{F w=fbm(V(p.x*2.f,p.y*5.f,p.z*2.f)+V(t*.01f,0,0),6);F s=fbm(p*7.f+V(w*2.f,0,t*.02f),5);V a(.85f,.66f,.32f),b(.92f,.78f,.5f),c(.62f,.4f,.18f);return mixv(mixv(a,b,w),c,sstep(.55f,.8f,s)*.6f);}
  case JUPITER:{F lat=p.y;F w=fbm(V(p.x*2.5f,p.y*3.f,p.z*2.5f)+V(0,0,t*.004f),6);F bd=sinf((lat+w*.18f)*17.f)*.5f+.5f;F fine=fbm(V(p.x*3.f,p.y*30.f,p.z*3.f),5);
   V pal[5]={V(.93f,.85f,.7f),V(.78f,.55f,.35f),V(.55f,.34f,.22f),V(.95f,.9f,.8f),V(.7f,.45f,.3f)};V c=ramp(pal,5,bd*.8f+fine*.4f);
@@ -104,7 +107,7 @@ static V shadeSphere(int k,const Cam&C,V ro,V rd,F t,bool *hit,F *tt,V center,F 
  F wrap=k==VENUS||k==JUPITER||k==SATURN||k==URANUS||k==NEPTUNE?.25f:0.f;diff=clampf((nl+wrap)/(1.f+wrap));
  V col=al*diff*1.0f;
  // emboss for rocky
- if(k==MERCURY||k==MARS){F e2;F s2;V p2=nrm(pr+rotY(Lh,spin)*0.0035f);V al2=albedo(k,p2,t,&s2,&e2);F dd=(al2.x-al.x);col=col*clampf(1.f+dd*6.f,.5f,1.7f);}
+ if(k==MERCURY||k==MARS||k==MOON||k==PLUTO){F e2;F s2;V p2=nrm(pr+rotY(Lh,spin)*0.0035f);V al2=albedo(k,p2,t,&s2,&e2);F dd=(al2.x-al.x);col=col*clampf(1.f+dd*6.f,.5f,1.7f);}
  Look lk=look(k);V vv=rd*-1.f;F fr=powf(1.f-clampf(dot(n,vv)),3.f);col=col+lk.atm*(fr*lk.rim*clampf(nl*.9f+.35f)*1.3f);
  if(sp>0){V hh=nrm(Lh+vv);col=col+V(1,1,1)*(powf(clampf(dot(n,hh)),90.f)*sp*.9f*clampf(nl*4.f));}
  return col;}
