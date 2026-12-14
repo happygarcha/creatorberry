@@ -8,6 +8,8 @@ bg, tim, vo, ov, out, total = sys.argv[1], json.load(open(sys.argv[2])), sys.arg
 vo, ov = sys.argv[3], sys.argv[4]
 tim = json.load(open(sys.argv[2]))
 ass = out + ".ass"; B.write_ass(ass, B.caption_events(tim, 0, total))
+if os.environ.get("CAP_TOP"):  # cockpit film: keep captions off the data screens
+    t = open(ass).read().replace("DejaVu Sans,58,","DejaVu Sans,42,").replace(",3,10,0,2,120,120,150,1",",3,8,0,8,200,200,34,1"); open(ass,"w").write(t)
 r = subprocess.run(["ffmpeg","-hide_banner","-i",vo,"-af","loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json","-f","null","-"],capture_output=True,text=True)
 m = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.S).group(0))
 af = (f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
@@ -19,6 +21,6 @@ cmd = ["ffmpeg","-y","-hide_banner","-loglevel","error","-i",bg,"-i",vo,
        "-f","lavfi","-i",f"color=c=white@0.85:s=1920x8:r=30",
        "-loop","1","-framerate","30","-t",f"{total:.3f}","-i",ov,
        "-filter_complex",fc,"-filter_complex_script" if False else "-map","[v]","-map","1:a","-af",af,
-       "-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-ar","48000",
+       "-c:v","libx264","-preset","medium","-crf",os.environ.get("CRF","18"),"-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-ar","48000",
        "-t",f"{total:.3f}","-movflags","+faststart",out]
 subprocess.run(cmd, check=True); print("wrote", out)
