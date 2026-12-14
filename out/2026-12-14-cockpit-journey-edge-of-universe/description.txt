@@ -1,0 +1,32 @@
+A spaceship cockpit, real numbers. We fly one straight line from Earth at 10% of the speed of light (about 30,000 km every second) and stop at every planet, then the edge of the solar system, the nearest star, the centre of the Milky Way, Andromeda, the Virgo cluster, the Great Attractor, the cosmic web and finally the edge of the observable universe. At every stop the ship's computers show the distance and the travel time for that leg and the total from Earth.
+
+CHAPTERS
+0:00 Earth, the starting point
+0:32 Moon
+0:49 Venus
+1:12 Mercury
+1:36 The Sun
+2:04 Mars
+2:29 Jupiter
+2:54 Saturn
+3:18 Uranus
+3:41 Neptune
+4:06 Pluto
+4:27 Edge Of The Sun's Bubble
+4:52 Oort Cloud
+5:15 Proxima Centauri
+5:38 Centre Of The Milky Way
+6:06 Andromeda Galaxy
+6:31 Virgo Cluster
+6:46 Great Attractor
+7:08 The Cosmic Web
+7:27 Edge Of The Observable Universe
+8:03 The end
+
+HONEST LIMITS: this is an idealised trip. One straight line, planets assumed lined up, constant 0.1c, no acceleration or braking time. The distances come from real astronomy (see facts list); the cockpit, ship and every image are an original animation, not real photos.
+
+Subscribe to Zapzapper for hidden engineering and "what if" explainers. Comment where the ship should go next.
+
+Visuals: original 3D animation rendered in C++ (artistic, not to scale). Voice-over generated with Kokoro text-to-speech (AI voice). No stock footage, no music.
+
+#space #universe #solarsystem #whatif #scale
