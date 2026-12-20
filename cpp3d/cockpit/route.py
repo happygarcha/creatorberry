@@ -34,7 +34,8 @@ def fmt_time(s):
     if y<1e6: return f"{y:,.0f} YEARS"
     if y<9.5e8: return f"{y/1e6:,.0f} MILLION YEARS"
     if y<1e12: return f"{y/1e9:,.1f} BILLION YEARS"
-    return f"{y/1e12:,.1f} TRILLION YEARS"
+    if y<1e15: return f"{y/1e12:,.1f} TRILLION YEARS"
+    return f"{y/1e15:,.1f} QUADRILLION YEARS"
 def fmt_dist(m):
     if m<1e11: return f"{m/1000:,.0f} KM"
     if m<1e14: return f"{m/AU:,.2f} AU"
@@ -43,7 +44,8 @@ def fmt_dist(m):
     ly=m/LY
     if ly<1e6: return f"{ly:,.1f} LIGHT YEARS" if ly<100 else f"{ly:,.0f} LIGHT YEARS"
     if ly<9.5e8: return f"{ly/1e6:,.1f} MILLION LIGHT YEARS"
-    return f"{ly/1e9:,.1f} BILLION LIGHT YEARS"
+    if ly<1e12: return f"{ly/1e9:,.1f} BILLION LIGHT YEARS"
+    return f"{ly/1e12:,.2f} TRILLION LIGHT YEARS"
 def table():
     out=[];tot=0
     for s in STOPS:

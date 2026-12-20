@@ -7,7 +7,7 @@
 #undef main
 #include <cstring>
 
-struct Stop{string id,kind,name,legDist,legTime,totDist,totTime,lightTime;double t0,t1,legM,totM,legS,totS;int idx;};
+struct Stop{string id,kind,name,legDist,legTime,totDist,totTime,lightTime;double t0,t1,legM,totM,legS,totS;int idx;int mode=0;string lab[5];double tsec=0,tempK=0;};
 static vector<Stop> ST;
 static unsigned char ATL[448*336];
 static const double AU_=1.495978707e11,LY_=9.4607304725808e15;
@@ -18,10 +18,13 @@ static string commas(double v,int dec){char b[64];snprintf(b,64,"%.*f",dec,v);st
 static string fmtTime(double s){const double D=86400.,Y=D*365.25;
  if(s<120)return commas(s,1)+" SECONDS";if(s<7200)return commas(s/60,0)+" MINUTES";if(s<2*D)return commas(s/3600,1)+" HOURS";
  if(s<Y)return commas(s/D,0)+" DAYS";if(s<10*Y)return commas(s/D,0)+" DAYS ("+commas(s/Y,1)+" YEARS)";
- double y=s/Y;if(y<1e6)return commas(y,0)+" YEARS";if(y<9.5e8)return commas(y/1e6,0)+" MILLION YEARS";if(y<1e12)return commas(y/1e9,1)+" BILLION YEARS";return commas(y/1e12,1)+" TRILLION YEARS";}
+ double y=s/Y;if(y<1e6)return commas(y,0)+" YEARS";if(y<9.5e8)return commas(y/1e6,0)+" MILLION YEARS";if(y<1e12)return commas(y/1e9,1)+" BILLION YEARS";if(y<1e15)return commas(y/1e12,1)+" TRILLION YEARS";return commas(y/1e15,1)+" QUADRILLION YEARS";}
+static string fmtSci(double v,const char*unit){int e=(int)floor(log10(v));double m=v/pow(10.,e);char b[48];snprintf(b,48,"%.1fE%+d %s",m,e,unit);return b;}
+static string fmtClock(double s){return s<1?fmtSci(s,"SECONDS"):fmtTime(s);}
+static string fmtKelvin(double k){char b[32];if(k<10){snprintf(b,32,"%.2f K",k);return b;}if(k<1e5)return commas(k,0)+" K";return fmtSci(k,"K");}
 static string fmtDist(double m){
  if(m<1e11)return commas(m/1000,0)+" KM";if(m<1e14)return commas(m/AU_,2)+" AU";if(m<1.5e15){if(m<2.9e13)return commas(m/AU_,0)+" AU";char b[32];snprintf(b,32," AU (%.3f LY)",m/LY_);return commas(m/AU_,0)+b;}
- double ly=m/LY_;if(ly<1e6)return ly<100?commas(ly,1)+" LIGHT YEARS":commas(ly,0)+" LIGHT YEARS";if(ly<9.5e8)return commas(ly/1e6,1)+" MILLION LIGHT YEARS";return commas(ly/1e9,1)+" BILLION LIGHT YEARS";}
+ double ly=m/LY_;if(ly<1e6)return ly<100?commas(ly,1)+" LIGHT YEARS":commas(ly,0)+" LIGHT YEARS";if(ly<9.5e8)return commas(ly/1e6,1)+" MILLION LIGHT YEARS";if(ly<1e12)return commas(ly/1e9,1)+" BILLION LIGHT YEARS";return commas(ly/1e12,2)+" TRILLION LIGHT YEARS";}
 
 // ---------- text via atlas ----------
 static F atl(int c,F fx,F fy){int ch=c-32;if(ch<0||ch>=96)return 0;int cx=ch%16,cy=ch/16;fx=clampf(fx,0,.999f);fy=clampf(fy,0,.999f);
@@ -35,7 +38,7 @@ static F textCov(const char*s,int lim,F x,F yt,F h,F px,F py,F pw,int al){
 
 // ---------- per-frame data ----------
 struct FD{int cur,prev;double tl,dur;F u,t;string name,legD,legT,totD,totT,light,elapsed,dist,eta,speed,speedKm,rangeS,idxS,tgt;F spd;
- vector<string> route;F scroll;F scaleFill;F p;V amb;bool sphere;F warp,flash;};
+ int mode=0;vector<string> labs;string tstr,kstr,stat;vector<string> route;F scroll;F scaleFill;F p;V amb;bool sphere;F warp,flash;};
 static int sphereK(const string&id){const char*n[]={"earth","moon","venus","mercury","sun","mars","jupiter","saturn","uranus","neptune","pluto"};int k[]={EARTH,MOON,VENUS,MERCURY,SUN,MARS,JUPITER,SATURN,URANUS,NEPTUNE,PLUTO};
  for(int i=0;i<11;i++)if(id==n[i])return k[i];return -1;}
 static F radKm(int k){switch(k){case EARTH:return 6371;case MOON:return 1737;case VENUS:return 6052;case MERCURY:return 2440;case SUN:return 696340;case MARS:return 3390;case JUPITER:return 69911;case SATURN:return 58232;case URANUS:return 25362;case NEPTUNE:return 24622;case PLUTO:return 1188;}return 1;}
@@ -57,6 +60,28 @@ static V galaxyField(V rd,F t,F dens,F zs,F centreW,int flavor){F a=rd.x/rd.z,b=
  return col;}
 static F ridge(V p,int o){F v=fbm(p,o);return 1.f-fabsf(2.f*v-1.f);}
 
+
+static V cmbCol(V q,F t){V p=q*2.2f+V(t*.004f,0,t*.003f);F v=fbm(p,6)*.6f+fbm(p*3.f+V(7,3,1),4)*.4f;V pal[6]={V(.01f,.02f,.35f),V(.05f,.35f,.85f),V(.5f,.85f,.9f),V(1.f,.95f,.7f),V(1.f,.5f,.2f),V(.6f,.08f,.05f)};return ramp(pal,6,sstep(.15f,.85f,v));}
+// lattice of bubble universes (3D DDA). multi=0: identical bubbles, ours in gold; multi=1: foam of different universes
+static V bubbleField(V rd,F t,F u,int multi){
+ F sp=multi?2.3f:3.4f;V ro=multi?V(t*.35f,.3f*sinf(t*.3f),t*.55f-6.f):V(0,0,-(5.5f+10.f*sstep(0.f,1.f,u)));
+ V p=ro*(1.f/sp)+V(.5f,.5f,.5f);int ix=(int)floorf(p.x),iy=(int)floorf(p.y),iz=(int)floorf(p.z);
+ int sx=rd.x>0?1:-1,sy=rd.y>0?1:-1,sz=rd.z>0?1:-1;
+ F tdx=fabsf(1.f/(fabsf(rd.x)>1e-5f?rd.x:1e-5f)),tdy=fabsf(1.f/(fabsf(rd.y)>1e-5f?rd.y:1e-5f)),tdz=fabsf(1.f/(fabsf(rd.z)>1e-5f?rd.z:1e-5f));
+ F tmx=((sx>0?ix+1:ix)-p.x)/(fabsf(rd.x)>1e-5f?rd.x:1e-5f),tmy=((sy>0?iy+1:iy)-p.y)/(fabsf(rd.y)>1e-5f?rd.y:1e-5f),tmz=((sz>0?iz+1:iz)-p.z)/(fabsf(rd.z)>1e-5f?rd.z:1e-5f);
+ V bg=V(.004f,.006f,.02f)+stars(rd,.35f)*.5f;V col=bg;F fogk=multi?.035f:.05f;
+ for(int it=0;it<16;it++){
+  F hh=h3(ix,iy,iz);V ce=V((F)ix,(F)iy,(F)iz)*sp;F r=multi?sp*(.28f+.2f*h3(ix+7,iy,iz)):sp*.27f;if(multi)ce=ce+V(h3(ix,iy+3,iz)-.5f,h3(ix,iy,iz+3)-.5f,h3(ix+5,iy,iz)-.5f)*sp*.3f;
+  V oc=ro-ce;F b=dot(oc,rd);F dd=b*b-(dot(oc,oc)-r*r);
+  if(dd>0){F th=-b-sqrtf(dd);if(th>0){V n=(oc+rd*th)*(1.f/r);F sw=fbm(n*(multi?3.2f:2.4f)+V(hh*40.f,t*.03f,hh*9.f),5);F fr=powf(1.f-clampf(dot(n,rd*-1.f)),2.f);
+    bool ours=!multi&&ix==0&&iy==0&&iz==0;V cc;
+    if(ours){V pal[4]={V(.6f,.35f,.08f),V(1.4f,.95f,.3f),V(1.6f,1.3f,.8f),V(1.f,.6f,.2f)};cc=ramp(pal,4,sw)*1.1f+V(1.6f,1.2f,.5f)*fr*.9f;}
+    else if(multi){F hue=h3(ix+1,iy+2,iz+3);V pa=mixv(V(.15f,.5f,1.2f),V(1.3f,.3f,.8f),hue),pb=mixv(V(.3f,1.2f,.6f),V(1.4f,.8f,.2f),h3(ix,iy,iz+9));cc=mixv(pa,pb,sw)*.75f+mixv(pa,pb,.5f)*fr*.9f;}
+    else{cc=cmbCol(n*1.5f+V(hh*5.f,0,0),t)*.55f+V(.4f,.6f,1.f)*fr*.45f;}
+    F fog=1.f-expf(-th*fogk);return mixv(cc,bg,fog*.85f);}}
+  else if(!multi){F ms=sqrtf(fmaxf(dot(oc,oc)-b*b,0.f));bool ours=ix==0&&iy==0&&iz==0;if(ours)col=col+V(1.4f,1.f,.4f)*(expf(-powf((ms-r)/.12f,2.f))*.55f);}
+  if(tmx<tmy&&tmx<tmz){ix+=sx;tmx+=tdx;}else if(tmy<tmz){iy+=sy;tmy+=tdy;}else{iz+=sz;tmz+=tdz;}}
+ return col;}
 static V outsideScene(const Stop&S,F tl,F t,V rd,F *rangeKm){
  F dur=(F)(S.t1-S.t0);F u=clampf(tl/dur);const string&id=S.id;int sk=sphereK(id);*rangeKm=-1;
  if(sk>=0){Cam C;C.k=sk;C.t=t;C.u=u;C.rho=0;C.L=nrm(V(-.75f,.35f,-.5f));
@@ -130,6 +155,30 @@ static V outsideScene(const Stop&S,F tl,F t,V rd,F *rangeKm){
    F nd=sstep(.5f,.75f,fbm(p*3.f+V(9,9,9),4));V fc=mixv(V(.45f,.35f,1.f),V(1.f,.75f,.45f),nd);col=col+fc*(fil*al*(.35f+nd*1.1f));
    col=col+denseStars(V(p.x,p.y,1.f)*.4f,60.f,.88f,2.5f)*al*powf(r,6.f);}
   col=col+V(.05f,.03f,.12f)*expf(-r2*1.5f);return col;}
+  if(id=="unseen"){V col=stars(rd,.3f)*.35f+galaxyField(rd,t,.10f,.025f,1.f,0)*V(.6f,.8f,1.2f)*.55f;
+  F cy0=-2.6f-1.2f*u;F dd=sqrtf(a*a+(b-cy0)*(b-cy0))-2.1f;
+  if(dd<0){V hz=cmbCol(V(a,b,1.f)*.8f,t)*.30f;col=col*(1.f-sstep(0.f,-.25f,dd)*.8f)+hz*sstep(0.f,-.25f,dd);}
+  col=col+V(1.f,.75f,.4f)*expf(-dd*dd*60.f)*.7f+V(1.f,.6f,.3f)*expf(-fmaxf(dd,0.f)*3.f)*.12f*(b<0?1.f:0.f);return col;}
+ if(id=="wider")return bubbleField(rd,t,u,0);
+ if(id=="multiverse")return bubbleField(rd,t,u,1);
+ if(id=="dawn"){V col(.003f,.005f,.018f);F fil=powf(ridge(V(a*2.2f+3.f,b*2.2f,t*.02f),5),9.f);col=col+V(.10f,.14f,.5f)*fil*.5f+V(.05f,.07f,.22f)*fbm(V(a*1.5f,b*1.5f,2.f),4)*.25f;
+  F th=.955f-.07f*u;col=col+denseStars(rd,60.f,th,1.8f)*V(.7f,.85f,1.3f)+denseStars(rd,130.f,th+.02f,1.6f)*V(.7f,.85f,1.3f)+denseStars(rd,300.f,th+.03f,1.4f)*V(.8f,.9f,1.3f);
+  F gl=sstep(.2f,.9f,u);col=col+V(.4f,.6f,1.4f)*(expf(-r2*14.f)*.18f*gl);return col;}
+ if(id=="firstlight"){F cl=sstep(.3f,.8f,u+.25f*(fbm(V(a*2.f,b*2.f,5.f),3)-.5f));F v=fbm(V(a*3.f,b*3.f,t*.12f),5);V pc=mixv(V(1.2f,.45f,.12f),V(1.7f,1.25f,.8f),v)*.85f;
+  V cm=cmbCol(rd,t)*.5f;V col=mixv(pc,cm,cl);return col+V(1.f,.6f,.3f)*(expf(-r2*3.f)*.12f*(1.f-cl));}
+ if(id=="nucleo"){V col=V(.06f,.012f,.006f)+V(1.2f,.35f,.1f)*powf(fbm(V(a*2.5f,b*2.5f,t*.2f),5),2.2f)*.55f;
+  for(int l=0;l<3;l++){F s=12.f+9.f*l;F px=a*s+t*(.35f+l*.3f),py=b*s-t*(.2f+l*.15f);int X=(int)floorf(px),Y=(int)floorf(py);
+   for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){int cx=X+i,cy=Y+j;F h=h3(cx,cy,l*17+1);F ph=h*(2.f*PI);F gx=cx+.5f+.3f*sinf(t*(1.f+h)+ph),gy=cy+.5f+.3f*cosf(t*(1.3f+h)+ph*2.f);
+    F dx=px-gx,dy=py-gy;F d2=dx*dx+dy*dy;bool pn=h3(cx,cy,l*17+2)<.55f;V dc=pn?V(1.6f,.8f,.25f):V(.6f,.8f,1.6f);F rr=pn?.10f:.08f;col=col+dc*(expf(-d2/(rr*rr))*(.8f+.5f*h));
+    if(h>.88f){F fm=fmodf(t*.45f+h*5.f,1.f);F fl=expf(-fm*7.f);col=col+V(1.8f,1.6f,1.2f)*(expf(-d2*(6.f))*fl*1.2f);}}}
+  return col;}
+ if(id=="inflation"){V col(.012f,.0f,.035f);F ang=atan2f(b,a);
+  for(int l=0;l<5;l++){F zf=fmodf(l/5.f+t*.28f,1.f);F al=sinf(zf*PI);al*=al;F s=1.2f*expf(zf*4.6f);F px=a*s,py=b*s;F r=ridge(V(px,py,l*3.f+t*.05f),4);F pat=powf(r,6.f)*.8f;
+   F gl=fabsf(fmodf(px*1.5f+100.f,1.f)-.5f)<.02f||fabsf(fmodf(py*1.5f+100.f,1.f)-.5f)<.02f?.35f:0.f;V cc=mixv(V(.4f,.2f,1.4f),V(1.4f,1.2f,1.7f),zf);col=col+cc*((pat+gl)*al);}
+  F st=powf(.5f+.5f*sinf(ang*30.f+fbm(V(ang*2.f,t*.1f,0),2)*5.f),14.f)*sstep(.03f,.2f,sqrtf(r2))*(1.f-sstep(0.f,1.f,sqrtf(r2)));col=col+V(.6f,.7f,1.6f)*st*.35f;
+  return col+V(.7f,.5f,1.5f)*expf(-r2*6.f)*.18f;}
+ if(id=="beginning"){F r=sqrtf(r2);F e=sstep(0.f,1.f,u);F core=expf(-r2*(70.f-58.f*e));V col=V(1.8f,1.5f,1.1f)*core*(1.2f+1.5f*e)+V(1.f,.75f,.4f)*expf(-r*(6.f-3.f*e))*.45f*u;
+  F ang=atan2f(b,a);col=col+V(1.f,.8f,.5f)*(powf(.5f+.5f*sinf(ang*20.f+t*.6f),10.f)*expf(-r*2.5f)*.3f*u);col=col+stars(rd,.3f)*(.3f*(1.f-u));return col*(1.f-.5f*sstep(.9f,1.f,u));}
  if(id=="edge"||id=="outro"||S.kind=="cmb"||S.kind=="outro"){F f=id=="outro"?1.f:sstep(.05f,.6f,u*1.4f);V st=stars(rd,.5f)*(1.f-f);F sp=a*.0f;(void)sp;
   V q=rd*2.2f+V(t*.004f,0,t*.003f);F v=fbm(q,6)*.6f+fbm(q*3.f+V(7,3,1),4)*.4f;
   V pal[6]={V(.01f,.02f,.35f),V(.05f,.35f,.85f),V(.5f,.85f,.9f),V(1.f,.95f,.7f),V(1.f,.5f,.2f),V(.6f,.08f,.05f)};V cm=ramp(pal,6,sstep(.15f,.85f,v));
@@ -174,11 +223,11 @@ static V drawLeft(const FD&D,F px,F py,F pw,F t){const ScrBox&B=SL;V c(.01f,.035
 
 static V drawCenter(const FD&D,F px,F py,F pw,F t){const ScrBox&B=SC;V c(.012f,.04f,.05f);V cy(.25f,.95f,1.1f),am(1.6f,1.05f,.3f),dim(.12f,.4f,.5f),wh(1.2f,1.2f,1.2f);
  F cx=(B.x0+B.x1)*.5f;F tl=(F)D.tl;
- line(c,D.cur==0?"STARTING POINT":"NAV TARGET",99,B.x0+.03f,B.yt-.012f,.028f,dim*1.7f,px,py,pw,0);line(c,D.idxS.c_str(),99,B.x1-.03f,B.yt-.012f,.028f,dim*1.7f,px,py,pw,2);
+ line(c,D.mode==1?"TIME TARGET":(D.cur==0?"STARTING POINT":"NAV TARGET"),99,B.x0+.03f,B.yt-.012f,.028f,dim*1.7f,px,py,pw,0);line(c,D.idxS.c_str(),99,B.x1-.03f,B.yt-.012f,.028f,dim*1.7f,px,py,pw,2);
  F nh=fminf(.07f,(B.x1-B.x0-.06f)/(D.name.size()*.5f));int lim=(int)(fmaxf(tl-.4f,0.f)*38.f);
  line(c,D.name.c_str(),lim,cx,B.yt-.052f,nh,am,px,py,pw,1);
  if(fabsf(py-(B.yt-.142f))<.0012f&&px>B.x0+.02f&&px<B.x1-.02f)c=c+cy*.6f;
- const char*lab[5]={"LEG DISTANCE","LEG TIME AT 17 KM/S","TOTAL FROM EARTH","TOTAL TIME","LIGHT TAKES"};const string*val[5]={&D.legD,&D.legT,&D.totD,&D.totT,&D.light};
+ const char*labd[5]={"LEG DISTANCE","LEG TIME AT 17 KM/S","TOTAL FROM EARTH","TOTAL TIME","LIGHT TAKES"};const char*lab[5];for(int k=0;k<5;k++)lab[k]=D.mode==1?D.labs[k].c_str():labd[k];const string*val[5]={&D.legD,&D.legT,&D.totD,&D.totT,&D.light};
  for(int k=0;k<5;k++){F yt=B.yt-.158f-k*.066f;F t0=2.3f+k*.75f;int lm=(int)(fmaxf(tl-t0,0.f)*34.f);if(lm<=0)continue;
   line(c,lab[k],lm,B.x0+.03f,yt-.012f,.024f,cy*.9f,px,py,pw,0);
   F lw=strlen(lab[k])*.012f+.05f;F vh=fminf(.04f,(B.x1-B.x0-.06f-lw)/(val[k]->size()*.5f));
@@ -189,8 +238,8 @@ static V drawCenter(const FD&D,F px,F py,F pw,F t){const ScrBox&B=SC;V c(.012f,.
 static V drawRight(const FD&D,F px,F py,F pw,F t){const ScrBox&B=SR;V c(.01f,.035f,.05f);V cy(.25f,.95f,1.1f),am(1.6f,1.05f,.3f),dim(.12f,.4f,.5f),gr(.3f,1.3f,.5f);
  line(c,"SHIP STATUS",99,B.x0+.03f,B.yt-.012f,.032f,cy,px,py,pw,0);line(c,"ONLINE",99,B.x1-.03f,B.yt-.012f,.028f,gr*ledBlink(t,3,2.f),px,py,pw,2);
  if(fabsf(py-(B.yt-.052f))<.0012f&&px>B.x0+.02f&&px<B.x1-.02f)c=c+cy*.5f;
- line(c,"SPEED",99,B.x0+.03f,B.yt-.066f,.024f,dim*1.6f,px,py,pw,0);line(c,D.speed.c_str(),99,B.x0+.03f,B.yt-.09f,.075f,am,px,py,pw,0);line(c,D.speedKm.c_str(),99,B.x1-.03f,B.yt-.1f,.03f,cy,px,py,pw,2);
- const char*lab[3]={"ELAPSED","DISTANCE","ARRIVAL IN"};const string*val[3]={&D.elapsed,&D.dist,&D.eta};
+ line(c,D.mode==1?"CLOCK":"SPEED",99,B.x0+.03f,B.yt-.066f,.024f,dim*1.6f,px,py,pw,0);line(c,D.mode==1?"REWINDING":D.speed.c_str(),99,B.x0+.03f,B.yt-.09f,D.mode==1?.06f:.075f,am,px,py,pw,0);line(c,D.mode==1?"TIME RUNS BACKWARDS":D.speedKm.c_str(),99,B.x1-.03f,B.yt-.1f,D.mode==1?.022f:.03f,cy,px,py,pw,2);
+ const char*lab[3]={"ELAPSED","DISTANCE","ARRIVAL IN"};const string*val[3]={&D.elapsed,&D.dist,&D.eta};if(D.mode==1){lab[0]="TIME SINCE BANG";lab[1]="TEMPERATURE";lab[2]="STATUS";val[0]=&D.tstr;val[1]=&D.kstr;val[2]=&D.stat;}
  for(int k=0;k<3;k++){F yt=B.yt-.19f-k*.07f;line(c,lab[k],99,B.x0+.03f,yt-.01f,.024f,dim*1.6f,px,py,pw,0);F lw=strlen(lab[k])*.012f+.05f;F vh=fminf(.036f,(B.x1-B.x0-.06f-lw)/(val[k]->size()*.5f));
   line(c,val[k]->c_str(),99,B.x1-.03f,yt,vh,k==2?am:cy*1.2f,px,py,pw,2);}
  const char*gl[3]={"PWR","SHD","NAV"};for(int k=0;k<3;k++){F yy=B.yt-.41f-k*.036f;line(c,gl[k],99,B.x0+.03f,yy+.012f,.022f,dim*1.7f,px,py,pw,0);
@@ -229,7 +278,7 @@ static V cockpit(const FD&D,F X,F Y,F pw,F t,int ypix,int xpix,bool*window){*win
 int main(int argc,char**argv){
  MWK=.22f;int W=atoi(argv[1]),H=atoi(argv[2]);int FPS=atoi(argv[3]);
  {FILE*f=fopen(argv[4],"r");char line[2048];while(fgets(line,2048,f)){string s=line;while(!s.empty()&&(s.back()=='\n'||s.back()=='\r'))s.pop_back();vector<string> p;size_t a=0;while(true){size_t b=s.find('|',a);if(b==string::npos){p.push_back(s.substr(a));break;}p.push_back(s.substr(a,b-a));a=b+1;}
-   if(p.size()<15)continue;Stop S;S.id=p[0];S.kind=p[1];S.t0=atof(p[2].c_str());S.t1=atof(p[3].c_str());S.name=p[4];S.legDist=p[5];S.legTime=p[6];S.totDist=p[7];S.totTime=p[8];S.lightTime=p[9];S.legM=atof(p[10].c_str());S.totM=atof(p[11].c_str());S.legS=atof(p[12].c_str());S.totS=atof(p[13].c_str());S.idx=atoi(p[14].c_str());ST.push_back(S);}fclose(f);}
+   if(p.size()<15)continue;Stop S;S.id=p[0];S.kind=p[1];S.t0=atof(p[2].c_str());S.t1=atof(p[3].c_str());S.name=p[4];S.legDist=p[5];S.legTime=p[6];S.totDist=p[7];S.totTime=p[8];S.lightTime=p[9];S.legM=atof(p[10].c_str());S.totM=atof(p[11].c_str());S.legS=atof(p[12].c_str());S.totS=atof(p[13].c_str());S.idx=atoi(p[14].c_str());if(p.size()>=23){S.mode=atoi(p[15].c_str());for(int k=0;k<5;k++)S.lab[k]=p[16+k];S.tsec=atof(p[21].c_str());S.tempK=atof(p[22].c_str());}ST.push_back(S);}fclose(f);}
  {FILE*f=fopen(argv[5],"rb");if(!f||fread(ATL,1,448*336,f)!=448*336){fprintf(stderr,"atlas?\n");return 1;}fclose(f);}
  double T0=argc>6?atof(argv[6]):0,T1=argc>7?atof(argv[7]):ST.back().t1;double step=argc>8?atof(argv[8]):1.0/FPS;
  vector<unsigned char> img((size_t)W*H*3);int nth=max(1u,thread::hardware_concurrency());F aspect=(F)W/H;const F pwX=2.f*TF*aspect/W;
@@ -240,12 +289,15 @@ int main(int argc,char**argv){
   F sw=sstep(0.f,1.8f,(F)D.tl);D.scroll=ci>0?pi+(ci-pi)*sw:0.f;
   D.name=S.name;D.legD=S.legDist;D.legT=S.legTime;D.totD=S.totDist;D.totT=S.totTime;D.light=S.lightTime;
   char b[64];snprintf(b,64,"%02d/%02d",ci+1,NS);D.idxS=b;
-  F x=clampf((F)(D.tl/(D.dur-1.2)));F p=ci==0?0.f:1.f-powf(1.f-x,3.f);D.p=p;double prevM=ci>0?ST[pi].totM:0,prevS=ci>0?ST[pi].totS:0;
+  F x=clampf((F)(D.tl/(D.dur-1.2)));F p=ci==0?0.f:1.f-powf(1.f-x,3.f);D.p=p;double prevM=ci>0?ST[pi].totM:S.totM,prevS=ci>0?ST[pi].totS:S.totS;
   double m=prevM+(S.totM-prevM)*p,sec=prevS+(S.totS-prevS)*p;D.elapsed=fmtTime(sec);D.dist=fmtDist(m);
-  D.eta=ci==0?string("STANDBY"):(p>.999f?string("ARRIVED"):fmtTime((S.totS-sec)));
-  F ig=ci==0?sstep((F)(S.t1-S.t0-6.),(F)(S.t1-S.t0),(F)D.tl):1.f;snprintf(b,64,"%.0f KM/S",17.f*ig);D.speed=b;snprintf(b,64,"%s KM/H",commas(61200.*ig,0).c_str());D.speedKm=b;
+  D.eta=ci==0?string(S.totM==0?"STANDBY":"CRUISING"):(p>.999f?string("ARRIVED"):fmtTime((S.totS-sec)));
+  F ig=(ci==0&&S.totM==0)?sstep((F)(S.t1-S.t0-6.),(F)(S.t1-S.t0),(F)D.tl):1.f;snprintf(b,64,"%.0f KM/S",17.f*ig);D.speed=b;snprintf(b,64,"%s KM/H",commas(61200.*ig,0).c_str());D.speedKm=b;
   D.scaleFill=clampf(log10f((F)fmax(m,1e6)/1e6f)/log10f((F)(maxM/1e6)));
-  D.sphere=sphereK(S.id)>=0;
+  D.sphere=sphereK(S.id)>=0;D.mode=S.mode;for(int k=0;k<5;k++)D.labs.push_back(S.lab[k]);
+  if(S.id=="multiverse"){D.dist=D.elapsed=D.eta="UNKNOWN";}
+  if(S.mode==1){bool pm=ci>0&&ST[pi].mode==1;double pT=pm?ST[pi].tsec:4.35e17,pK=pm?ST[pi].tempK:2.725;double lt=pow(10.,log10(pT)+(log10(S.tsec)-log10(pT))*p),lk=pow(10.,log10(pK)+(log10(S.tempK)-log10(pK))*p);
+   bool unk=S.id=="beginning"&&p>.97;D.tstr=unk?string("UNKNOWN"):fmtClock(lt);D.kstr=unk?string("UNKNOWN"):fmtKelvin(lk);D.stat=p>.999f?"ARRIVED":"REWINDING";}
   // outside geometry for the window
   F pitch=.265f;F cp=cosf(pitch),sp=sinf(pitch);F sway=.012f*sinf((F)tt*.27f),swy=.008f*sinf((F)tt*.19f+1.f);
   auto outRay=[&](F X,F Y){V r=nrm(V(X,Y,1.f));F y2=r.y*cp-r.z*sp,z2=r.y*sp+r.z*cp;return nrm(V(r.x+sway,y2+swy,z2));};
