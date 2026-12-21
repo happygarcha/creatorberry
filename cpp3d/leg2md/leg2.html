@@ -1,0 +1,192 @@
+<!doctype html><meta charset="utf-8"><title>Leg 2 - Beyond the Edge (Motion Director)</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:100vw;height:auto;max-height:100vh}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// LEG 2 "BEYOND THE EDGE" - built with the Motion Director rules. Deterministic render(t).
+// SHOT PLAN (every stop follows the same grammar; stop times come from the voice-over):
+//  -0.30..0.00  anticipation: camera dips back 3 % (ease-in)                  | rising whoosh starts
+//   0.00..1.30  warp: old scene rushes past the lens (zoom 1->1.9, fades), new scene emerges from the
+//               centre 0.6->1 (out-expo), radial streaks + soft flash          | whoosh, thump on arrival (+1.3 s)
+//   0.90..      stop number + title slide in from the left (out-expo), subtitle follows 0.1 s late | soft tick
+//   1.00..      data card rows stagger in 70 ms apart (out-back, slight overshoot)                   | tick per row
+//   whole stop  camera push-in 1.00->1.12 (ease in-out) + slow drift; 3 parallax depths per scene
+//   t1-0.35     title + card exit (faster ease-in), progress marker travels to the next dot (spring)
+// Light: ONE key light, top-left. Spheres: highlight top-left, shade bottom-right, soft shadow down-right.
+// Scenes: edge, unseen, wider, multiverse, dawn, firstlight, nucleo, inflation, beginning, outro.
+const W=1920,H=1080,TAU=Math.PI*2;
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=t=>{t=clamp(t);return t*t*(3-2*t)};
+const inOutC=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const outExpo=t=>t>=1?1:1-Math.pow(2,-10*clamp(t)*1);
+const outBack=(t,s=1.4)=>{t=clamp(t);return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+const inCubic=t=>{t=clamp(t);return t*t*t};
+const lerp=(a,b,t)=>a+(b-a)*t;
+function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const MAXT=348.8;
+// ---------- stops ----------
+const LAB0=["LEG DISTANCE","LEG TIME AT 17 KM/S","TOTAL FROM EARTH","TOTAL TIME","LIGHT TAKES"];
+const STOPS=(window.STOPSRAW||[]).map((f,i)=>({id:f[0],t0:+f[2],t1:+f[3],name:f[4],v:[f[5],f[6],f[7],f[8],f[9]],mode:+f[15],labs:+f[15]?f.slice(16,21):LAB0,i}));
+const NS=STOPS.length;
+function stopAt(t){for(let i=NS-1;i>=0;i--)if(t>=STOPS[i].t0)return STOPS[i];return STOPS[0]}
+// ---------- textures ----------
+function hash(x,y,s){let h=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(s,2147483647);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
+function vnoise(x,y,s){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+ return lerp(lerp(hash(xi,yi,s),hash(xi+1,yi,s),u),lerp(hash(xi,yi+1,s),hash(xi+1,yi+1,s),u),v)}
+function fbm(x,y,s){let a=.5,f=1,r=0;for(let o=0;o<5;o++){r+=a*vnoise(x*f,y*f,s+o);a*=.5;f*=2}return r}
+const CMBP=[[0,[18,34,130]],[.3,[50,120,215]],[.48,[225,235,235]],[.65,[250,170,70]],[1,[190,45,30]]];
+function cmbCol(v){v=clamp(v);for(let i=1;i<CMBP.length;i++)if(v<=CMBP[i][0]){const a=CMBP[i-1],b=CMBP[i],f=(v-a[0])/(b[0]-a[0]);return a[1].map((c,k)=>c+(b[1][k]-c)*f)}return CMBP[4][1]}
+function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+const CMB=(()=>{const w=1280,h=720,c=mkCanvas(w,h),x=c.getContext('2d'),im=x.createImageData(w,h);
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const v=fbm(i/150,j/150,3)*1.25-.12+ (fbm(i/38,j/38,9)-.5)*.35;const col=cmbCol(v);const k=(j*w+i)*4;im.data[k]=col[0];im.data[k+1]=col[1];im.data[k+2]=col[2];im.data[k+3]=255}
+ x.putImageData(im,0,0);return c})();
+const GRAIN=(()=>{const c=mkCanvas(256,256),x=c.getContext('2d'),im=x.createImageData(256,256),r=rng(5);for(let k=0;k<65536;k++){const v=r()*255;im.data[k*4]=im.data[k*4+1]=im.data[k*4+2]=v;im.data[k*4+3]=255}x.putImageData(im,0,0);return ctx.createPattern(c,'repeat')})();
+const VIG=(()=>{const c=mkCanvas(W,H),x=c.getContext('2d'),g=x.createRadialGradient(W*.46,H*.44,H*.35,W/2,H/2,H*1.0);g.addColorStop(0,'rgba(0,0,12,0)');g.addColorStop(1,'rgba(0,0,12,.55)');x.fillStyle=g;x.fillRect(0,0,W,H);return c})();
+// ---------- light-consistent sphere ----------
+function shadowBlob(x,y,r,a=.35){ // soft shadow falls down-right (key light top-left)
+ const sx=x+r*.14,sy=y+r*.2,g=ctx.createRadialGradient(sx,sy,r*.55,sx,sy,r*1.25);g.addColorStop(0,`rgba(0,0,14,${a})`);g.addColorStop(1,'rgba(0,0,14,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(sx,sy,r*1.25,0,TAU);ctx.fill()}
+function sphere(x,y,r,fill,opts={}){
+ if(opts.shadow!==false)shadowBlob(x,y,r,opts.sa||.32);
+ ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.clip();
+ if(typeof fill==='string'){ctx.fillStyle=fill;ctx.fillRect(x-r,y-r,2*r,2*r)}
+ else{const sc=(opts.tscale||1.0)*2*r/Math.min(fill.width,fill.height)*1.5;const ox=(opts.ox||0),oy=(opts.oy||0);
+  ctx.drawImage(fill,x-fill.width*sc/2+ox,y-fill.height*sc/2+oy,fill.width*sc,fill.height*sc)}
+ let g=ctx.createRadialGradient(x-r*.38,y-r*.42,r*.05,x-r*.1,y-r*.1,r*1.15);
+ g.addColorStop(0,'rgba(255,255,255,.38)');g.addColorStop(.35,'rgba(255,255,255,0)');g.addColorStop(.72,'rgba(0,0,20,.2)');g.addColorStop(1,'rgba(0,0,25,.62)');
+ ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore();
+ ctx.save();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=Math.max(1.5,r*.025);ctx.beginPath();ctx.arc(x,y,r-ctx.lineWidth/2,Math.PI*1.05,Math.PI*1.62);ctx.stroke();ctx.restore()}
+function glow(x,y,r,col,a){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col.replace('A',a));g.addColorStop(1,col.replace('A',0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
+// ---------- per-scene data ----------
+const R=rng(101);
+const starLayers=[0,1,2].map(d=>Array.from({length:[260,160,70][d]},()=>({x:R()*W*1.6-W*.3,y:R()*H*1.6-H*.3,r:[.9,1.6,2.8][d]*(.6+R()*.8),a:.4+R()*.6,tw:R()*TAU,gal:R()<.35,rot:R()*TAU,col:R()<.5?'200,215,255':'255,235,210'})));
+const wBub=Array.from({length:44},(_,i)=>({x:R()*W*1.8-W*.4,y:R()*H*1.8-H*.4,d:R(),ph:R()*TAU,ox:R()*600,oy:R()*400}));
+const mBub=Array.from({length:30},(_,i)=>({x:R()*W*1.2-W*.1,y:R()*H*1.2-H*.1,r:70+R()*210,h:R()*360,ph:R()*TAU,sp:.15+R()*.25,d:R()}));
+const dStars=Array.from({length:130},(_,i)=>({x:80+R()*(W-160),y:80+R()*(H-160),r:5+R()*9,d:R(),o:R()}));
+const fil=Array.from({length:7},()=>({p:[R()*W,R()*H,R()*W,R()*H,R()*W,R()*H,R()*W,R()*H],w:30+R()*60,ph:R()*TAU}));
+const fogBlobs=Array.from({length:34},()=>({x:R()*W,y:R()*H,r:260+R()*380,ph:R()*TAU,sp:.1+R()*.2,a:.5+R()*.5}));
+const photons=Array.from({length:70},()=>({x:R()*W,y:R()*H,a:R()*TAU,sp:200+R()*500,o:R()}));
+const parts=Array.from({length:80},(_,i)=>({x:R()*W,y:R()*H,ph:R()*TAU,sp:.4+R()*.8,kind:i%2,r:13+R()*3,amp:30+R()*60}));
+const fusions=[];for(let k=0;k<30;k++)fusions.push({k,x:240+R()*(W-480),y:230+R()*(H-460)});
+const rays=Array.from({length:36},()=>({a:R()*TAU,l:.6+R()*.7,w:.5+R()*1.5,ph:R()*TAU}));
+const streaks=Array.from({length:150},()=>({a:R()*TAU,r0:40+R()*160,l:200+R()*700,w:1+R()*3,o:R()}));
+// ---------- EVENTS for the sound cue sheet ----------
+const EVENTS=[];(function(){STOPS.forEach((s,i)=>{if(i>0){EVENTS.push({t:s.t0-.3,type:'riser',what:`anticipation riser into ${s.id}`});EVENTS.push({t:s.t0,type:'whoosh',what:`warp into ${s.id}`});EVENTS.push({t:s.t0+1.3,type:'thump',what:`arrival at ${s.id}`})}
+ EVENTS.push({t:s.t0+.9,type:'tick',what:`${s.id} title slides in`});for(let r=0;r<5;r++)EVENTS.push({t:s.t0+1.0+r*.07,type:'tick',what:`${s.id} card row ${r+1}`});
+ if(s.id==='dawn')dStars.slice().sort((a,b)=>a.o-b.o).forEach((d,k)=>{if(k%4==0)EVENTS.push({t:s.t0+2+k*.27,type:'chime',what:'star ignites'})});
+ if(s.id==='nucleo')fusions.forEach(f=>EVENTS.push({t:s.t0+2+f.k*.95,type:'pop',what:'fusion flash'}));
+ if(s.id==='inflation')EVENTS.push({t:s.t0+1.5,type:'riser',what:'inflation stretch riser (long)'});
+ if(s.id==='beginning'){EVENTS.push({t:s.t0+2.0,type:'boom',what:'the beginning: core ignites'});EVENTS.push({t:s.t0+30,type:'fade',what:'core dims to unknown'})}
+ if(s.id==='firstlight')EVENTS.push({t:s.t0+12,type:'chime',what:'fog clears'})});
+ EVENTS.sort((a,b)=>a.t-b.t)})();
+window.EVENTS=EVENTS;window.STOPS=STOPS;
+// ---------- scenes: (u = progress through the stop 0..1, lt = local seconds, d = duration, k = camera pan) ----------
+function par(x,y,depth,k){return[x-k.x*depth,y-k.y*depth]}
+function bgFill(c0,c1){const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,c0);g.addColorStop(1,c1);ctx.fillStyle=g;ctx.fillRect(-300,-300,W+600,H+600)}
+function starfield(k,lt,al=1,dens=3){for(let d=0;d<dens;d++){const dep=[.25,.7,1.5][d];for(const s of starLayers[d]){const[x,y]=par(s.x,s.y,dep,k);const tw=.75+.25*Math.sin(lt*1.7+s.tw);
+ ctx.globalAlpha=s.a*tw*al;if(s.gal&&d>0){ctx.save();ctx.translate(x,y);ctx.rotate(s.rot);ctx.fillStyle=`rgba(${s.col},1)`;ctx.scale(2.6,1);ctx.beginPath();ctx.arc(0,0,s.r*1.4,0,TAU);ctx.fill();ctx.restore()}
+ else{ctx.fillStyle=`rgba(${s.col},1)`;ctx.beginPath();ctx.arc(x,y,s.r,0,TAU);ctx.fill()}}}ctx.globalAlpha=1}
+function sCMB(u,lt,d,k,tint){ // wall of the early universe: parallax of two texture layers + drifting shimmer
+ ctx.fillStyle='#050816';ctx.fillRect(-300,-300,W+600,H+600);
+ for(let L=0;L<2;L++){const dep=L?1.2:.5,sc=L?2.3:1.65;ctx.globalAlpha=L?.6:1;ctx.globalCompositeOperation=L?'soft-light':'source-over';
+  const[x,y]=par(W/2,H/2,dep,k);ctx.drawImage(CMB,x-640*sc+Math.sin(lt*.07+L)*30,y-360*sc+Math.cos(lt*.05)*20,1280*sc,720*sc)}
+ ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+ const g=ctx.createLinearGradient(0,0,W*.8,H);g.addColorStop(0,'rgba(255,255,255,.12)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,30,.35)');ctx.fillStyle=g;ctx.fillRect(-300,-300,W+600,H+600)}
+function sUnseen(u,lt,d,k){bgFill('#02030a','#0a1030');starfield(k,lt,1,3);
+ // our bubble recedes to lower-left on an arc, shrinking (ease in-out), with follow-through glow
+ const p=inOutC(u),bx=lerp(1350,520,p),by=lerp(560,820,p)-Math.sin(p*Math.PI)*120,br=lerp(520,150,p);
+ const[x,y]=par(bx,by,.9,k);glow(x,y,br*2.2,'rgba(120,170,255,A)',.28*(1-.4*p));
+ sphere(x,y,br,CMB,{ox:lt*4,oy:lt*2,sa:.4});
+ ctx.fillStyle='rgba(255,210,120,.9)';ctx.font='600 28px sans-serif';ctx.textAlign='center';ctx.fillText('OUR OBSERVABLE UNIVERSE',x,y+br+54);ctx.textAlign='left'}
+function bubbleLayer(dep,k,lt,sc,gold){for(const b of wBub){if(Math.abs(b.d-dep)>.17)continue;const r=(60+dep*140)*sc*(1+.03*Math.sin(lt*.8+b.ph)),[x,y]=par(b.x,b.y,.4+dep*1.6,k);
+ if(x<-r||x>W+r||y<-r||y>H+r)continue;sphere(x,y,r,CMB,{ox:b.ox*.2+lt*3,oy:b.oy*.2,sa:.3})}}
+function sWider(u,lt,d,k){bgFill('#010208','#07102a');starfield(k,lt,.5,2);const sc=lerp(1.25,.9,ease(u));
+ bubbleLayer(.1,k,lt,sc);bubbleLayer(.35,k,lt,sc);bubbleLayer(.6,k,lt,sc);
+ // ours: gold ring that pulses, drawn in the midground
+ const[ox,oy]=par(W*.5,H*.52,1.2,k),r=190*sc;sphere(ox,oy,r,CMB,{sa:.45});
+ const pulse=1+.04*Math.sin(lt*2.2);ctx.strokeStyle='rgba(255,208,90,.95)';ctx.lineWidth=7;ctx.shadowColor='rgba(255,200,80,.9)';ctx.shadowBlur=24;ctx.beginPath();ctx.arc(ox,oy,r*1.07*pulse,0,TAU);ctx.stroke();ctx.shadowBlur=0;
+ ctx.fillStyle='rgba(255,215,120,1)';ctx.font='700 32px sans-serif';ctx.textAlign='center';ctx.fillText('US',ox,oy-r*1.22);ctx.textAlign='left';
+ bubbleLayer(.9,k,lt,sc*1.7)}
+function sMulti(u,lt,d,k){bgFill('#0a0a1a','#1a1030');starfield(k,lt,.25,1);
+ const items=mBub.slice().sort((a,b)=>a.d-b.d);for(const b of items){const x0=b.x+Math.sin(lt*b.sp+b.ph)*60,y0=b.y+Math.cos(lt*b.sp*.8+b.ph)*40,[x,y]=par(x0,y0,.3+b.d*1.7,k);const r=b.r*(.7+b.d*.6)*(1+.025*Math.sin(lt*1.1+b.ph));
+ const c1=`hsl(${b.h},70%,72%)`,c2=`hsl(${(b.h+50)%360},75%,48%)`;const cc=mkGrad(r,c1,c2);sphere(x,y,r,cc,{tscale:1,sa:.35})}
+ ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='700 130px sans-serif';ctx.textAlign='center';ctx.globalAlpha=.18+.1*Math.sin(lt*1.5);ctx.fillText('?',W*.5,H*.62);ctx.globalAlpha=1;ctx.textAlign='left'}
+const gradCache={};function mkGrad(r,c1,c2){const key=c1+c2;if(!gradCache[key]){const c=mkCanvas(64,64),x=c.getContext('2d'),g=x.createLinearGradient(0,0,64,64);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.fillRect(0,0,64,64);gradCache[key]=c}return gradCache[key]}
+function sDawn(u,lt,d,k){bgFill('#010412','#071240');
+ ctx.globalCompositeOperation='lighter';for(const f of fil){const o=lt*.15+f.ph;ctx.strokeStyle=`rgba(40,70,180,${.16+.06*Math.sin(o)})`;ctx.lineWidth=f.w;ctx.lineCap='round';ctx.beginPath();const[a,b]=par(f.p[0],f.p[1],.3,k),[c,e]=par(f.p[2],f.p[3],.3,k),[g,h]=par(f.p[4],f.p[5],.3,k),[i2,j2]=par(f.p[6],f.p[7],.3,k);ctx.moveTo(a,b);ctx.bezierCurveTo(c+Math.sin(o)*30,e,g,h+Math.cos(o)*30,i2,j2);ctx.stroke()}
+ ctx.globalCompositeOperation='source-over';starfield(k,lt,.35,1);
+ for(const s of dStars){const ti=2+s.o*(d-8)*0.8;const q=(lt-ti);if(q<0)continue;const pop=outBack(q/.6,2.2),[x,y]=par(s.x,s.y,.5+s.d*1.2,k),r=s.r*pop*(1+.06*Math.sin(lt*3+s.o*20));
+  glow(x,y,r*9,'rgba(130,170,255,A)',.55*clamp(q/.4));ctx.fillStyle='rgba(230,240,255,.95)';ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+  if(q<.5){ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(180,210,255,${.8*(1-q*2)})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r*3+q*160,0,TAU);ctx.stroke();ctx.globalCompositeOperation='source-over'}}}
+function sFirst(u,lt,d,k){const clear=ease((lt-2)/(d-6));
+ ctx.fillStyle='#050816';ctx.fillRect(-300,-300,W+600,H+600);ctx.globalAlpha=clear;const[x,y]=par(W/2,H/2,.6,k);ctx.drawImage(CMB,x-640*1.7,y-360*1.7,1280*1.7,720*1.7);ctx.globalAlpha=1;
+ const fa=1-clear*.92;ctx.globalCompositeOperation='source-over';ctx.fillStyle=`rgba(255,150,60,${.8*fa})`;ctx.fillRect(-300,-300,W+600,H+600);
+ for(const f of fogBlobs){const[fx,fy]=par(f.x+Math.sin(lt*f.sp+f.ph)*120,f.y+Math.cos(lt*f.sp*.7+f.ph)*80,.5,k);glow(fx,fy,f.r,'rgba(255,225,170,A)',.55*f.a*fa)}
+ ctx.globalCompositeOperation='lighter';for(const p of photons){const q=lt*p.sp*.3+p.o*600,x2=(p.x+Math.cos(p.a)*q)%(W+200),y2=(p.y+Math.sin(p.a)*q)%(H+200);ctx.strokeStyle=`rgba(255,240,210,${.5*clear+.1})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(p.a)*38,y2-Math.sin(p.a)*38);ctx.stroke()}ctx.globalCompositeOperation='source-over'}
+function nuc(x,y,r,kind){sphere(x,y,r,kind?'#4a8bff':'#ffb347',{sa:.4})}
+function sNuc(u,lt,d,k){bgFill('#1a0503','#401004');glow(W/2,H/2,900,'rgba(255,110,30,A)',.35);
+ const done=fusions.filter(f=>lt>=2+f.k*.95);
+ for(const p of parts){const[bx,by]=par(p.x+Math.sin(lt*p.sp+p.ph)*p.amp,p.y+Math.cos(lt*p.sp*.9+p.ph*1.3)*p.amp,.4+p.r/20*.6,k);nuc(bx,by,p.r,p.kind)}
+ for(const f of fusions){const te=2+f.k*.95,q=lt-te;if(q<-.9)continue;const[fx,fy]=par(f.x,f.y,1,k);
+  if(q<0){const a=outExpo(1+q/.9)*0,sep=lerp(110,26,ease(1+q/.9));nuc(fx-sep,fy,18,0);nuc(fx+sep,fy,18,1)} // anticipation: they approach
+  else{const sp=outBack(q/.5,2);const dr=Math.min(q,6)*18;const cx=fx+dr,cy=fy-dr*.4;ctx.save();ctx.translate(cx,cy);ctx.scale(.7+.3*sp,.7+.3*sp);[[-9,-9,0],[9,-9,1],[-9,9,1],[9,9,0]].forEach((o,i)=>{ctx.translate(0,0);nuc(o[0]*1.5,o[1]*1.5,16,o[2])});ctx.restore();
+   if(q<.8){ctx.globalCompositeOperation='lighter';glow(fx,fy,300*outExpo(q/.5),'rgba(255,230,160,A)',.9*(1-q/.8));ctx.strokeStyle=`rgba(255,240,200,${1-q/.8})`;ctx.lineWidth=5;ctx.beginPath();ctx.arc(fx,fy,20+260*outExpo(q/.7),0,TAU);ctx.stroke();ctx.globalCompositeOperation='source-over'}}}}
+function sInfl(u,lt,d,k){ctx.fillStyle='#0a0418';ctx.fillRect(-300,-300,W+600,H+600);
+ const z=lt*.55,layers=6;for(let i=0;i<layers;i++){const f=((z+i/layers)%1),s=Math.exp(f*Math.log(9)),a=Math.sin(Math.PI*f)*.9;ctx.save();ctx.translate(W/2,H/2);ctx.scale(s,s);ctx.globalAlpha=a;
+  ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(190,150,255,.65)';ctx.lineWidth=2/s;for(let g=-12;g<=12;g++){ctx.beginPath();ctx.moveTo(g*140,-H);ctx.lineTo(g*140,H);ctx.stroke();ctx.beginPath();ctx.moveTo(-W,g*140);ctx.lineTo(W,g*140);ctx.stroke()}
+  ctx.globalAlpha=a*.35;ctx.drawImage(CMB,-640*1.2,-360*1.2,1280*1.2,720*1.2);ctx.restore()}
+ ctx.globalCompositeOperation='lighter';for(const s of streaks){const e=(lt*.35+s.o)%1,r0=s.r0+e*e*1400,l=s.l*e;ctx.strokeStyle=`rgba(230,210,255,${.5*Math.sin(Math.PI*e)})`;ctx.lineWidth=s.w;ctx.beginPath();ctx.moveTo(W/2+Math.cos(s.a)*r0,H/2+Math.sin(s.a)*r0);ctx.lineTo(W/2+Math.cos(s.a)*(r0+l),H/2+Math.sin(s.a)*(r0+l));ctx.stroke()}
+ ctx.globalCompositeOperation='source-over';glow(W/2,H/2,160,'rgba(255,255,255,A)',.9)}
+function sBegin(u,lt,d,k){ctx.fillStyle='#030208';ctx.fillRect(-300,-300,W+600,H+600);starfield(k,lt,.25,1);
+ const born=outExpo((lt-2)/5),fade=1-ease((lt-d*.72)/(d*.28))*.88,r=40+born*310;const pu=1+.03*Math.sin(lt*2);
+ ctx.globalCompositeOperation='lighter';for(const y of rays){const L=r*(2.2+y.l*3)*born*(.9+.1*Math.sin(lt*1.3+y.ph)),a=y.a+lt*.04;const g=ctx.createLinearGradient(W/2,H/2,W/2+Math.cos(a)*L,H/2+Math.sin(a)*L);g.addColorStop(0,`rgba(255,230,160,${.55*fade})`);g.addColorStop(1,'rgba(255,200,100,0)');ctx.strokeStyle=g;ctx.lineWidth=y.w*6*born;ctx.beginPath();ctx.moveTo(W/2,H/2);ctx.lineTo(W/2+Math.cos(a)*L,H/2+Math.sin(a)*L);ctx.stroke()}
+ glow(W/2,H/2,r*2.6*pu,'rgba(255,200,110,A)',.7*fade);glow(W/2,H/2,r*1.2*pu,'rgba(255,255,240,A)',1*fade);ctx.globalCompositeOperation='source-over'}
+const SCENES={edge:sCMB,unseen:sUnseen,wider:sWider,multiverse:sMulti,dawn:sDawn,firstlight:sFirst,nucleo:sNuc,inflation:sInfl,beginning:sBegin,outro:(u,lt,d,k)=>sCMB(u,lt,d,k)};
+function drawScene(s,t,alpha,scale,extraDur){
+ const lt=t-s.t0,d=s.t1-s.t0,u=clamp(lt/d);
+ const push=1+.12*inOutC(u)+(s.id==='wider'?-.08*u:0);const cam={x:Math.sin(lt*.11)*40+lt*3,y:Math.cos(lt*.09)*24+lt*1.5};
+ ctx.save();ctx.globalAlpha=alpha;ctx.translate(W/2,H/2);ctx.scale(scale*push,scale*push);ctx.translate(-W/2,-H/2);
+ SCENES[s.id](u,lt,d,cam);ctx.restore();ctx.globalAlpha=1}
+// ---------- UI ----------
+function rrect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+const FONT='"DejaVu Sans",Arial,sans-serif';
+function ui(t,s){const lt=t-s.t0,tl=s.t1-t;const ex=ease(1-tl/.35)*(tl<.35?1:0);const exitA=1-ex,exitX=-inCubic(tl<.35?1-tl/.35:0)*90;
+ // title: slides in from the left, subtitle follows 0.1 s late; exits faster
+ const tp=outExpo((lt-.9)/.8),sp=outExpo((lt-1.0)/.8);
+ ctx.save();ctx.globalAlpha=clamp(sp*3)*exitA;ctx.translate(80+(1-sp)*-70+exitX,100);ctx.font=`600 24px ${FONT}`;ctx.fillStyle='rgba(120,220,255,.95)';ctx.fillText(`STOP ${String(s.i+1).padStart(2,'0')} / ${String(NS).padStart(2,'0')}`,0,0);ctx.restore();
+ ctx.save();ctx.globalAlpha=clamp(tp*3)*exitA;ctx.translate(80+(1-tp)*-110+exitX,170);ctx.font=`800 62px ${FONT}`;ctx.shadowColor='rgba(0,0,10,.75)';ctx.shadowBlur=18;ctx.shadowOffsetX=5;ctx.shadowOffsetY=7;ctx.fillStyle='#fff';ctx.fillText(s.name,0,0);ctx.restore();
+ ctx.save();ctx.globalAlpha=.9*exitA;ctx.fillStyle='rgba(255,208,90,1)';ctx.fillRect(80+exitX,192,outExpo((lt-1.2)/.8)*Math.min(520,ctx.measureText(s.name).width||520),5);ctx.restore();
+ // data card
+ const cx=1180,cy=250,cw=660,rh=64,ch=70+rh*5;const cp=outExpo((lt-.95)/.6);
+ ctx.save();ctx.globalAlpha=clamp(cp*2)*exitA;ctx.translate(cx+(1-cp)*80+(-exitX)*-1*0+Math.abs(exitX)*.6,cy);
+ ctx.shadowColor='rgba(0,0,12,.55)';ctx.shadowBlur=36;ctx.shadowOffsetX=12;ctx.shadowOffsetY=16;ctx.fillStyle='rgba(8,16,36,.68)';rrect(0,0,cw,ch,24);ctx.fill();ctx.shadowColor='transparent';
+ ctx.strokeStyle='rgba(120,200,255,.35)';ctx.lineWidth=2;rrect(0,0,cw,ch,24);ctx.stroke();
+ ctx.fillStyle='rgba(120,220,255,.9)';ctx.font=`600 22px ${FONT}`;ctx.fillText(s.mode?'TIME TARGET':'NAV TARGET',30,42);ctx.restore();
+ for(let r=0;r<5;r++){const rp=outBack((lt-1.0-r*.07)/.55,1.2),a=clamp((lt-1.0-r*.07)/.25);if(a<=0)continue;
+  ctx.save();ctx.globalAlpha=a*exitA;ctx.translate(cx+30+(1-rp)*70+Math.abs(exitX)*.6,cy+70+r*rh);
+  ctx.fillStyle='rgba(150,190,225,.9)';ctx.font=`600 19px ${FONT}`;ctx.fillText(s.labs[r],0,20);
+  const val=s.v[r],unk=/UNKNOWN/.test(val);ctx.fillStyle=unk?'rgba(255,170,90,1)':(r===0?'rgba(255,214,110,1)':'#fff');ctx.font=`700 ${r===0?33:29}px ${FONT}`;ctx.fillText(val,0,52);ctx.restore()}}
+function ribbon(t,s){const x0=110,x1=1810,y=54,xs=STOPS.map((_,i)=>lerp(x0,x1,i/(NS-1)));
+ ctx.save();ctx.strokeStyle='rgba(150,200,255,.35)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
+ xs.forEach((x,i)=>{ctx.fillStyle=i<=s.i?'rgba(150,215,255,.95)':'rgba(150,200,255,.3)';ctx.beginPath();ctx.arc(x,y,6,0,TAU);ctx.fill()});
+ const pos=tt=>{const q=stopAt(tt);if(q.i===0)return xs[0];const lt=tt-q.t0,from=xs[q.i-1],to=xs[q.i];const dip=lt<.2?-8*Math.sin(Math.PI*clamp(lt/.2))*0:0;
+  const m=inOutC((lt-.15)/1.2),ov=lt>1.3?Math.sin((lt-1.3)*14)*Math.exp(-(lt-1.3)*5)*9:0;return lerp(from,to,m)+(m<1?-Math.sin(Math.PI*clamp(lt/.35))*8*(1-m):ov)}; // anticipation back-step, spring overshoot
+ const mx=pos(t),tx=pos(Math.max(0,t-.18));ctx.strokeStyle='rgba(255,208,90,.9)';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(tx,y);ctx.stroke(); // trail follows late
+ ctx.shadowColor='rgba(255,200,80,1)';ctx.shadowBlur=18;ctx.fillStyle='#ffd25a';ctx.beginPath();ctx.arc(mx,y,11,0,TAU);ctx.fill();ctx.restore()}
+function warp(lt){if(lt<0||lt>1.6)return;const p=lt/1.3,e=outExpo(p);ctx.save();ctx.globalCompositeOperation='lighter';
+ for(const s of streaks){const r0=s.r0*.4+e*900*(.4+s.o),l=s.l*.6*Math.sin(Math.PI*clamp(p));ctx.strokeStyle=`rgba(200,225,255,${.7*(1-clamp(p))*(.4+s.o*.6)})`;ctx.lineWidth=s.w;ctx.beginPath();ctx.moveTo(W/2+Math.cos(s.a)*r0,H/2+Math.sin(s.a)*r0);ctx.lineTo(W/2+Math.cos(s.a)*(r0+l),H/2+Math.sin(s.a)*(r0+l));ctx.stroke()}
+ glow(W/2,H/2,900,'rgba(210,230,255,A)',.35*Math.max(0,1-lt/.9));ctx.restore()}
+// ---------- render ----------
+let frameNo=0;
+window.render=function(t,f){
+ ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+ const s=stopAt(t),lt=t-s.t0;let dip=1;for(const q of STOPS){if(q.i===0)continue;const dd=t-q.t0;if(dd>-.3&&dd<0)dip=1-.03*ease((dd+.3)/.3)}
+ if(s.i>0&&lt<1.4){const p=STOPS[s.i-1];const q=lt/1.3;
+  drawScene(p,p.t1,1-ease(q/.85),1+.9*inOutC(q),0); // old scene rushes past the lens
+  drawScene(s,t,ease(q/.55),lerp(.6,1,outExpo(q)),0)}
+ else drawScene(s,t,1,dip,0);
+ ctx.drawImage(VIG,0,0);warp(lt);
+ ctx.save();ctx.globalAlpha=.05;ctx.globalCompositeOperation='overlay';const r=rng((f||Math.round(t*30))*7+3);ctx.translate(Math.floor(r()*256),Math.floor(r()*256));ctx.fillStyle=GRAIN;ctx.fillRect(-256,-256,W+512,H+512);ctx.restore();
+ ribbon(t,s);ui(t,s);
+ const fin=clamp(t/.6),fout=clamp((MAXT-t)/1.2);ctx.fillStyle=`rgba(0,0,0,${1-Math.min(fin,fout)})`;ctx.fillRect(0,0,W,H)};
+window.render(0);
+</script>
