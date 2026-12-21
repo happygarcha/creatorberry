@@ -1,5 +1,5 @@
 function label(t,x,y,s=30){c.fillStyle='rgba(8,10,16,.85)';c.fillRect(x-t.length*s*.33-14,y-s*.75,t.length*s*.66+28,s*1.5);text(t,x,y,s,'#e8edf2');}
-window.page=n=>{c.setTransform(1,0,0,1,0,0);Z=1;
+window.page=n=>{c.setTransform(1,0,0,1,0,0);Z=1;LIGHT=Object.assign({},LIGHT0);
  if(n===0){rect(0,0,W,H,'#6f7782',0);rect(0,960,W,120,'#59606a',0);
   figure('leah',190,940,1.12,{mood:'tense',worry:.4});label('LEAH',190,1010);
   figure('leah',480,940,1.12,{mood:'flat',coat:false,look:[0,0]});label('LEAH (no coat)',480,1050,22);
