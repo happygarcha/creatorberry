@@ -1,0 +1,12 @@
+Check against a physics textbook or NIST before upload:
+1. Real contact area is usually a tiny fraction of the apparent area (often well under 1%).
+2. Friction coefficients: ice on ice / wet ice about 0.03; rubber on dry floor or asphalt roughly 0.5-0.9; the video says 'more than ten times higher'.
+3. Slope: a = g sin(10 degrees) = 1.70 m/s2; in 5 s about 8.5 m/s (about 31 km/h) and 21 m. (Uses g = 9.81, rigid sliding objects, no air drag.)
+4. Car 100 km/h = 27.8 m/s -> 139 m in 5 s. Plane 250 km/h = 69 m/s -> about 347 m in 5 s.
+5. Dry sand angle of repose roughly 30-35 degrees (video says 'roughly thirty degrees or a little more').
+6. A gentle car start of about 3 m/s2 needs a friction coefficient of at least about 0.3 (a = mu g).
+7. Threaded bolts, nails and knots rely on friction; a bolt on a bridge is tightened to a specified tension (preload).
+8. Friction is not fully explained from first principles (see PBS Nova 'Friction Fighters'); electric forces between atoms are the common description.
+9. 'Universe would collapse' claim is NOT scientific; the video says so.
+10. The animation is simplified: no air drag on sliding objects, ladder modelled as a frictionless rod, five-second window, switching off only sliding grip.
+Limits: no independent external review was available.

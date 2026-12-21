@@ -1,0 +1,4 @@
+Visuals: original HTML-canvas animation built with the Motion Director rules (no external footage or images).
+Voice: Kokoro TTS (open model). Sound effects: synthesised in numpy.
+Physics figures: standard textbook values, see facts_to_double_check.txt.
+Channel logo end frame: Zapzapper.
