@@ -12,7 +12,9 @@ def put(at,x,g=1.0,dst=None):
     d=mix if dst is None else dst;i=int(at*SR);j=min(N,i+len(x))
     if i<N: d[i:j]+=x[:j-i]*g
 def env(n,a,r): e=np.ones(n);A=int(a*SR);R=int(r*SR);e[:A]=np.linspace(0,1,A);e[-R:]*=np.linspace(1,0,R);return e
-for n,l in L.items(): put(l['t0'],load(f"{vd}/{l['file'].split('/')[-1]}"),1.0,voice)
+def level(x):                                    # same speaking loudness for every line
+    loud=x[np.abs(x)>np.abs(x).max()*.08];g=0.11/(np.sqrt(np.mean(loud**2))+1e-9);return x*min(g,0.95/(np.abs(x).max()+1e-9))
+for n,l in L.items(): put(l['t0'],level(load(f"{vd}/{l['file'].split('/')[-1]}")),1.0,voice)
 # rain bed and drops
 rain=band(rng.standard_normal(N),500,6500);rain=rain/rain.std()*.014
 drops=np.zeros(N);idx=rng.integers(0,N,int(tl['dur']*35));drops[idx]=rng.random(len(idx));rain+=band(drops,1500,8000)*.10

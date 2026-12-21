@@ -1,6 +1,6 @@
 import re,subprocess,json,os,urllib.request,uuid,hashlib
 S=os.path.join(os.path.dirname(os.path.abspath(__file__)),'script.txt')
-VOICE={'S':'af_heart','L':'af_heart','LD':'af_heart','E':'af_heart','X':'af_heart','D':'M3','DP':'M3','DL':'M3'}
+VOICE={'S':'af_nicole','L':'af_nicole','LD':'af_nicole','E':'af_nicole','X':'af_nicole','D':'am_michael','DP':'am_michael','DL':'am_michael'}
 # audible treatment per speaker; narration is left clean
 FX={'DP':'highpass=f=320,lowpass=f=3200,acompressor=threshold=-18dB:ratio=4,volume=1.5',
     'DL':'highpass=f=150,lowpass=f=4200,aecho=0.8:0.75:11|23|37:0.5|0.35|0.22,volume=0.95',
@@ -9,12 +9,12 @@ FX={'DP':'highpass=f=320,lowpass=f=3200,acompressor=threshold=-18dB:ratio=4,volu
 def spoken(sp,text):                                   # screen messages are shown in capitals, spoken in sentence case
     if sp!='S':return text
     return re.sub(r'\b(leah|morris|daniel)\b',lambda m:m[1].title(),text.capitalize())
-# female lines: Kokoro-82M (Apache-2.0). Male lines: Supertonic-3 through VoiceStudio.
+# All voices: Kokoro-82M (Apache-2.0). Narrator af_nicole (sped up, she reads slowly), Daniel am_michael.
 def record(text,voice,path):
-    if voice.startswith(('af_','bf_')):
+    if voice.startswith(('af_','bf_','am_','bm_')):
         from kvoice import say
         # spellings that steer the phonemizer; the script and captions keep the real words
-        say(text.replace('Leah','Leeah').replace('Sign to receive','Sign... to receive'),voice,0.86,path)
+        say(text.replace('Leah','Leeah').replace('Sign to receive','Sign, too receive').replace('A scrape','A, scrape'),voice,1.25 if voice=='af_nicole' else 0.92,path)
     else:open(path,'wb').write(post(text,voice))
 def post(text,voice):
     b=uuid.uuid4().hex
@@ -31,7 +31,7 @@ for line in open(S,encoding='utf-8'):
     if True:
         raw=f'audio/{ep}_{n:03d}_raw.wav';fin=f'audio/{ep}_{n:03d}.wav'
         if not os.path.exists(raw):record(spoken(sp,text),VOICE[sp],raw)
-        trim='silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse'
+        trim='silenceremove=start_periods=1:start_threshold=-55dB,areverse,silenceremove=start_periods=1:start_threshold=-55dB,areverse'
         subprocess.run(['ffmpeg','-v','error','-y','-i',raw,'-af',trim+(','+FX[sp] if sp in FX else ''),'-ar','44100','-ac','1',fin],check=True)
         rec['file']=fin;rec['dur']=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',fin]))
     out.append(rec)
