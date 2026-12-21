@@ -1,0 +1,13 @@
+Check each against a primary source (NASA/ESA/Planck/JWST papers) before upload:
+1. Observable universe radius ~46.5 billion light years; age ~13.8 billion years.
+2. Travel times use an idealised straight line at 17 km/s, ignoring expansion; 46.5 Gly = ~820 trillion years at 17 km/s.
+3. 'The unseen universe' leg ends at 100 Gly: illustrative, not a measured size (the true size is unknown, possibly infinite).
+4. '100 times wider' (4.65 trillion ly) is an ILLUSTRATIVE MARKER, not a measurement. The '250x' claim was deliberately NOT used.
+5. Multiverse: no evidence, currently untestable. Screens say UNKNOWN on purpose.
+6. Cosmic dawn ~200 million years after Big Bang, ~57 K (model value, approximate); JWST galaxies seen ~300 million years after.
+7. CMB: released ~380,000 years after the Big Bang at ~3,000 K; today 2.725 K.
+8. Nucleosynthesis: ~3 minutes, ~1 billion K, helium ~25% by mass, trace lithium.
+9. Inflation: ~1e-33 s, stretch of at least ~1e26 (model dependent), well-motivated but NOT proven; temperature 1e27 K is model-dependent.
+10. Big Bang is not an explosion in space; physics breaks down near the Planck time (~5.4e-44 s). What came before is unknown.
+11. Voyager 1 speed ~17 km/s (relative to the Sun).
+Limits: no independent review by the required external reviewer was available; rendering is idealised.
