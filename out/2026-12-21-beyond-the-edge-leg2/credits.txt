@@ -1,0 +1,3 @@
+All visuals: original procedural 3D animation, custom C++ software renderer (no external footage or images).
+Voice: Kokoro TTS (open model, Apache-2.0). Sound effects: synthesised in numpy. Cosmology figures: standard published values (see facts_to_double_check.txt).
+Channel logo end frame: Zapzapper.

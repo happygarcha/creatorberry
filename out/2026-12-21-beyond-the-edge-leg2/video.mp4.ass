@@ -1,0 +1,320 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Cap,DejaVu Sans,42,&H00FFFFFF,&H00FFFFFF,&H00000000,&H99000000,1,0,0,0,100,100,0,0,3,8,0,8,200,200,34,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.00,0:00:01.92,Cap,,0,0,0,,Welcome back aboard Zapzapper
+Dialogue: 0,0:00:01.80,0:00:02.16,Cap,,0,0,0,,One.
+Dialogue: 0,0:00:02.04,0:00:03.24,Cap,,0,0,0,,Last time we flew
+Dialogue: 0,0:00:03.12,0:00:04.32,Cap,,0,0,0,,from Earth to the
+Dialogue: 0,0:00:04.20,0:00:05.70,Cap,,0,0,0,,edge of the observable
+Dialogue: 0,0:00:05.58,0:00:06.24,Cap,,0,0,0,,universe,
+Dialogue: 0,0:00:06.12,0:00:07.44,Cap,,0,0,0,,forty-six and a half
+Dialogue: 0,0:00:07.32,0:00:08.95,Cap,,0,0,0,,billion light years away.
+Dialogue: 0,0:00:08.83,0:00:09.91,Cap,,0,0,0,,At the speed of
+Dialogue: 0,0:00:09.79,0:00:10.63,Cap,,0,0,0,,Voyager One,
+Dialogue: 0,0:00:10.51,0:00:12.07,Cap,,0,0,0,,that took eight hundred
+Dialogue: 0,0:00:11.95,0:00:13.39,Cap,,0,0,0,,twenty trillion years.
+Dialogue: 0,0:00:13.62,0:00:14.86,Cap,,0,0,0,,Today we keep going.
+Dialogue: 0,0:00:14.74,0:00:16.10,Cap,,0,0,0,,The first question is
+Dialogue: 0,0:00:15.98,0:00:16.50,Cap,,0,0,0,,simple.
+Dialogue: 0,0:00:16.38,0:00:17.45,Cap,,0,0,0,,What is out here,
+Dialogue: 0,0:00:17.33,0:00:18.24,Cap,,0,0,0,,past the edge?
+Dialogue: 0,0:00:18.47,0:00:20.07,Cap,,0,0,0,,Inside this bubble are
+Dialogue: 0,0:00:19.95,0:00:21.62,Cap,,0,0,0,,hundreds of billions of
+Dialogue: 0,0:00:21.50,0:00:22.20,Cap,,0,0,0,,galaxies.
+Dialogue: 0,0:00:22.08,0:00:22.91,Cap,,0,0,0,,Outside it,
+Dialogue: 0,0:00:22.79,0:00:24.07,Cap,,0,0,0,,we have no direct
+Dialogue: 0,0:00:23.95,0:00:25.29,Cap,,0,0,0,,information at all.
+Dialogue: 0,0:00:25.52,0:00:26.59,Cap,,0,0,0,,The edge is not
+Dialogue: 0,0:00:26.47,0:00:27.01,Cap,,0,0,0,,a wall.
+Dialogue: 0,0:00:26.89,0:00:27.90,Cap,,0,0,0,,It is only the
+Dialogue: 0,0:00:27.78,0:00:29.09,Cap,,0,0,0,,limit of what light
+Dialogue: 0,0:00:28.97,0:00:30.04,Cap,,0,0,0,,has had time to
+Dialogue: 0,0:00:29.92,0:00:30.58,Cap,,0,0,0,,reach us.
+Dialogue: 0,0:00:30.46,0:00:32.01,Cap,,0,0,0,,In thirteen point eight
+Dialogue: 0,0:00:31.89,0:00:32.84,Cap,,0,0,0,,billion years,
+Dialogue: 0,0:00:32.72,0:00:34.27,Cap,,0,0,0,,light from farther away
+Dialogue: 0,0:00:34.15,0:00:35.64,Cap,,0,0,0,,simply has not arrived
+Dialogue: 0,0:00:35.52,0:00:35.88,Cap,,0,0,0,,yet.
+Dialogue: 0,0:00:36.66,0:00:37.48,Cap,,0,0,0,,Here we are,
+Dialogue: 0,0:00:37.36,0:00:38.98,Cap,,0,0,0,,one hundred billion light
+Dialogue: 0,0:00:38.86,0:00:39.97,Cap,,0,0,0,,years from Earth,
+Dialogue: 0,0:00:39.85,0:00:41.07,Cap,,0,0,0,,more than twice as
+Dialogue: 0,0:00:40.95,0:00:42.00,Cap,,0,0,0,,far as the edge.
+Dialogue: 0,0:00:41.88,0:00:43.22,Cap,,0,0,0,,Nobody has ever seen
+Dialogue: 0,0:00:43.10,0:00:43.86,Cap,,0,0,0,,this place.
+Dialogue: 0,0:00:43.74,0:00:44.90,Cap,,0,0,0,,The trip from the
+Dialogue: 0,0:00:44.78,0:00:45.95,Cap,,0,0,0,,last stop took us
+Dialogue: 0,0:00:45.83,0:00:47.51,Cap,,0,0,0,,another nine hundred forty
+Dialogue: 0,0:00:47.39,0:00:48.38,Cap,,0,0,0,,trillion years.
+Dialogue: 0,0:00:48.62,0:00:50.24,Cap,,0,0,0,,Astronomers expect it to
+Dialogue: 0,0:00:50.12,0:00:51.38,Cap,,0,0,0,,look much like our
+Dialogue: 0,0:00:51.26,0:00:52.46,Cap,,0,0,0,,own neighbourhood,
+Dialogue: 0,0:00:52.34,0:00:53.30,Cap,,0,0,0,,with galaxies,
+Dialogue: 0,0:00:53.18,0:00:53.84,Cap,,0,0,0,,clusters,
+Dialogue: 0,0:00:53.72,0:00:54.68,Cap,,0,0,0,,and filaments.
+Dialogue: 0,0:00:54.56,0:00:56.18,Cap,,0,0,0,,That is the cosmological
+Dialogue: 0,0:00:56.06,0:00:56.78,Cap,,0,0,0,,principle,
+Dialogue: 0,0:00:56.66,0:00:57.62,Cap,,0,0,0,,an assumption,
+Dialogue: 0,0:00:57.50,0:00:58.82,Cap,,0,0,0,,backed by every map
+Dialogue: 0,0:00:58.70,0:00:59.78,Cap,,0,0,0,,we have made of
+Dialogue: 0,0:00:59.66,0:01:00.74,Cap,,0,0,0,,the part we can
+Dialogue: 0,0:01:00.62,0:01:00.98,Cap,,0,0,0,,see.
+Dialogue: 0,0:01:01.21,0:01:01.92,Cap,,0,0,0,,From here,
+Dialogue: 0,0:01:01.80,0:01:02.97,Cap,,0,0,0,,our own Milky Way
+Dialogue: 0,0:01:02.85,0:01:04.26,Cap,,0,0,0,,would sit outside the
+Dialogue: 0,0:01:04.14,0:01:05.14,Cap,,0,0,0,,visible bubble,
+Dialogue: 0,0:01:05.02,0:01:06.31,Cap,,0,0,0,,so an observer here
+Dialogue: 0,0:01:06.19,0:01:07.31,Cap,,0,0,0,,could not see us
+Dialogue: 0,0:01:07.19,0:01:07.72,Cap,,0,0,0,,either.
+Dialogue: 0,0:01:07.60,0:01:08.89,Cap,,0,0,0,,Every place has its
+Dialogue: 0,0:01:08.77,0:01:09.42,Cap,,0,0,0,,own edge.
+Dialogue: 0,0:01:09.64,0:01:10.91,Cap,,0,0,0,,The honest limit is
+Dialogue: 0,0:01:10.79,0:01:11.93,Cap,,0,0,0,,that we can never
+Dialogue: 0,0:01:11.81,0:01:12.27,Cap,,0,0,0,,check.
+Dialogue: 0,0:01:12.15,0:01:13.59,Cap,,0,0,0,,The expansion of space
+Dialogue: 0,0:01:13.47,0:01:14.44,Cap,,0,0,0,,is speeding up,
+Dialogue: 0,0:01:14.32,0:01:15.41,Cap,,0,0,0,,so some of those
+Dialogue: 0,0:01:15.29,0:01:16.84,Cap,,0,0,0,,galaxies will never send
+Dialogue: 0,0:01:16.72,0:01:17.75,Cap,,0,0,0,,us any light at
+Dialogue: 0,0:01:17.63,0:01:17.98,Cap,,0,0,0,,all.
+Dialogue: 0,0:01:18.76,0:01:19.65,Cap,,0,0,0,,Now a marker,
+Dialogue: 0,0:01:19.53,0:01:20.72,Cap,,0,0,0,,not a measurement.
+Dialogue: 0,0:01:20.60,0:01:22.09,Cap,,0,0,0,,Imagine a universe one
+Dialogue: 0,0:01:21.97,0:01:23.58,Cap,,0,0,0,,hundred times wider than
+Dialogue: 0,0:01:23.46,0:01:24.53,Cap,,0,0,0,,the part we see.
+Dialogue: 0,0:01:24.41,0:01:25.54,Cap,,0,0,0,,It would be four
+Dialogue: 0,0:01:25.42,0:01:26.97,Cap,,0,0,0,,point six five trillion
+Dialogue: 0,0:01:26.85,0:01:28.34,Cap,,0,0,0,,light years across the
+Dialogue: 0,0:01:28.22,0:01:28.75,Cap,,0,0,0,,radius,
+Dialogue: 0,0:01:28.63,0:01:29.88,Cap,,0,0,0,,and our edge would
+Dialogue: 0,0:01:29.76,0:01:30.89,Cap,,0,0,0,,be a tiny bubble
+Dialogue: 0,0:01:30.77,0:01:31.49,Cap,,0,0,0,,inside it.
+Dialogue: 0,0:01:31.72,0:01:32.72,Cap,,0,0,0,,How big is the
+Dialogue: 0,0:01:32.60,0:01:33.43,Cap,,0,0,0,,whole thing?
+Dialogue: 0,0:01:33.31,0:01:34.32,Cap,,0,0,0,,We do not know.
+Dialogue: 0,0:01:34.20,0:01:36.03,Cap,,0,0,0,,Measurements say space looks
+Dialogue: 0,0:01:35.91,0:01:36.33,Cap,,0,0,0,,flat,
+Dialogue: 0,0:01:36.21,0:01:37.68,Cap,,0,0,0,,which fits an infinite
+Dialogue: 0,0:01:37.56,0:01:38.22,Cap,,0,0,0,,universe.
+Dialogue: 0,0:01:38.10,0:01:39.22,Cap,,0,0,0,,But a finite one,
+Dialogue: 0,0:01:39.10,0:01:40.46,Cap,,0,0,0,,far larger than what
+Dialogue: 0,0:01:40.34,0:01:40.87,Cap,,0,0,0,,we see,
+Dialogue: 0,0:01:40.75,0:01:42.06,Cap,,0,0,0,,cannot be ruled out.
+Dialogue: 0,0:01:42.28,0:01:44.13,Cap,,0,0,0,,Every observer anywhere has
+Dialogue: 0,0:01:44.01,0:01:45.17,Cap,,0,0,0,,their own bubble,
+Dialogue: 0,0:01:45.05,0:01:46.16,Cap,,0,0,0,,centred on them.
+Dialogue: 0,0:01:46.04,0:01:47.20,Cap,,0,0,0,,Ours is just the
+Dialogue: 0,0:01:47.08,0:01:48.25,Cap,,0,0,0,,one we happen to
+Dialogue: 0,0:01:48.13,0:01:48.74,Cap,,0,0,0,,live in.
+Dialogue: 0,0:01:48.62,0:01:50.34,Cap,,0,0,0,,At seventeen kilometres a
+Dialogue: 0,0:01:50.22,0:01:50.77,Cap,,0,0,0,,second,
+Dialogue: 0,0:01:50.65,0:01:52.00,Cap,,0,0,0,,even this marker is
+Dialogue: 0,0:01:51.88,0:01:53.72,Cap,,0,0,0,,eighty-two quadrillion years
+Dialogue: 0,0:01:53.60,0:01:54.03,Cap,,0,0,0,,away.
+Dialogue: 0,0:01:54.81,0:01:55.68,Cap,,0,0,0,,Beyond that,
+Dialogue: 0,0:01:55.56,0:01:57.06,Cap,,0,0,0,,we leave solid ground.
+Dialogue: 0,0:01:56.94,0:01:58.57,Cap,,0,0,0,,Some theories of cosmic
+Dialogue: 0,0:01:58.45,0:02:00.26,Cap,,0,0,0,,inflation say our universe
+Dialogue: 0,0:02:00.14,0:02:01.39,Cap,,0,0,0,,may be one bubble
+Dialogue: 0,0:02:01.27,0:02:02.46,Cap,,0,0,0,,in a much larger
+Dialogue: 0,0:02:02.34,0:02:03.59,Cap,,0,0,0,,foam of universes.
+Dialogue: 0,0:02:03.47,0:02:04.78,Cap,,0,0,0,,This is called the
+Dialogue: 0,0:02:04.66,0:02:05.47,Cap,,0,0,0,,multiverse.
+Dialogue: 0,0:02:05.70,0:02:06.91,Cap,,0,0,0,,Here is the honest
+Dialogue: 0,0:02:06.79,0:02:07.25,Cap,,0,0,0,,limit,
+Dialogue: 0,0:02:07.13,0:02:07.94,Cap,,0,0,0,,and it is a
+Dialogue: 0,0:02:07.82,0:02:08.40,Cap,,0,0,0,,big one.
+Dialogue: 0,0:02:08.28,0:02:09.60,Cap,,0,0,0,,There is no evidence
+Dialogue: 0,0:02:09.48,0:02:10.68,Cap,,0,0,0,,for the multiverse,
+Dialogue: 0,0:02:10.56,0:02:11.66,Cap,,0,0,0,,and no known way
+Dialogue: 0,0:02:11.54,0:02:12.29,Cap,,0,0,0,,to test it.
+Dialogue: 0,0:02:12.17,0:02:13.09,Cap,,0,0,0,,For this stop,
+Dialogue: 0,0:02:12.97,0:02:14.46,Cap,,0,0,0,,our screens say unknown,
+Dialogue: 0,0:02:14.34,0:02:16.01,Cap,,0,0,0,,because nobody can measure
+Dialogue: 0,0:02:15.89,0:02:16.98,Cap,,0,0,0,,a distance there.
+Dialogue: 0,0:02:17.21,0:02:18.11,Cap,,0,0,0,,So we do not
+Dialogue: 0,0:02:17.99,0:02:19.30,Cap,,0,0,0,,go farther in space.
+Dialogue: 0,0:02:19.18,0:02:19.78,Cap,,0,0,0,,Instead,
+Dialogue: 0,0:02:19.66,0:02:20.68,Cap,,0,0,0,,let us ask the
+Dialogue: 0,0:02:20.56,0:02:21.58,Cap,,0,0,0,,other question.
+Dialogue: 0,0:02:21.46,0:02:22.83,Cap,,0,0,0,,If looking far means
+Dialogue: 0,0:02:22.71,0:02:24.09,Cap,,0,0,0,,looking back in time,
+Dialogue: 0,0:02:23.97,0:02:25.17,Cap,,0,0,0,,what did the very
+Dialogue: 0,0:02:25.05,0:02:26.37,Cap,,0,0,0,,beginning look like?
+Dialogue: 0,0:02:26.25,0:02:27.32,Cap,,0,0,0,,Now we turn our
+Dialogue: 0,0:02:27.20,0:02:28.10,Cap,,0,0,0,,clock around.
+Dialogue: 0,0:02:28.88,0:02:29.96,Cap,,0,0,0,,Watch the clock.
+Dialogue: 0,0:02:29.84,0:02:31.15,Cap,,0,0,0,,We are rewinding to
+Dialogue: 0,0:02:31.03,0:02:32.71,Cap,,0,0,0,,about two hundred million
+Dialogue: 0,0:02:32.59,0:02:33.90,Cap,,0,0,0,,years after the Big
+Dialogue: 0,0:02:33.78,0:02:34.20,Cap,,0,0,0,,Bang.
+Dialogue: 0,0:02:34.08,0:02:35.40,Cap,,0,0,0,,This was the cosmic
+Dialogue: 0,0:02:35.28,0:02:35.70,Cap,,0,0,0,,dawn,
+Dialogue: 0,0:02:35.58,0:02:36.95,Cap,,0,0,0,,when the first stars
+Dialogue: 0,0:02:36.83,0:02:37.97,Cap,,0,0,0,,switched on in a
+Dialogue: 0,0:02:37.85,0:02:39.47,Cap,,0,0,0,,universe that was almost
+Dialogue: 0,0:02:39.35,0:02:40.54,Cap,,0,0,0,,entirely dark gas.
+Dialogue: 0,0:02:40.77,0:02:42.34,Cap,,0,0,0,,The James Webb telescope
+Dialogue: 0,0:02:42.22,0:02:43.74,Cap,,0,0,0,,has found galaxies from
+Dialogue: 0,0:02:43.62,0:02:44.78,Cap,,0,0,0,,as early as about
+Dialogue: 0,0:02:44.66,0:02:46.40,Cap,,0,0,0,,three hundred million years
+Dialogue: 0,0:02:46.28,0:02:47.50,Cap,,0,0,0,,after the Big Bang,
+Dialogue: 0,0:02:47.38,0:02:48.84,Cap,,0,0,0,,much earlier than most
+Dialogue: 0,0:02:48.72,0:02:49.77,Cap,,0,0,0,,models expected.
+Dialogue: 0,0:02:50.00,0:02:51.64,Cap,,0,0,0,,Before the first stars
+Dialogue: 0,0:02:51.52,0:02:53.03,Cap,,0,0,0,,came the cosmic dark
+Dialogue: 0,0:02:52.91,0:02:53.36,Cap,,0,0,0,,ages,
+Dialogue: 0,0:02:53.24,0:02:54.68,Cap,,0,0,0,,a long stretch with
+Dialogue: 0,0:02:54.56,0:02:55.74,Cap,,0,0,0,,no stars at all,
+Dialogue: 0,0:02:55.62,0:02:57.45,Cap,,0,0,0,,only cooling hydrogen and
+Dialogue: 0,0:02:57.33,0:02:58.18,Cap,,0,0,0,,helium gas.
+Dialogue: 0,0:02:58.41,0:03:00.03,Cap,,0,0,0,,The background glow was
+Dialogue: 0,0:02:59.91,0:03:01.03,Cap,,0,0,0,,already cooling,
+Dialogue: 0,0:03:00.91,0:03:02.79,Cap,,0,0,0,,at around fifty-seven kelvin,
+Dialogue: 0,0:03:02.67,0:03:04.29,Cap,,0,0,0,,about minus two hundred
+Dialogue: 0,0:03:04.17,0:03:05.79,Cap,,0,0,0,,sixteen degrees Celsius.
+Dialogue: 0,0:03:05.67,0:03:06.79,Cap,,0,0,0,,Today it is two
+Dialogue: 0,0:03:06.67,0:03:07.98,Cap,,0,0,0,,point seven kelvin.
+Dialogue: 0,0:03:08.76,0:03:09.72,Cap,,0,0,0,,Earlier still,
+Dialogue: 0,0:03:09.60,0:03:11.53,Cap,,0,0,0,,three hundred eighty thousand
+Dialogue: 0,0:03:11.41,0:03:13.09,Cap,,0,0,0,,years after the beginning.
+Dialogue: 0,0:03:12.97,0:03:14.47,Cap,,0,0,0,,The whole universe was
+Dialogue: 0,0:03:14.35,0:03:15.56,Cap,,0,0,0,,a hot glowing fog,
+Dialogue: 0,0:03:15.44,0:03:17.24,Cap,,0,0,0,,about three thousand kelvin,
+Dialogue: 0,0:03:17.12,0:03:18.44,Cap,,0,0,0,,like the surface of
+Dialogue: 0,0:03:18.32,0:03:19.16,Cap,,0,0,0,,a cool star.
+Dialogue: 0,0:03:19.40,0:03:20.86,Cap,,0,0,0,,Then it cooled enough
+Dialogue: 0,0:03:20.74,0:03:21.96,Cap,,0,0,0,,for atoms to form,
+Dialogue: 0,0:03:21.84,0:03:23.19,Cap,,0,0,0,,and the fog cleared.
+Dialogue: 0,0:03:23.07,0:03:24.23,Cap,,0,0,0,,The light let go
+Dialogue: 0,0:03:24.11,0:03:25.33,Cap,,0,0,0,,at that moment is
+Dialogue: 0,0:03:25.21,0:03:27.29,Cap,,0,0,0,,the cosmic microwave background,
+Dialogue: 0,0:03:27.17,0:03:28.52,Cap,,0,0,0,,the oldest light we
+Dialogue: 0,0:03:28.40,0:03:29.01,Cap,,0,0,0,,can see.
+Dialogue: 0,0:03:29.24,0:03:30.52,Cap,,0,0,0,,Today that light has
+Dialogue: 0,0:03:30.40,0:03:31.95,Cap,,0,0,0,,stretched into microwaves,
+Dialogue: 0,0:03:31.83,0:03:32.89,Cap,,0,0,0,,and a small part
+Dialogue: 0,0:03:32.77,0:03:33.83,Cap,,0,0,0,,of the static on
+Dialogue: 0,0:03:33.71,0:03:35.32,Cap,,0,0,0,,an old analogue television
+Dialogue: 0,0:03:35.20,0:03:36.04,Cap,,0,0,0,,came from it.
+Dialogue: 0,0:03:36.26,0:03:37.40,Cap,,0,0,0,,Earlier than this,
+Dialogue: 0,0:03:37.28,0:03:38.76,Cap,,0,0,0,,the universe was opaque.
+Dialogue: 0,0:03:38.64,0:03:39.94,Cap,,0,0,0,,No telescope can see
+Dialogue: 0,0:03:39.82,0:03:41.18,Cap,,0,0,0,,through it with light.
+Dialogue: 0,0:03:41.06,0:03:42.03,Cap,,0,0,0,,That is a real
+Dialogue: 0,0:03:41.91,0:03:42.76,Cap,,0,0,0,,wall in time,
+Dialogue: 0,0:03:42.64,0:03:43.61,Cap,,0,0,0,,and the one we
+Dialogue: 0,0:03:43.49,0:03:44.74,Cap,,0,0,0,,reached at the edge
+Dialogue: 0,0:03:44.62,0:03:45.64,Cap,,0,0,0,,of the universe.
+Dialogue: 0,0:03:46.42,0:03:47.39,Cap,,0,0,0,,Now go back to
+Dialogue: 0,0:03:47.27,0:03:48.74,Cap,,0,0,0,,three minutes after the
+Dialogue: 0,0:03:48.62,0:03:49.30,Cap,,0,0,0,,beginning.
+Dialogue: 0,0:03:49.18,0:03:50.76,Cap,,0,0,0,,The temperature was about
+Dialogue: 0,0:03:50.64,0:03:51.83,Cap,,0,0,0,,one billion kelvin,
+Dialogue: 0,0:03:51.71,0:03:53.01,Cap,,0,0,0,,hotter than the core
+Dialogue: 0,0:03:52.89,0:03:53.63,Cap,,0,0,0,,of the Sun.
+Dialogue: 0,0:03:53.86,0:03:55.18,Cap,,0,0,0,,There were no atoms
+Dialogue: 0,0:03:55.06,0:03:55.42,Cap,,0,0,0,,yet,
+Dialogue: 0,0:03:55.30,0:03:56.69,Cap,,0,0,0,,only bare nuclei and
+Dialogue: 0,0:03:56.57,0:03:58.19,Cap,,0,0,0,,free electrons moving in
+Dialogue: 0,0:03:58.07,0:03:59.46,Cap,,0,0,0,,a hot glowing plasma.
+Dialogue: 0,0:03:59.69,0:04:00.90,Cap,,0,0,0,,For a few minutes,
+Dialogue: 0,0:04:00.78,0:04:02.54,Cap,,0,0,0,,protons and neutrons fused
+Dialogue: 0,0:04:02.42,0:04:03.63,Cap,,0,0,0,,into helium and a
+Dialogue: 0,0:04:03.51,0:04:04.67,Cap,,0,0,0,,trace of lithium.
+Dialogue: 0,0:04:04.55,0:04:05.76,Cap,,0,0,0,,This is why about
+Dialogue: 0,0:04:05.64,0:04:06.79,Cap,,0,0,0,,a quarter of all
+Dialogue: 0,0:04:06.67,0:04:08.37,Cap,,0,0,0,,ordinary matter is helium,
+Dialogue: 0,0:04:08.25,0:04:10.25,Cap,,0,0,0,,a prediction that measurements
+Dialogue: 0,0:04:10.13,0:04:11.22,Cap,,0,0,0,,match very well.
+Dialogue: 0,0:04:11.45,0:04:12.40,Cap,,0,0,0,,This is one of
+Dialogue: 0,0:04:12.28,0:04:13.67,Cap,,0,0,0,,the strongest tests of
+Dialogue: 0,0:04:13.55,0:04:14.72,Cap,,0,0,0,,the Big Bang model,
+Dialogue: 0,0:04:14.60,0:04:15.71,Cap,,0,0,0,,and it works back
+Dialogue: 0,0:04:15.59,0:04:16.81,Cap,,0,0,0,,to about one second
+Dialogue: 0,0:04:16.69,0:04:17.70,Cap,,0,0,0,,after the start.
+Dialogue: 0,0:04:18.48,0:04:19.99,Cap,,0,0,0,,Earlier than one second,
+Dialogue: 0,0:04:19.87,0:04:21.50,Cap,,0,0,0,,the evidence gets thinner.
+Dialogue: 0,0:04:21.38,0:04:22.43,Cap,,0,0,0,,At about ten to
+Dialogue: 0,0:04:22.31,0:04:24.18,Cap,,0,0,0,,the minus thirty-three seconds,
+Dialogue: 0,0:04:24.06,0:04:25.80,Cap,,0,0,0,,many physicists think space
+Dialogue: 0,0:04:25.68,0:04:26.79,Cap,,0,0,0,,itself stretched,
+Dialogue: 0,0:04:26.67,0:04:27.61,Cap,,0,0,0,,by at least a
+Dialogue: 0,0:04:27.49,0:04:28.59,Cap,,0,0,0,,factor of ten to
+Dialogue: 0,0:04:28.47,0:04:29.41,Cap,,0,0,0,,the twenty-six,
+Dialogue: 0,0:04:29.29,0:04:30.22,Cap,,0,0,0,,in an instant.
+Dialogue: 0,0:04:30.45,0:04:32.03,Cap,,0,0,0,,That is cosmic inflation.
+Dialogue: 0,0:04:31.91,0:04:33.25,Cap,,0,0,0,,It would explain why
+Dialogue: 0,0:04:33.13,0:04:34.53,Cap,,0,0,0,,the universe looks so
+Dialogue: 0,0:04:34.41,0:04:34.94,Cap,,0,0,0,,smooth,
+Dialogue: 0,0:04:34.82,0:04:36.40,Cap,,0,0,0,,and tiny quantum ripples
+Dialogue: 0,0:04:36.28,0:04:37.74,Cap,,0,0,0,,stretched out then may
+Dialogue: 0,0:04:37.62,0:04:39.02,Cap,,0,0,0,,have become the seeds
+Dialogue: 0,0:04:38.90,0:04:39.95,Cap,,0,0,0,,of every galaxy,
+Dialogue: 0,0:04:39.83,0:04:41.24,Cap,,0,0,0,,which the patterns in
+Dialogue: 0,0:04:41.12,0:04:43.16,Cap,,0,0,0,,the microwave background support.
+Dialogue: 0,0:04:43.39,0:04:44.75,Cap,,0,0,0,,The honest limit is
+Dialogue: 0,0:04:44.63,0:04:46.00,Cap,,0,0,0,,that inflation is a
+Dialogue: 0,0:04:45.88,0:04:47.37,Cap,,0,0,0,,strong idea with good
+Dialogue: 0,0:04:47.25,0:04:47.92,Cap,,0,0,0,,evidence,
+Dialogue: 0,0:04:47.80,0:04:48.80,Cap,,0,0,0,,but it is not
+Dialogue: 0,0:04:48.68,0:04:49.23,Cap,,0,0,0,,proven.
+Dialogue: 0,0:04:49.11,0:04:50.91,Cap,,0,0,0,,Several other explanations
+Dialogue: 0,0:04:50.79,0:04:52.34,Cap,,0,0,0,,are still being tested.
+Dialogue: 0,0:04:53.12,0:04:54.38,Cap,,0,0,0,,And now the last
+Dialogue: 0,0:04:54.26,0:04:54.71,Cap,,0,0,0,,stop.
+Dialogue: 0,0:04:54.59,0:04:55.38,Cap,,0,0,0,,Time zero,
+Dialogue: 0,0:04:55.26,0:04:56.25,Cap,,0,0,0,,the Big Bang.
+Dialogue: 0,0:04:56.13,0:04:58.12,Cap,,0,0,0,,People imagine an explosion
+Dialogue: 0,0:04:58.00,0:04:59.12,Cap,,0,0,0,,in empty space.
+Dialogue: 0,0:04:59.00,0:04:59.85,Cap,,0,0,0,,It was not.
+Dialogue: 0,0:04:59.73,0:05:01.66,Cap,,0,0,0,,Space itself was expanding,
+Dialogue: 0,0:05:01.54,0:05:02.93,Cap,,0,0,0,,everywhere at once.
+Dialogue: 0,0:05:03.16,0:05:04.54,Cap,,0,0,0,,What happened at the
+Dialogue: 0,0:05:04.42,0:05:05.68,Cap,,0,0,0,,very first instant?
+Dialogue: 0,0:05:05.56,0:05:06.58,Cap,,0,0,0,,We do not know.
+Dialogue: 0,0:05:06.46,0:05:07.60,Cap,,0,0,0,,Our best physics,
+Dialogue: 0,0:05:07.48,0:05:08.27,Cap,,0,0,0,,relativity,
+Dialogue: 0,0:05:08.15,0:05:09.47,Cap,,0,0,0,,breaks down below a
+Dialogue: 0,0:05:09.35,0:05:10.61,Cap,,0,0,0,,tiny fraction of a
+Dialogue: 0,0:05:10.49,0:05:12.11,Cap,,0,0,0,,second called the Planck
+Dialogue: 0,0:05:11.99,0:05:12.41,Cap,,0,0,0,,time.
+Dialogue: 0,0:05:12.29,0:05:13.50,Cap,,0,0,0,,We have no tested
+Dialogue: 0,0:05:13.38,0:05:14.52,Cap,,0,0,0,,theory beyond it.
+Dialogue: 0,0:05:14.75,0:05:16.28,Cap,,0,0,0,,Our screens read unknown
+Dialogue: 0,0:05:16.16,0:05:16.56,Cap,,0,0,0,,here,
+Dialogue: 0,0:05:16.44,0:05:18.19,Cap,,0,0,0,,because honesty matters more
+Dialogue: 0,0:05:18.07,0:05:19.26,Cap,,0,0,0,,than a neat answer.
+Dialogue: 0,0:05:19.49,0:05:20.63,Cap,,0,0,0,,Was there a start
+Dialogue: 0,0:05:20.51,0:05:21.02,Cap,,0,0,0,,at all?
+Dialogue: 0,0:05:20.90,0:05:22.55,Cap,,0,0,0,,Was there something before?
+Dialogue: 0,0:05:22.43,0:05:23.28,Cap,,0,0,0,,Nobody knows.
+Dialogue: 0,0:05:23.16,0:05:24.07,Cap,,0,0,0,,That is not a
+Dialogue: 0,0:05:23.95,0:05:24.52,Cap,,0,0,0,,failure.
+Dialogue: 0,0:05:24.40,0:05:25.42,Cap,,0,0,0,,It is where the
+Dialogue: 0,0:05:25.30,0:05:25.93,Cap,,0,0,0,,map ends,
+Dialogue: 0,0:05:25.81,0:05:27.00,Cap,,0,0,0,,and where the next
+Dialogue: 0,0:05:26.88,0:05:28.02,Cap,,0,0,0,,discoveries begin.
+Dialogue: 0,0:05:28.80,0:05:29.93,Cap,,0,0,0,,That was leg two.
+Dialogue: 0,0:05:29.81,0:05:30.94,Cap,,0,0,0,,From the edge of
+Dialogue: 0,0:05:30.82,0:05:32.37,Cap,,0,0,0,,the observable universe,
+Dialogue: 0,0:05:32.25,0:05:32.85,Cap,,0,0,0,,past it,
+Dialogue: 0,0:05:32.73,0:05:34.22,Cap,,0,0,0,,to the multiverse idea,
+Dialogue: 0,0:05:34.10,0:05:35.17,Cap,,0,0,0,,and back to the
+Dialogue: 0,0:05:35.05,0:05:36.00,Cap,,0,0,0,,first instant.
+Dialogue: 0,0:05:36.23,0:05:37.40,Cap,,0,0,0,,If you enjoyed the
+Dialogue: 0,0:05:37.28,0:05:37.84,Cap,,0,0,0,,journey,
+Dialogue: 0,0:05:37.72,0:05:39.11,Cap,,0,0,0,,subscribe to Zapzapper.
+Dialogue: 0,0:05:38.99,0:05:40.22,Cap,,0,0,0,,And in the comments,
+Dialogue: 0,0:05:40.10,0:05:41.49,Cap,,0,0,0,,tell me which question
+Dialogue: 0,0:05:41.37,0:05:42.31,Cap,,0,0,0,,you want us to
+Dialogue: 0,0:05:42.19,0:05:42.92,Cap,,0,0,0,,chase next.
