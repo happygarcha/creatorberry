@@ -74,3 +74,12 @@ and aligned to the official Grade 2 Big Ideas / Content / Curricular Competencie
 - shared: `mix.py` (turns picture sheets into mixed sheets), `mixdraw.py` (word bank + matching), `sticons.py` (icons)
 
 Science still needs to be realigned to the official Grade 2 content (life cycles, changing materials, forces, water cycle).
+
+## Grade 2 Reading & Literacy Workbook (BC English Language Arts)
+
+127 pages. Same structure as the other books (10 units, 1 lesson + 5 days x 2 sheets A/B, Check-Up, Final Test, certificate,
+answer key) with 40 short readings (stories, poems, a letter, a recipe, a poster, a map in words, non-fiction). Aligned to the
+official BC Grade 2 ELA Big Ideas / Content / Curricular Competencies (curriculum.gov.bc.ca/curriculum/english-language-arts/2/core).
+
+- `Grade2_Reading_Workbook.pdf` - the finished book
+- `read_text.py` - all content (passages, true/false, fill-in, matching, writing) - `read_generators.py` - sheets - `build_read.py` - lessons, guide, assembly
