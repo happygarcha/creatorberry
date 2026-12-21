@@ -1,0 +1,203 @@
+# S lines are on-screen messages. They are shown as text and also read aloud by Leah.
+@E1
+L|The first time my missing brother called me, his voice came out of a parcel locker.
+DL|Leah. Don’t touch the screen.
+L|Locker eighteen stood open in the lobby of the building where Daniel had worked nights. Six weeks earlier, he’d vanished halfway through his shift. His coat was still hanging in the staff room.
+L|Now I was wearing it.
+L|Taking his job was the only way I’d found to get inside.
+L|The locker was empty. I shone my phone into it. Metal back. Metal sides. Nothing big enough to hide a speaker.
+LD|Daniel?
+L|The screen lit up.
+S|DELIVERY FOR LEAH MORRIS.
+S|SIGN TO RECEIVE.
+L|Below it was a photograph of me entering the building.
+L|Taken from behind.
+L|I turned. The lobby was empty, and rain ran down the glass entrance doors.
+DL|Listen,
+L|Daniel whispered.
+DL|Close the locker. Walk out.
+LD|Where are you?
+L|A scrape came from inside the metal wall.
+DL|Please. For once, just do what I say.
+L|That sounded like him. So did the little breath he took afterward, as though he regretted snapping.
+L|I reached for the door.
+L|Something inside caught it.
+L|There were no fingers. The door simply stopped moving.
+L|Then my phone rang.
+L|Daniel’s name filled the screen.
+L|I answered without thinking.
+DP|Leah?
+L|His voice shook.
+DP|Are you at my building?
+L|I looked at the locker.
+L|The voice inside it said,
+DL|Hang up.
+L|On the phone, Daniel began to cry.
+DP|Oh, God. It’s talking to you already.
+L|I backed toward the entrance.
+LD|Which one of you is my brother?
+L|Both voices said,
+DP|I am.
+L|The screen changed.
+S|RECIPIENT LEAVING.
+S|NOTIFY SENDER?
+L|Underneath appeared a second name.
+S|DANIEL MORRIS.
+L|I pulled the entrance handle. It opened normally. Cold air hit my face, and for one second that almost made everything worse. I could leave. I could go home and tell the police I’d heard him.
+L|Then Daniel said through the phone,
+DP|You can go. I can’t.
+L|I stopped.
+L|Inside the locker, something sighed.
+E|You always come back for him.
+L|I remembered driving to collect Daniel from parties. Lending him rent. Answering calls at two in the morning.
+L|The thing knew those memories.
+L|I asked the phone,
+LD|Where are you?
+DP|Under the lockers. There’s a service door.
+L|A hand slid out of number eighteen.
+L|It was Daniel’s hand. Same bitten nails. Same crooked little finger.
+L|It held a folded delivery receipt.
+L|I took it.
+L|Across the top, in Daniel’s handwriting, were the words:
+L|If she refuses, send it back to me.
+L|On the phone, my brother stopped crying.
+L|Then he said, very quietly:
+DP|Leah. I can explain.
+@E2
+L|My brother hadn’t disappeared by accident.
+L|He had sent something to me.
+L|I stood outside the open entrance with his receipt shaking in my hand.
+LD|Explain.
+DP|I found a parcel on my first night,
+L|Daniel said.
+DP|No flat number. Just my name. I signed.
+LD|What was inside?
+L|For a while, I could hear only his breathing.
+DP|A place.
+L|The lobby lights went out behind me.
+L|Inside locker eighteen, Daniel’s borrowed hand withdrew into the dark.
+L|He told me about a sorting room beneath the building. Corridors of metal compartments. People calling from behind them. A delivery screen with two choices: accept, or refuse.
+L|After he signed, something walked out wearing his face.
+LD|And you stayed down there?
+DP|It comes back between deliveries. That’s when I can use the phone.
+LD|Why put my name on it?
+DP|I thought if somebody opened the building, I could get out.
+LD|That isn’t what I asked.
+L|Silence.
+L|Then:
+DP|It said a new recipient would replace me.
+L|I sat down on the wet step.
+L|For six weeks I’d imagined him hurt, alone, wondering why nobody came.
+L|He’d been waiting for me.
+L|Behind the lockers, something knocked three times.
+L|Then twice.
+L|Our childhood signal. Three meant, Are you awake? Two meant, Come get me.
+L|Daniel made a small, broken sound.
+DP|That’s me. I’m knocking.
+L|I went back inside.
+L|The service door was beneath a loose panel at floor level. Beyond it, a narrow staircase dropped into darkness.
+DP|Leave the outside door open,
+L|Daniel said.
+L|I wedged it with a chair.
+L|At the bottom of the stairs, I found my brother behind wire glass.
+L|He looked older. His beard had grown in patches, and the skin around his wrists was raw.
+L|I put my palm against the glass.
+L|He couldn’t quite look at me.
+L|Beside him, a delivery terminal displayed my name. A printed notice hung beneath it.
+S|ACCEPTANCE RELEASES THE CONTENTS TO THE RECIPIENT.
+S|REFUSAL RETURNS THE CONTENTS TO THE SENDER.
+D|Press refuse,
+L|Daniel said.
+LD|What happens to you?
+L|He looked down the corridor behind him.
+L|Every locker had gone silent.
+LD|Danny.
+D|It goes back in here.
+L|A sound came from upstairs.
+L|The chair scraping across the lobby.
+L|Slowly. Somebody was moving it away from the entrance.
+L|Daniel pressed his forehead against the glass.
+D|I put your name in because I knew you’d come. I’m sorry.
+L|On the terminal, the signature box filled itself.
+L|A perfect copy of my handwriting.
+L|Then a message appeared.
+S|SIGNATURE SAMPLE SAVED.
+S|RECIPIENT MUST CONFIRM IN PERSON.
+L|The door at the top of the stairs clicked shut.
+L|And my own voice called down:
+X|Danny? It’s me. I’ve come to get you.
+@E3
+L|Something wearing my face was coming down the stairs.
+L|My brother stood behind the glass, staring over my shoulder.
+D|Don’t answer it.
+L|The footsteps stopped.
+L|From the landing, my voice said,
+X|He told you what he did?
+L|I kept my eyes on the terminal.
+S|ACCEPT.
+S|REFUSE.
+L|My copied signature sat above the buttons.
+X|He chose you, Leah.
+L|I touched refuse.
+L|A confirmation appeared.
+S|RETURN TO DANIEL MORRIS?
+S|ALL CONTENTS WILL BE RETURNED.
+S|CONFIRM?
+L|Behind the glass, Daniel closed his eyes.
+LD|What does all contents mean?
+L|He stepped aside.
+L|There were people in the corridor behind him.
+L|An elderly man in slippers. A woman holding a bicycle helmet. A delivery driver with a thermal bag still across his chest.
+L|More faces waited beyond them.
+D|They get out between deliveries,
+L|Daniel said.
+D|It uses them. Different voices. Different faces.
+L|The thing on the stairs laughed with my mouth.
+X|Ask him how many names he tried before yours.
+L|Daniel’s face answered before he did.
+L|I took my hand off the screen.
+L|He had never been good at being cornered. Usually he argued. Found somebody else to blame. This time he just stood there.
+D|Three,
+L|he said.
+D|Nobody came.
+L|The elderly man behind him began to shake.
+L|Daniel turned and helped him sit.
+L|It was such an ordinary thing to do that I nearly cried.
+L|The footsteps started again.
+L|I could see my shoes on the staircase now. My jeans. A small tear at the knee that I hadn’t noticed until that morning.
+X|Come upstairs,
+L|it said.
+X|We can leave him.
+L|I looked back at Daniel.
+LD|Will it hurt?
+L|He nodded.
+L|I waited for him to beg.
+L|Instead, he raised one hand to the glass.
+L|Three taps.
+L|Then two.
+D|You came,
+L|he said.
+D|That’s enough.
+L|I pressed confirm.
+L|My double reached the bottom step.
+L|For a moment I saw my own face clearly. It looked frightened.
+L|Then its mouth opened, and voices poured out. Old, young, furious, pleading. Every locker in the corridor began slamming open.
+L|Daniel put both hands over his ears.
+L|The glass between us turned black.
+L|I ran.
+L|Upstairs, the entrance was open. The chair lay on its side.
+L|I fell onto the pavement as something enormous struck the other side of the lobby wall.
+L|Once.
+L|Then the building went quiet.
+L|The police found an empty basement. No terminal. No corridor.
+L|They did find Daniel’s coat on the steps.
+L|In its pocket was a receipt.
+S|RETURN COMPLETED.
+S|SENDER RECEIVED ALL CONTENTS.
+L|I still have his number saved.
+L|Last night, it called.
+L|I let it ring.
+L|Then a voicemail appeared.
+L|For eleven seconds, there was only breathing.
+L|At the very end, Daniel whispered:
+DP|Leah… one of them didn’t come back.
