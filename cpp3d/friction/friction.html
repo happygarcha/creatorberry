@@ -289,6 +289,6 @@ window.render=function(t,f){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.
 window.thumb=function(){ctx.setTransform(1,0,0,1,0,0);sky(0,0);hills(0);ground(GY+40);ctx.fillStyle='#e8d8b8';ctx.fillRect(-400,GY+40,W+800,16);
  // person slipping: feet flying out, arms up, shocked face; banana-peel-free, just no friction
  const x0=1180,gy=GY+95;person(x0,gy,{feet:[[x0-170,gy],[x0+210,gy]],drop:30,lean:-.25,arm:2.4,sc:2.7,shock:true});
- car(560,GY+190,{rot:0,col:'#e54b4b',sc:1.2});ctx.fillStyle='rgba(255,60,60,.0)';ctx.fillRect(0,0,W,H);ctx.drawImage(VIG,0,0)};
+ctx.fillStyle='rgba(255,60,60,.0)';ctx.fillRect(0,0,W,H);ctx.drawImage(VIG,0,0)};
 window.EVENTS=EVENTS;window.SECS=SECS;window.render(0);
 </script>
