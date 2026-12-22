@@ -11,7 +11,7 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
   }
   const br = await chromium.launch(), p = await br.newPage();
   p.on('pageerror', e => { console.error(e.message); process.exit(1); });
-  await p.goto('file://' + path.resolve(__dirname, 'index.html'));
+  await p.goto('file://' + path.resolve(process.env.PAGE || path.join(__dirname, 'index.html')));
   await p.evaluate(([t, e, v]) => setup(t, e, v), [tl, env, fmt === 'v']);
   fs.mkdirSync(out, { recursive: true });
   const frames = pick ? pick.split(',').map(Number) : [...Array(Math.round(tl.dur * FPS)).keys()];
