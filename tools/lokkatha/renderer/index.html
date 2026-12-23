@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>lokkatha renderer</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000;
+          font-family: "Nirmala UI", "Mangal", "Noto Sans Devanagari", sans-serif; }
+  #stage { position: absolute; inset: 0; }
+  #stage svg { display: block; }
+  .txt { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; }
+  #header { position: absolute; left: 48px; top: 46px; text-align: left; color: #f3e6cf;
+            text-shadow: 0 2px 6px rgba(0,0,0,.8); }
+  #header .part { font-size: 40px; font-weight: 700; }
+  #header .tag { font-size: 27px; opacity: .85; margin-top: 4px; font-weight: 400; }
+  #caption { bottom: 300px; padding: 0 60px; }
+  #caption .who { font-size: 38px; color: #ff9a3d; margin-bottom: 2px; }
+  #caption .line { text-wrap: balance; font-size: 60px; line-height: 1.32; color: #fff0c6; }
+  .stroke { text-shadow:
+      0 0 3px #120a06, 3px 3px 0 #120a06, -3px -3px 0 #120a06, 3px -3px 0 #120a06, -3px 3px 0 #120a06,
+      0 4px 0 #120a06, 0 -4px 0 #120a06, 4px 0 0 #120a06, -4px 0 0 #120a06, 0 8px 18px rgba(0,0,0,.7); }
+  #title { top: 175px; padding: 0 50px; }
+  #title .t1 { text-wrap: balance; font-size: 112px; line-height: 1.12; color: #fbf3e4; }
+  #title .t2 { text-wrap: balance; font-size: 112px; line-height: 1.12; color: #ef4a2b; }
+  #title .sub { font-size: 46px; color: #e7b25c; margin-top: 14px; }
+  #endcard { top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 70px; }
+  #endcard .q { font-size: 76px; color: #f2b24a; line-height: 1.3; }
+  #endcard .s { font-size: 40px; color: #d8cbb8; margin-top: 30px; font-weight: 400; }
+  #flash { position: absolute; inset: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="root">
+  <div id="stage"></div>
+  <div id="flash"></div>
+  <div id="header"></div>
+  <div id="title" class="txt"></div>
+  <div id="endcard" class="txt"></div>
+  <div id="caption" class="txt"></div>
+</div>
+<script src="engine.js"></script>
+</body>
+</html>
