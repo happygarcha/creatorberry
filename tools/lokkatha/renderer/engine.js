@@ -91,9 +91,13 @@
       s += `<circle cx="${ix}" cy="${iy}" r="${irisR + 6}" fill="#0b0808"/>`;
     } else {
       s += `<circle cx="${ix}" cy="${iy}" r="${irisR}" fill="${o.iris}"/>`;
+      s += `<circle cx="${ix}" cy="${iy}" r="${irisR}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3"/>`;
+      s += `<path d="M ${ix - irisR} ${iy + 2} A ${irisR} ${irisR} 0 0 0 ${ix + irisR} ${iy + 2} Z" fill="#fff" opacity=".10"/>`;
       s += `<circle cx="${ix}" cy="${iy}" r="${irisR * 0.48}" fill="#0d0907"/>`;
-      s += `<circle cx="${ix + 5}" cy="${iy - 5}" r="${irisR * 0.22}" fill="#fff" opacity=".85"/>`;
+      s += `<circle cx="${ix + 5}" cy="${iy - 5}" r="${irisR * 0.24}" fill="#fff" opacity=".92"/>`;
+      s += `<circle cx="${ix - 5}" cy="${iy + 5}" r="${irisR * 0.10}" fill="#fff" opacity=".6"/>`;
     }
+    s += `<path d="${shape}" fill="none"/><rect x="${cx - w}" y="${top - 2}" width="${2 * w}" height="${Math.max(6, 9 * open)}" fill="#000" opacity=".22"/>`;
     s += `</g>`;
     // upper liner + wing
     const wingX = cx + side * (w + 14), wingY = cy - 10;
@@ -416,7 +420,7 @@
     payal: (p, t) => { let r = `<g transform="translate(${p.x} ${p.y}) scale(${p.s || 1})"><ellipse cx="0" cy="44" rx="150" ry="22" fill="#000" opacity=".45"/><path d="M -120 0 Q 0 60 120 0" stroke="#c9ccd0" stroke-width="8" fill="none"/>`; for (let i = -100; i <= 100; i += 25) r += `<circle cx="${i}" cy="${18 + 26 * (1 - Math.pow(i / 120, 2))}" r="11" fill="#d9dce0"/>`; const gl = 0.5 + 0.5 * Math.sin((t || 0) * 3); return r + `<circle cx="-25" cy="40" r="${6 + 8 * gl}" fill="#fff" opacity="${0.35 + 0.5 * gl}"/></g>`; },
     doll: (p) => { const s = p.s || 1; return `<g transform="translate(${p.x} ${p.y}) scale(${s})"><path d="M -60 160 L -40 20 L 40 20 L 60 160 Z" fill="#b8323a"/><circle cx="0" cy="-20" r="46" fill="#e6c9a8"/><circle cx="-16" cy="-24" r="7" fill="#111"/><circle cx="16" cy="-24" r="7" fill="#111"/><path d="M -14 0 Q 0 8 14 0" stroke="#7a2a2a" stroke-width="4" fill="none"/><path d="M -50 -40 Q 0 -100 50 -40" stroke="#1a1410" stroke-width="16" fill="none"/></g>`; },
     comb: (p) => `<g transform="translate(${p.x} ${p.y}) scale(${p.s || 1})"><rect x="-90" y="-20" width="180" height="40" rx="10" fill="#c8a272"/>${Array.from({ length: 14 }, (_, i) => `<rect x="${-84 + i * 12.5}" y="18" width="6" height="50" fill="#b48d5e"/>`).join("")}</g>`,
-    bangles: (p) => `<g transform="translate(${p.x} ${p.y}) scale(${p.s || 1})" fill="none" stroke-width="12"><ellipse rx="70" ry="24" stroke="#c4202b"/><ellipse cy="20" rx="70" ry="24" stroke="#d8a53a"/><ellipse cy="40" rx="70" ry="24" stroke="#c4202b"/></g>`,
+    bangles: (p, t) => `<ellipse cx="${p.x}" cy="${p.y + 20}" rx="${190 * (p.s || 1)}" ry="${120 * (p.s || 1)}" fill="url(#glow)" opacity=".35"/><ellipse cx="${p.x}" cy="${p.y + 120 * (p.s || 1)}" rx="${90 * (p.s || 1)}" ry="${16 * (p.s || 1)}" fill="#000" opacity=".35"/><g transform="translate(${p.x} ${p.y + Math.sin((t || 0) * 1.6) * 8}) rotate(${Math.sin((t || 0) * 0.9) * 3}) scale(${p.s || 1})" fill="none" stroke-width="12"><ellipse rx="70" ry="24" stroke="#c4202b"/><ellipse cy="20" rx="70" ry="24" stroke="#d8a53a"/><ellipse cy="40" rx="70" ry="24" stroke="#c4202b"/><path d="M -50 -14 L -30 -20" stroke="#fff" stroke-width="5" opacity="${(0.4 + 0.6 * Math.max(0, Math.sin((t || 0) * 3))).toFixed(2)}"/></g>`,
     rope: (p) => `<path d="M ${p.x} 0 L ${p.x} ${p.y}" stroke="#b49a6a" stroke-width="10"/>`,
     text: (p) => `<text x="${p.x}" y="${p.y}" font-size="${p.size || 40}" fill="${p.fill || "#cfc6b8"}" text-anchor="middle" font-family="Nirmala UI" font-weight="700">${esc(p.value)}</text>`,
   };
@@ -444,15 +448,19 @@
     return s;
   }
 
+  function wallFX(P, floorY) {
+    return `<rect width="${W}" height="${floorY}" fill="url(#wallg)" opacity=".55"/><rect y="${floorY}" width="${W}" height="${H - floorY}" fill="url(#floorg)"/>` +
+      `<rect y="${floorY - 8}" width="${W}" height="10" fill="#000" opacity=".35"/>`;
+  }
   const BG = {
     black: () => `<rect width="${W}" height="${H}" fill="#000"/>`,
     village_night: (t, P, o) => `<rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(90, 3, 900)}` +
       (o.moon !== false ? PROPS.moon({ x: 800, y: 330 }) : "") +
-      `<path d="M 0 1080 C 200 1000 420 1040 600 990 C 800 940 950 1010 1080 980 L 1080 1920 L 0 1920 Z" fill="#141a2c"/>` +
+      depthLayer(t, 1020, 0.7, "#0c1120", 9, 3, 0.10) + `<path d="M 0 1080 C 200 1000 420 1040 600 990 C 800 940 950 1010 1080 980 L 1080 1920 L 0 1920 Z" fill="#141a2c"/>` + depthLayer(t, 1110, 1.0, "#0a0e1b", 6, 11, 0.12) +
       hut(560, 1180, 1.25, o.wall || "#4a3f5e", "#1d1724", o.lit !== false, t) +
       `<rect x="0" y="1180" width="${W}" height="740" fill="#1b1f2a"/>` + grassRow(1180, "#0f1320", 40),
     path_night: (t, P, o) => `<rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(70, 9, 700)}` +
-      `<rect x="0" y="760" width="${W}" height="1160" fill="#18202c"/>` + hut(540, 790, 0.45, "#463c58", "#1b1622", true, t) +
+      depthLayer(t, 770, 0.5, "#0b1020", 12, 5, 0.12) + `<rect x="0" y="760" width="${W}" height="1160" fill="#18202c"/>` + hut(540, 790, 0.45, "#463c58", "#1b1622", true, t) +
       `<path d="M 470 800 L 610 800 L 1000 1920 L 80 1920 Z" fill="#4d4138"/>` + grassRow(800, "#0e131c", 24) +
       (o.sparks !== false ? sparks(t, 160, 820, 1920, 7) : ""),
     courtyard: (t, P, o) => `<rect width="${W}" height="${H}" fill="${P.wall}"/><rect y="0" width="${W}" height="260" fill="${shade(P.wall, 0.18)}"/>` +
@@ -460,26 +468,26 @@
       `<rect x="300" y="560" width="300" height="760" fill="${shade(P.wall, -0.55)}"/><rect x="280" y="540" width="340" height="30" fill="#5b3a22"/>` +
       `<g stroke="#4f7a3c" stroke-width="6">${Array.from({ length: 10 }, (_, i) => `<path d="M ${330 + i * 26} 572 v 60"/>`).join("")}</g>` +
       `<rect x="760" y="1030" width="150" height="230" fill="${shade(P.wall, 0.15)}"/><path d="M 835 1030 C 790 940 800 860 835 820 C 870 860 880 940 835 1030 Z" fill="#3d7a35"/>` +
-      `<rect y="1320" width="${W}" height="600" fill="${P.floor}"/>`,
+      `<rect y="1320" width="${W}" height="600" fill="${P.floor}"/>` + wallFX(P, 1320),
     room: (t, P, o) => `<rect width="${W}" height="${H}" fill="${P.wall}"/>` + mandana(260, shade(P.wall, 0.25), 5) +
       `<rect x="40" y="980" width="260" height="20" fill="${shade(P.wall, -0.35)}"/>` +
       door(720, 560, 300, 820, o.doorColor || "#5c3a22", o.door === "open", true, false) +
       (o.window ? `<rect x="120" y="520" width="180" height="230" fill="#0d1430"/>${Array.from({ length: 6 }, (_, i) => `<rect x="${130 + i * 30}" y="520" width="9" height="230" fill="${shade(P.wall, -0.4)}"/>`).join("")}` : "") +
-      `<rect y="1380" width="${W}" height="540" fill="${P.floor}"/>` + (o.lamp !== false ? PROPS.diya({ x: 170, y: 975, s: 0.8 }, t) : ""),
+      `<rect y="1380" width="${W}" height="540" fill="${P.floor}"/>` + wallFX(P, 1380) + (o.lamp !== false ? PROPS.diya({ x: 170, y: 975, s: 0.8 }, t) : ""),
     kitchen: (t, P, o) => {
       let s = `<rect width="${W}" height="${H}" fill="${P.wall}"/>`;
       [430, 830].forEach((y, r) => { s += `<rect x="30" y="${y + 120}" width="1020" height="22" fill="#4e3220"/>`; for (let i = 0; i < 5; i++) { const x = 80 + i * 192; const fill = (o.emptyJars && r === 0 && i === 2) ? 0 : 1; s += `<rect x="${x}" y="${y - 40}" width="150" height="160" rx="22" fill="#d9e1e6" opacity=".22" stroke="#c9d2d8" stroke-width="5"/>${fill ? `<rect x="${x + 8}" y="${y + 40}" width="134" height="72" rx="14" fill="#e9e6df" opacity=".75"/>` : ""}<rect x="${x + 36}" y="${y - 66}" width="78" height="30" rx="6" fill="#5a3a20"/>`; } });
       return s + `<rect y="1400" width="${W}" height="520" fill="${P.floor}"/>` + PROPS.matka({ x: 190, y: 1420, s: 1 });
     },
     door: (t, P, o) => `<rect width="${W}" height="${H}" fill="${P.wallDark}"/>` + door(170, 300, 740, 1300, o.doorColor || "#4f3220", o.door === "open", o.kundi !== false, o.chain) +
-      `<rect y="1600" width="${W}" height="320" fill="${P.floor}"/>`,
+      `<rect y="1600" width="${W}" height="320" fill="${P.floor}"/>` + wallFX(P, 1600),
     well: (t, P, o) => `<rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(80, 5, 900)}` + PROPS.moon({ x: 260, y: 360, s: 0.9 }) +
-      `<path d="M 0 900 C 300 860 700 880 1080 860 L 1080 1920 L 0 1920 Z" fill="#1b2130"/>` + tree(860, 980, 0.9, "#0b0f18") +
+      depthLayer(t, 880, 0.6, "#0a0f1a", 10, 31, 0.1) + `<path d="M 0 900 C 300 860 700 880 1080 860 L 1080 1920 L 0 1920 Z" fill="#1b2130"/>` + tree(860, 980, 0.9, "#0b0f18") +
       `<ellipse cx="540" cy="1260" rx="330" ry="90" fill="#5d5a63"/><rect x="210" y="1260" width="660" height="330" fill="#4a4751"/><ellipse cx="540" cy="1590" rx="330" ry="90" fill="#4a4751"/><ellipse cx="540" cy="1260" rx="270" ry="64" fill="#06070b"/>` +
       `<g fill="#3c3a42">${Array.from({ length: 12 }, (_, i) => `<rect x="${220 + (i % 6) * 110}" y="${1300 + Math.floor(i / 6) * 110}" width="96" height="10"/>`).join("")}</g>` +
       `<path d="M 260 1270 L 260 820 L 820 820 L 820 1270" stroke="#4a3626" stroke-width="26" fill="none"/><path d="M 540 820 L 540 1150" stroke="#b49a6a" stroke-width="6"/>`,
     tree: (t, P, o) => `<rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(70, 11, 800)}` + PROPS.moon({ x: 830, y: 260, s: 0.8 }) +
-      `<rect y="1450" width="${W}" height="470" fill="#141a24"/>` + tree(540, 1470, 1.9, "#090c13") + grassRow(1460, "#070a10", 30),
+      depthLayer(t, 1440, 0.9, "#0a0f19", 8, 21, 0.14) + `<rect y="1450" width="${W}" height="470" fill="#141a24"/>` + tree(540, 1470, 1.9, "#090c13") + grassRow(1460, "#070a10", 30),
     field: (t, P, o) => `<rect width="${W}" height="${H}" fill="url(#sky)"/>` + `<circle cx="760" cy="760" r="90" fill="#f2b26a" opacity=".85"/>` +
       `<path d="M 0 900 C 300 860 700 900 1080 870 L 1080 1920 L 0 1920 Z" fill="${shade(P.floor, -0.2)}"/>` +
       Array.from({ length: 9 }, (_, i) => `<path d="M ${-200 + i * 170} 1920 L ${470 + i * 18} 900" stroke="${shade(P.floor, 0.12)}" stroke-width="${10 + i}" opacity=".5"/>`).join("") + grassRow(900, "#1c140e", 34),
@@ -491,6 +499,18 @@
       `<rect y="860" width="${W}" height="520" fill="#121b2c"/>` + Array.from({ length: 8 }, (_, i) => `<path d="M ${80 + i * 120} ${940 + i * 50} h 140" stroke="#c9d6ff" stroke-width="4" opacity="${0.12 + 0.1 * noise1(t * 2 + i)}"/>`).join("") +
       Array.from({ length: 6 }, (_, i) => `<rect x="0" y="${1380 + i * 90}" width="${W}" height="90" fill="${shade("#4b4248", -i * 0.06)}"/><rect x="0" y="${1380 + i * 90}" width="${W}" height="8" fill="#6a6066"/>`).join(""),
   };
+  function depthLayer(t, y, scale, col, n, seed, mist) {
+    let s = `<g fill="${col}">`;
+    for (let i = 0; i < n; i++) {
+      const x = ((i + hash(i * 3.1 + seed) * 0.8) / n) * (W + 200) - 100 + Math.sin(t * 0.15 + i) * 2;
+      const hh = (120 + hash(i * 7.7 + seed) * 220) * scale;
+      if (hash(i * 2.9 + seed) > 0.45) s += `<circle cx="${x}" cy="${y - hh}" r="${hh * 0.45}"/><rect x="${x - 7 * scale}" y="${y - hh}" width="${14 * scale}" height="${hh}"/>`;
+      else s += `<path d="M ${x - 90 * scale} ${y} L ${x - 90 * scale} ${y - hh * 0.55} L ${x} ${y - hh * 0.95} L ${x + 90 * scale} ${y - hh * 0.55} L ${x + 90 * scale} ${y} Z"/>`;
+    }
+    s += `</g>`;
+    if (mist) s += `<g filter="url(#blur)"><rect x="-100" y="${y - 60}" width="${W + 200}" height="150" fill="#aab4d6" opacity="${mist}"/></g>`;
+    return s;
+  }
   function grassRow(y, col, n) { let s = `<g fill="${col}">`; for (let i = 0; i < n; i++) { const x = hash(i * 4.1 + y) * W, h = 30 + hash(i * 2.2) * 70; s += `<path d="M ${x - 14} ${y + 6} L ${x} ${y - h} L ${x + 14} ${y + 6} Z"/>`; } return s + `</g>`; }
   function tree(x, y, s, col) {
     let r = `<g transform="translate(${x} ${y}) scale(${s})" fill="${col}"><path d="M -60 0 C -40 -200 -50 -320 -20 -420 L 20 -420 C 50 -320 40 -200 60 0 Z"/>`;
@@ -538,6 +558,8 @@
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${CUR.P.sky1}"/><stop offset="1" stop-color="${CUR.P.sky2}"/></linearGradient>
       <linearGradient id="botshade" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></linearGradient>
       <filter id="blur"><feGaussianBlur stdDeviation="30"/></filter>
+      <linearGradient id="wallg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+      <linearGradient id="floorg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
       <filter id="blurS"><feGaussianBlur stdDeviation="14"/></filter>
       <filter id="bloom" x="-5%" y="-5%" width="110%" height="110%"><feColorMatrix type="matrix" values="2 0 0 0 -1.05  0 2 0 0 -1.05  0 0 2 0 -1.05  0 0 0 1 0"/><feGaussianBlur stdDeviation="26"/></filter>
       <filter id="charfx" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
@@ -623,7 +645,8 @@
     const shakeAmt = (sh.sting ? Math.max(0, 1 - lt / 0.6) * 16 : 0) + (fx.includes("shake") ? 6 : 0);
     if (fx.includes("glitch") && noise1(t * 6) > 0.78) { sx += (hash(Math.floor(t * 24)) - 0.5) * 60; }
     if (shakeAmt > 0) { sx = (noise1(t * 40) - 0.5) * 2 * shakeAmt; sy = (noise1(t * 37 + 9) - 0.5) * 2 * shakeAmt; }
-    const tr = `translate(${cam.fx + cam.tx + sx} ${cam.fy + cam.ty + sy}) scale(${cam.z}) translate(${-cam.fx} ${-cam.fy})`;
+    const hx = (noise1(t * 1.3) - 0.5) * 9, hy = (noise1(t * 1.1 + 7) - 0.5) * 7, hr = (noise1(t * 0.8 + 3) - 0.5) * 0.35;
+    const tr = `translate(${cam.fx + cam.tx + sx + hx} ${cam.fy + cam.ty + sy + hy}) rotate(${hr.toFixed(3)}) scale(${cam.z * 1.015}) translate(${-cam.fx} ${-cam.fy})`;
 
     // light / mood overlays
     let ov = "";
@@ -634,6 +657,12 @@
     if (fx.includes("pulse")) { const hb = Math.pow(Math.max(0, Math.sin(t * 7.2)), 8); ov += `<rect width="${W}" height="${H}" fill="#3a0000" opacity="${(0.08 + 0.18 * hb).toFixed(3)}"/>`; }
     if (fx.includes("redglow")) ov += `<rect width="${W}" height="${H}" fill="#7a0d0d" opacity=".22"/>`;
     if (fx.includes("lightning")) { const fl = noise1(t * 3) > 0.82 ? 0.55 : 0; ov += `<rect width="${W}" height="${H}" fill="#dfe7ff" opacity="${fl}"/>`; }
+    const lamps = props.filter(pp => pp.type === "diya" || pp.type === "lantern");
+    if (!isEnd && lamps.length) {
+      const d = PROP_DEFAULT_POS[lamps[0].type] || [200, 1180], lx = lamps[0].x != null ? lamps[0].x : d[0], ly = (lamps[0].y != null ? lamps[0].y : d[1]) - 60;
+      const fl = 0.8 + 0.35 * noise1(t * 9);
+      ov += `<circle cx="${lx}" cy="${ly}" r="${900 * fl}" fill="url(#glow)" opacity=".38" style="mix-blend-mode:screen"/>`;
+    }
     if (!isEnd && sh.bg !== "black") {
       ov += `<rect width="${W}" height="${H}" fill="url(#gradeTop)" opacity=".22" style="mix-blend-mode:soft-light"/>`;
     }
