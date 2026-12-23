@@ -2,7 +2,7 @@ Visibility: Public (after you review)
 Category: Entertainment
 Audience: Not made for kids
 Altered/synthetic content: No (animation + AI voice-over, disclosed in description)
-Video format: 9:16, 2 min 28 sec (counts as a YouTube Short, limit is 3 min)
+Video format: 16:9 long-form (video_16x9.mp4), 2 min 28 sec. NOT a Short.
 Language: Hindi
 Playlist: create 'Lokkatha Horror (Hindi)' and add Part 1, then Part 2
 Thumbnail: thumbnail.jpg (upload manually in Studio; Shorts also let you pick a frame)
