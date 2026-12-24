@@ -499,5 +499,15 @@ function drawFrame(t){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
  g.fillStyle=grain;g.fillRect(0,0,W,H);drawCaption(t);}
 window.DUR=TOTAL;window.seekTo=t=>drawFrame(t);
 
+window.drawThumb=(v)=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
+ if(v==='A'){skyFlat('#9fd6e4','#fbe0a3');sunDisc(W*.92,470,58);ground(H*.80,P.sand,14,1);pyr(W*.72,H*.80,900,620,{lines:14});ground(H*.92,P.sandD,10,3);
+  drawChar(W*.22,H+90,1.02,'scribe',0,{look:1});
+  txt('४,५०० साल पुरानी',W*.60,H*.17,132,P.white,'center',900,SERIF);txt('डायरी',W*.60,H*.36,230,P.gold,'center',900,SERIF);
+  tag('पिरामिड बनाने वाले की सच्ची कहानी',W*.60,H*.55,56,P.red,'#fff','center',1);}
+ else{skyFlat('#18224a','#394a86');starsInk(2,80);moon(W*.92,330,60);ground(H*.82,'#2a3566',16,1);pyr(W*.5,H*.82,1100,720,{l:'#4b5a96',r:'#34416f',c:'#1b2448',lines:14});ground(H*.93,'#1d2650',12,3);
+  txt('पिरामिड किसने बनाया?',W*.5,H*.16,150,P.white,'center',900,SERIF);txt('?',W*.5,H*.56,440,P.gold,'center',900,SERIF);
+  tag('गुलामों ने? एलियन ने? सच कुछ और है',W*.5,H*.90,54,P.gold,ink,'center',1);}
+ g.fillStyle=grain;g.fillRect(0,0,W,H);};
+
 Promise.all([document.fonts.load('800 40px "NotoDeva"'),document.fonts.load('900 40px "NotoDevaSerif"')]).then(()=>{window.READY=true;drawFrame(0);});
 </script></body></html>

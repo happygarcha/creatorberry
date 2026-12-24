@@ -1,0 +1,4 @@
+Art: all illustrations drawn in code by us (canvas), in the style of the open-source "explainer-video" project (doorlessai/explainer-video, MIT licence).
+Fonts: Noto Sans Devanagari, Noto Serif Devanagari (SIL Open Font Licence 1.1).
+Voice: Indic Parler-TTS by AI4Bharat (Apache-2.0), speaker "Aman", AI-generated.
+Facts: see description sources. Public-domain/CC images were NOT used; no third-party footage used.
