@@ -1,0 +1,924 @@
+{
+ "slug": "chhat-part2",
+ "title": "नई बहू को पहली रात छत पर मत भेजना",
+ "title_lines": [
+  "नई बहू को पहली रात",
+  "छत पर मत भेजना"
+ ],
+ "title_sub": "",
+ "part": "भाग 2",
+ "tagline": "लोककथा से प्रेरित · बघेलखंड",
+ "end_sub": "भाग 3 चाहिए? कमेंट में बताओ",
+ "duration_target": 190,
+ "characters": {
+  "phulwa": {
+   "name": "फुलवा",
+   "type": "woman",
+   "saree": "#0f5c6e",
+   "border": "#f4b942",
+   "blouse": "#b3202a",
+   "nosering": true,
+   "role": "हीरोइन · नई बहू",
+   "faceSeed": 7101,
+   "face": "heart",
+   "eyes": "big",
+   "eyeGap": 50,
+   "nose": "small",
+   "lips": "full",
+   "brows": "arched",
+   "mole": "cheek",
+   "bindiStyle": "big",
+   "nath": "ring",
+   "earringStyle": "jhumka",
+   "iris": "#3a2414",
+   "skin": "#c98f66"
+  },
+  "ramrati": {
+   "name": "रामरती",
+   "type": "oldwoman",
+   "skin": "#a87553",
+   "saree": "#e9e3d3",
+   "border": "#8a3b12",
+   "blouse": "#6a2c7a",
+   "glasses": false,
+   "wrinkles": true,
+   "faceSeed": 7202,
+   "face": "long",
+   "eyes": "narrow",
+   "role": "सास · नियम बताती है"
+  },
+  "dulhan": {
+   "name": "छत वाली दुल्हन",
+   "type": "woman",
+   "ghost": true,
+   "saree": "#a3121f",
+   "border": "#d9b44a",
+   "blouse": "#8c0f1b",
+   "nosering": true,
+   "role": "भूत · छत वाली (चेहरा फुलवा जैसा)",
+   "faceSeed": 7101,
+   "face": "heart",
+   "eyes": "big",
+   "eyeGap": 50,
+   "nose": "small",
+   "lips": "full",
+   "brows": "arched",
+   "mole": "cheek",
+   "bindiStyle": "big",
+   "nath": "ring",
+   "earringStyle": "jhumka",
+   "iris": "#3a2414"
+  }
+ },
+ "lines": [
+  {
+   "speaker": "ramrati",
+   "text": "बहू... पहली रात, छत पर मत जाना।",
+   "tts": "[stern] बहू... पहली रात... छत पर मत जाना।",
+   "emotion": "stern",
+   "shot": {
+    "bg": "courtyard",
+    "tod": "dusk",
+    "chars": [
+     {
+      "id": "ramrati",
+      "expr": "angry",
+      "frame": "bust"
+     }
+    ],
+    "cam": "push",
+    "title": true
+   }
+  },
+  {
+   "speaker": "ramrati",
+   "text": "चाहे कोई बुलाए... चाहे कोई रोए।",
+   "tts": "[stern] चाहे कोई बुलाए... चाहे कोई रोए... ऊपर मत जाना।",
+   "emotion": "stern",
+   "shot": {
+    "bg": "courtyard",
+    "tod": "dusk",
+    "chars": [
+     {
+      "id": "ramrati",
+      "expr": "angry",
+      "frame": "close"
+     }
+    ],
+    "cam": "pushfast"
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "तभी छत से पायल की आवाज़ आई।",
+   "tts": "तभी... छत से पायल की आवाज़ आई।",
+   "emotion": "dread",
+   "shot": {
+    "bg": "courtyard",
+    "tod": "night",
+    "chars": [
+     {
+      "id": "phulwa",
+      "expr": "scared",
+      "frame": "close"
+     }
+    ],
+    "props": [
+     {
+      "type": "payal",
+      "x": 540,
+      "y": 1000
+     }
+    ],
+    "fx": [
+     "dark"
+    ],
+    "cam": "pushfast",
+    "sfx": [
+     "heartbeat"
+    ]
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "छन... छन... छन...",
+   "tts": "[whispers] छन... छन... छन...",
+   "emotion": "whisper",
+   "shot": {
+    "bg": "village_night",
+    "chars": [],
+    "props": [
+     {
+      "type": "payal",
+      "x": 540,
+      "y": 900,
+      "s": 1.5
+     }
+    ],
+    "fx": [
+     "pulse"
+    ],
+    "cam": "static",
+    "sfx": [
+     "whisper"
+    ]
+   }
+  },
+  {
+   "speaker": "dulhan",
+   "text": "फुलवा...",
+   "tts": "[creepy, whispers] फुलवा...",
+   "emotion": "creepy",
+   "shot": {
+    "bg": "village_night",
+    "chars": [
+     {
+      "id": "dulhan",
+      "expr": "creepy",
+      "frame": "close",
+      "hollowEyes": true
+     }
+    ],
+    "fx": [
+     "glitch",
+     "redglow"
+    ],
+    "cam": "snap",
+    "sting": true,
+    "sfx": [
+     "whisper"
+    ]
+   }
+  },
+  {
+   "speaker": "dulhan",
+   "text": "मेरे पैर ठंडे हो रहे हैं... ऊपर आ जा।",
+   "tts": "[sad] फुलवा... मेरे पैर ठंडे हो रहे हैं... ऊपर आ जा... मेरा घूँघट खोल दे।",
+   "emotion": "pitiful",
+   "shot": {
+    "bg": "village_night",
+    "chars": [
+     {
+      "id": "dulhan",
+      "expr": "sad",
+      "frame": "bust",
+      "ghost": true,
+      "flicker": true
+     }
+    ],
+    "fx": [
+     "fog"
+    ],
+    "cam": "drift",
+    "sfx": [
+     "wind"
+    ]
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "मैंने दीया उठाया... पहली सीढ़ी पर पैर रखा।",
+   "tts": "मैंने दीया उठाया... और पहली सीढ़ी पर पैर रखा।",
+   "emotion": "resolve",
+   "shot": {
+    "bg": "courtyard",
+    "tod": "night",
+    "chars": [
+     {
+      "id": "phulwa",
+      "expr": "neutral",
+      "frame": "full",
+      "scale": 0.45,
+      "x": 540
+     }
+    ],
+    "props": [
+     "diya"
+    ],
+    "cam": "push",
+    "sfx": [
+     "creak"
+    ]
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "एक सीढ़ी... दो... तीन...",
+   "tts": "[whispers] एक सीढ़ी... दो... तीन...",
+   "emotion": "tense",
+   "shot": {
+    "bg": "path_night",
+    "chars": [
+     {
+      "id": "phulwa",
+      "expr": "scared",
+      "frame": "full",
+      "scale": 0.4,
+      "x": 540
+     }
+    ],
+    "fx": [
+     "pulse"
+    ],
+    "cam": "rise",
+    "sfx": [
+     "heartbeat"
+    ]
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "ऊपर पहुँची तो हवा रुक चुकी थी।",
+   "tts": "[shaky] ऊपर पहुँची तो... हवा रुक चुकी थी।",
+   "emotion": "dread",
+   "shot": {
+    "bg": "village_night",
+    "chars": [
+     {
+      "id": "phulwa",
+      "expr": "scared",
+      "frame": "close"
+     }
+    ],
+    "fx": [
+     "fog"
+    ],
+    "cam": "pull",
+    "sfx": [
+     "wind"
+    ]
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "छत के बीचों-बीच एक दुल्हन बैठी थी।",
+   "tts": "चाँदनी में... छत के बीचों-बीच... एक दुल्हन बैठी थी।",
+   "emotion": "dread",
+   "shot": {
+    "bg": "village_night",
+    "chars": [
+     {
+      "id": "dulhan",
+      "expr": "neutral",
+      "frame": "full",
+      "scale": 0.5,
+      "x": 540,
+      "anim": "float"
+     }
+    ],
+    "fx": [
+     "fog"
+    ],
+    "cam": "push",
+    "sfx": [
+     "whisper"
+    ]
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "लाल जोड़ा। लंबा घूँघट। हाथ गोद में।",
+   "tts": "लाल जोड़ा। लंबा घूँघट। हाथ गोद में।",
+   "emotion": "dread",
+   "shot": {
+    "bg": "village_night",
+    "chars": [
+     {
+      "id": "dulhan",
+      "expr": "neutral",
+      "frame": "bust",
+      "ghost": true
+     }
+    ],
+    "fx": [
+     "flicker"
+    ],
+    "cam": "push"
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "उसकी कलाई पर चूड़ियाँ थीं... मेरी वाली।",
+   "tts": "[whispers] उसकी कलाई पर चूड़ियाँ थीं... मेरी वाली। वही लाल... वही लाख वाली।",
+   "emotion": "dread",
+   "shot": {
+    "bg": "village_night",
+    "chars": [],
+    "props": [
+     {
+      "type": "hand",
+      "x": 540,
+      "y": 1000,
+      "rise": true
+     },
+     {
+      "type": "bangles",
+      "x": 540,
+      "y": 1100,
+      "s": 1.4
+     }
+    ],
+    "fx": [
+     "pulse"
+    ],
+    "cam": "pushfast",
+    "sfx": [
+     "heartbeat"
+    ]
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "मैं पीछे हटी। पर उसने सिर उठा लिया।",
+   "tts": "[shaky] मैं एक कदम पीछे हटी... पर उसने सिर उठा लिया।",
+   "emotion": "fear",
+   "shot": {
+    "bg": "village_night",
+    "chars": [
+     {
+      "id": "phulwa",
+      "expr": "scared",
+      "frame": "close"
+     },
+     {
+      "id": "dulhan",
+      "expr": "neutral",
+      "frame": "bust",
+      "mute": true,
+      "opacity": 0.5
+     }
+    ],
+    "cam": "drift",
+    "fx": [
+     "dark"
+    ]
+   }
+  },
+  {
+   "speaker": "dulhan",
+   "text": "खोल दे न... मेरा घूँघट।",
+   "tts": "[creepy] खोल दे न... मेरा घूँघट।",
+   "emotion": "creepy",
+   "shot": {
+    "bg": "village_night",
+    "chars": [
+     {
+      "id": "dulhan",
+      "expr": "creepy",
+      "frame": "close",
+      "hollowEyes": false,
+      "flicker": true
+     }
+    ],
+    "fx": [
+     "flicker",
+     "redglow"
+    ],
+    "cam": "pushfast",
+    "sfx": [
+     "whisper"
+    ]
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "मेरे काँपते हाथ अपने आप बढ़ गए।",
+   "tts": "मेरे काँपते हाथ... अपने आप बढ़ गए।",
+   "emotion": "dread",
+   "shot": {
+    "bg": "village_night",
+    "chars": [],
+    "props": [
+     {
+      "type": "hand",
+      "x": 540,
+      "y": 950,
+      "rise": true,
+      "rot": -20
+     }
+    ],
+    "fx": [
+     "dark",
+     "pulse"
+    ],
+    "cam": "push",
+    "sfx": [
+     "heartbeat"
+    ]
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "मैंने घूँघट उठाया...",
+   "tts": "[gasps] मैंने घूँघट उठाया...",
+   "emotion": "shock",
+   "shot": {
+    "bg": "village_night",
+    "chars": [
+     {
+      "id": "dulhan",
+      "expr": "creepy",
+      "frame": "close"
+     }
+    ],
+    "fx": [
+     "glitch",
+     "redglow",
+     "shake"
+    ],
+    "cam": "snap",
+    "sting": true,
+    "sfx": [
+     "whisper"
+    ]
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "उसका चेहरा... सलेटी... दरारों से भरा...",
+   "tts": "[panicked] उसका चेहरा... सलेटी था... दरारों से भरा...",
+   "emotion": "terror",
+   "shot": {
+    "bg": "village_night",
+    "chars": [
+     {
+      "id": "dulhan",
+      "expr": "creepy",
+      "frame": "close"
+     }
+    ],
+    "fx": [
+     "pulse"
+    ],
+    "cam": "pushfast",
+    "sfx": [
+     "heartbeat"
+    ]
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "पर आँखें, भौंहें, गाल का तिल... सब मेरा था।",
+   "tts": "[whispers] पर आँखें... भौंहें... गाल का वो तिल... सब मेरा था।",
+   "emotion": "horror",
+   "shot": {
+    "bg": "village_night",
+    "chars": [
+     {
+      "id": "phulwa",
+      "expr": "shock",
+      "frame": "close",
+      "x": 290,
+      "scale": 0.8
+     },
+     {
+      "id": "dulhan",
+      "expr": "neutral",
+      "frame": "close",
+      "x": 790,
+      "scale": 0.8,
+      "mute": true
+     }
+    ],
+    "cam": "static",
+    "fx": [
+     "dark"
+    ]
+   }
+  },
+  {
+   "speaker": "dulhan",
+   "text": "डर मत बहू। मैं कोई और नहीं हूँ।",
+   "tts": "[creepy] डर मत बहू... मैं कोई और नहीं हूँ।",
+   "emotion": "creepy",
+   "shot": {
+    "bg": "village_night",
+    "chars": [
+     {
+      "id": "dulhan",
+      "expr": "creepy",
+      "frame": "bust"
+     }
+    ],
+    "fx": [
+     "fog",
+     "flicker"
+    ],
+    "cam": "push",
+    "sfx": [
+     "whisper"
+    ]
+   }
+  },
+  {
+   "speaker": "dulhan",
+   "text": "मैं तू ही हूँ। आने वाली रातों की तू।",
+   "tts": "[raspy, slow] मैं तू ही हूँ... आने वाली रातों की तू।",
+   "emotion": "creepy, sad",
+   "shot": {
+    "bg": "village_night",
+    "chars": [
+     {
+      "id": "dulhan",
+      "expr": "sad",
+      "frame": "close"
+     }
+    ],
+    "fx": [
+     "redglow"
+    ],
+    "cam": "pushfast",
+    "sfx": [
+     "heartbeat"
+    ]
+   }
+  },
+  {
+   "speaker": "dulhan",
+   "text": "हर बहू पहली रात यहाँ अपना आख़िरी रूप देखने आती है।",
+   "tts": "[creepy] इस घर की हर बहू... पहली रात यहाँ आती है... अपना आख़िरी रूप देखने।",
+   "emotion": "creepy",
+   "shot": {
+    "bg": "village_night",
+    "chars": [
+     {
+      "id": "dulhan",
+      "expr": "creepy",
+      "frame": "bust"
+     }
+    ],
+    "fx": [
+     "fog"
+    ],
+    "cam": "drift"
+   }
+  },
+  {
+   "speaker": "dulhan",
+   "text": "जो देख लेती है, वो फिर अपने चेहरे में नहीं लौटती।",
+   "tts": "[sad] और जो देख लेती है... वो फिर कभी... अपने चेहरे में नहीं लौटती।",
+   "emotion": "sad, creepy",
+   "shot": {
+    "bg": "village_night",
+    "chars": [
+     {
+      "id": "dulhan",
+      "expr": "sad",
+      "frame": "close"
+     }
+    ],
+    "fx": [
+     "pulse"
+    ],
+    "cam": "push"
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "मैं चीखी। पर आवाज़ उसके मुँह से निकली।",
+   "tts": "मैं चीखी... पर आवाज़... उसके मुँह से निकली।",
+   "emotion": "terror",
+   "shot": {
+    "bg": "village_night",
+    "chars": [
+     {
+      "id": "phulwa",
+      "expr": "scared",
+      "frame": "close"
+     },
+     {
+      "id": "dulhan",
+      "expr": "creepy",
+      "frame": "bust",
+      "mute": false,
+      "opacity": 0.55
+     }
+    ],
+    "fx": [
+     "glitch",
+     "shake"
+    ],
+    "cam": "pushfast",
+    "sfx": [
+     "heartbeat"
+    ]
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "फिर सब काला हो गया।",
+   "tts": "[shaky] फिर... सब काला हो गया।",
+   "emotion": "fear",
+   "shot": {
+    "bg": "black",
+    "chars": [],
+    "fx": [
+     "dark"
+    ],
+    "cam": "static"
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "सुबह तेज़ धूप में मेरी आँख खुली।",
+   "tts": "सुबह... तेज़ धूप में मेरी आँख खुली। मैं आँगन में लेटी थी।",
+   "emotion": "dazed",
+   "shot": {
+    "bg": "courtyard",
+    "tod": "day",
+    "chars": [
+     {
+      "id": "phulwa",
+      "expr": "sad",
+      "frame": "bust"
+     }
+    ],
+    "cam": "push",
+    "fade": true
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "सास ने मेरे चेहरे को नहीं, मेरी कलाई को देखा।",
+   "tts": "सास सामने खड़ी थीं... उन्होंने मेरे चेहरे को नहीं... मेरी कलाई को देखा।",
+   "emotion": "dread",
+   "shot": {
+    "bg": "courtyard",
+    "tod": "day",
+    "chars": [
+     {
+      "id": "ramrati",
+      "expr": "sad",
+      "frame": "bust",
+      "mute": true
+     }
+    ],
+    "cam": "drift"
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "मेरी कलाई पर एक चूड़ी ज़्यादा थी। राख जैसी।",
+   "tts": "[whispers] मेरी कलाई पर... एक चूड़ी ज़्यादा थी... राख जैसी सलेटी।",
+   "emotion": "horror",
+   "shot": {
+    "bg": "courtyard",
+    "tod": "day",
+    "chars": [],
+    "props": [
+     {
+      "type": "bangles",
+      "x": 540,
+      "y": 900,
+      "s": 1.7
+     }
+    ],
+    "fx": [
+     "pulse"
+    ],
+    "cam": "pushfast",
+    "sfx": [
+     "heartbeat"
+    ]
+   }
+  },
+  {
+   "speaker": "ramrati",
+   "text": "मैंने भी पहली रात ऊपर जाकर देखा था।",
+   "tts": "[sad] मैंने भी... पहली रात... ऊपर जाकर देखा था।",
+   "emotion": "grief",
+   "shot": {
+    "bg": "courtyard",
+    "tod": "day",
+    "chars": [
+     {
+      "id": "ramrati",
+      "expr": "cry",
+      "frame": "close"
+     }
+    ],
+    "cam": "push"
+   }
+  },
+  {
+   "speaker": "ramrati",
+   "text": "इसीलिए तो तुझे रोका था।",
+   "tts": "[sad] इसीलिए तो... तुझे रोका था।",
+   "emotion": "grief",
+   "shot": {
+    "bg": "courtyard",
+    "tod": "day",
+    "chars": [
+     {
+      "id": "ramrati",
+      "expr": "sad",
+      "frame": "bust"
+     }
+    ],
+    "cam": "push"
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "फिर उन्होंने मेरा घूँघट सीधा किया।",
+   "tts": "फिर उन्होंने मेरा घूँघट सीधा किया... जैसे कोई बेटी का करता है।",
+   "emotion": "grief",
+   "shot": {
+    "bg": "courtyard",
+    "tod": "day",
+    "chars": [
+     {
+      "id": "phulwa",
+      "expr": "sad",
+      "frame": "bust"
+     },
+     {
+      "id": "ramrati",
+      "expr": "sad",
+      "frame": "bust",
+      "mute": true
+     }
+    ],
+    "cam": "push"
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "और धीरे से कहा... अब तू ऊपर मत जाना।",
+   "tts": "[whispers] और धीरे से कहा... अब तू भी रात को ऊपर मत जाना...",
+   "emotion": "dread",
+   "shot": {
+    "bg": "room",
+    "chars": [
+     {
+      "id": "ramrati",
+      "expr": "worried",
+      "frame": "close",
+      "mute": true
+     }
+    ],
+    "fx": [
+     "flicker"
+    ],
+    "cam": "pushfast"
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "पर कल रात मैंने फिर पायल सुनी।",
+   "tts": "पर कल रात... मैंने फिर पायल सुनी।",
+   "emotion": "dread",
+   "shot": {
+    "bg": "village_night",
+    "chars": [
+     {
+      "id": "phulwa",
+      "expr": "scared",
+      "frame": "close"
+     }
+    ],
+    "props": [
+     {
+      "type": "payal",
+      "x": 540,
+      "y": 1050
+     }
+    ],
+    "fx": [
+     "dark",
+     "pulse"
+    ],
+    "cam": "pushfast",
+    "sfx": [
+     "heartbeat"
+    ],
+    "fade": true
+   }
+  },
+  {
+   "speaker": "dulhan",
+   "text": "फुलवा... आज तू मेरा घूँघट बाँध देगी?",
+   "tts": "[creepy] फुलवा... आज तू... मेरा घूँघट बाँध देगी?",
+   "emotion": "creepy",
+   "shot": {
+    "bg": "village_night",
+    "chars": [
+     {
+      "id": "dulhan",
+      "expr": "creepy",
+      "frame": "close",
+      "hollowEyes": true
+     }
+    ],
+    "fx": [
+     "glitch",
+     "redglow",
+     "shake"
+    ],
+    "cam": "snap",
+    "sting": true,
+    "sfx": [
+     "whisper"
+    ]
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "मेरे पैर अपने आप सीढ़ियों की तरफ़ बढ़ रहे हैं।",
+   "tts": "मेरे पैर... अपने आप सीढ़ियों की तरफ़ बढ़ने लगे हैं।",
+   "emotion": "dread",
+   "shot": {
+    "bg": "courtyard",
+    "tod": "dark",
+    "chars": [
+     {
+      "id": "phulwa",
+      "expr": "scared",
+      "frame": "full",
+      "scale": 0.45,
+      "x": 540
+     }
+    ],
+    "fx": [
+     "dark",
+     "pulse"
+    ],
+    "cam": "rise",
+    "sfx": [
+     "heartbeat",
+     "creak"
+    ]
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "और इस बार मेरे हाथ में दीया नहीं है।",
+   "tts": "[whispers] और इस बार... मेरे हाथ में दीया नहीं है।",
+   "emotion": "dread",
+   "shot": {
+    "bg": "courtyard",
+    "tod": "dark",
+    "chars": [
+     {
+      "id": "phulwa",
+      "expr": "scared",
+      "frame": "close"
+     }
+    ],
+    "fx": [
+     "dark"
+    ],
+    "cam": "pushfast"
+   }
+  },
+  {
+   "speaker": "phulwa",
+   "text": "मैं ऊपर जाऊँ... या नहीं?",
+   "tts": "[whispers] मैं ऊपर जाऊँ... या नहीं?",
+   "emotion": "cliffhanger",
+   "shot": {
+    "card": "end"
+   }
+  }
+ ]
+}
