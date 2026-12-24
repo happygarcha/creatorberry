@@ -1,0 +1,4 @@
+Story, animation and editing: Zapzapper (original, folk-horror inspired fiction)
+Voice-over: AI voice generated with ElevenLabs
+Sound effects: generated in the video pipeline
+Fonts: Noto Sans Devanagari (SIL Open Font License)

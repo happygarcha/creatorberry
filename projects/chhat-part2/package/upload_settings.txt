@@ -1,0 +1,10 @@
+Visibility: Public (after you review)
+Category: Entertainment
+Audience: Not made for kids
+Altered/synthetic content: No (animation + AI voice-over, disclosed in description)
+Video format: video.mp4, 1080x1920 vertical, 3 min 24 sec. Longer than 3 minutes, so it uploads as a regular video, NOT a Short.
+Language: Hindi
+Playlist: 'Lokkatha Horror (Hindi)' (add Part 1 first, then Part 2)
+Thumbnail: thumbnail.jpg (1280x720). Upload manually in Studio -> Customization/Details.
+After upload: check Studio -> Content -> Videos (it must NOT be under Shorts).
+Part 1 link in the pinned comment or end of the description once Part 1 is public.
