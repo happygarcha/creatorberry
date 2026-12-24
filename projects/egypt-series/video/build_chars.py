@@ -98,6 +98,8 @@ function chief(m){
 }
 '''
 # ---- stub + scene ----
+CHAR_JS=helpers+'\n'+gear+'\n'+h+'\n'+b+'\n'+extras+'\n'+headFn+'\n'+sheetfn+'\n'+backdrop.split('function finish')[0]
+open('char_lib.js','w',encoding='utf-8').write(CHAR_JS)
 html=r'''<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>Egypt characters</title>
 <style>@font-face{font-family:"NotoDeva";src:url("fonts/NotoSansDevanagari.ttf");font-weight:100 900;}html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
 <canvas id="cv" width="1920" height="1080"></canvas>
