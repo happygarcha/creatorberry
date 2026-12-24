@@ -1,0 +1,12 @@
+Video file: projects/egypt-series/video/ep01_final_v1.mp4 (1920x1080, 30fps, 7 min 6 sec, ~90 MB). NOT in git (too large); download it from the chat/session.
+Visibility: Public (after you watch it fully)
+Category: Education
+Audience: Not made for kids
+Language: Hindi (video + captions)
+Captions: upload package/captions_hi.srt in Studio > Subtitles (Hindi)
+Altered/synthetic content: AI narration voice (not a real person's voice). My suggestion: No (the art is clearly illustrated, the voice is a generic TTS voice). Your decision; the description already discloses it.
+Thumbnail: thumbnail_A.jpg (primary). thumbnail_B.jpg for an A/B test (Studio > Test & compare).
+Playlist: create "मिस्र की सच्ची कहानियाँ" and add this as Part 1.
+Comments: ON. Pin pinned_comment.txt after posting.
+Description / tags / hashtags / chapters: description.txt, tags.txt, hashtags.txt (chapters are already inside the description).
+Do NOT upload via the API yet: the YouTube API quota was exhausted (see earlier chat). Upload from Studio on the web.

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>EP01</title>
+<style>
+@font-face{font-family:"NotoDeva";src:url("fonts/NotoSansDevanagari.ttf");font-weight:100 900;}
+@font-face{font-family:"NotoDevaSerif";src:url("fonts/NotoSerifDevanagari.ttf");font-weight:100 900;}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const TIM=/*TIMINGS*/;
+const L=TIM.lines, TOTAL=TIM.total;
+const cv=document.getElementById('c'),c=cv.getContext('2d');
+const W=1920,H=1080;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const sm=t=>{t=clamp(t);return t*t*(3-2*t)};
+const ease=(a,b,t)=>sm((t-a)/(b-a));
+const FD='"NotoDeva", FreeSans, sans-serif', FS='"NotoDevaSerif", FreeSerif, serif';
+// palette
+const P={sand:'#e9c987',sand2:'#d9ac5c',sand3:'#b98a3e',ink:'#2b1d12',night:'#0e1b3d',night2:'#1d2f63',lapis:'#1f4fa3',turq:'#2bb3a6',gold:'#f2b632',red:'#c8442c',white:'#fff7e6',nile:'#2f8fb8',nile2:'#5fb7d4',green:'#4f9a4a',skin:'#c98b5a',dark:'#3a2a1d'};
+
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const PI=Math.PI;
+// ===== helpers ported/adapted from doorlessai/explainer-video styles (ancient-civ-mapboard, rise-fall-map-essay; MIT) =====
+const TAU=Math.PI*2;
+const ink='#211711',paper='#FCF8EE',red='#B12419';
+function paint(shape,fill,stroke=null,width=1){if(fill){c.fillStyle=fill;c.fill(shape);}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke(shape);}return shape;}
+const path=(d,...a)=>paint(new Path2D(d),...a);
+const line=(d,color=ink,w=1)=>path(d,null,color,w);
+function oval(x,y,rx,ry,...a){const p=new Path2D();p.ellipse(x,y,rx,ry,0,0,TAU);return paint(p,...a);}
+function wash(x,y,X,Y,...cols){const gr=c.createLinearGradient(x,y,X,Y);cols.forEach((col,i)=>gr.addColorStop(i/(cols.length-1),col));return gr;}
+function place(x,y,sx,sy,fn){c.save();c.translate(x,y);c.scale(sx,sy);fn();c.restore();}
+function glaze(x,y,rx,ry,color){place(x,y,rx,ry,()=>{const gr=c.createRadialGradient(0,0,0,0,0,1);gr.addColorStop(0,color);gr.addColorStop(1,color.slice(0,7)+'00');oval(0,0,1,1,gr);});}
+function compass(x,y,r){place(x,y,r/100,r/100,()=>{glaze(5,8,94,94,'#42210D91');oval(0,0,70,70,wash(-50,-52,50,52,'#915823','#FFECAD','#CB8F3F','#FFF4C6'),ink,2);oval(0,0,60,60,'#F9E8C0',ink,1.5);for(let i=0;i<48;i++){c.rotate(TAU/48);line('M0 62 V69',ink,i%3===0?2:1);}for(let i=0;i<8;i++){const length=i%2?68:105;path(`M0 0L-13 -12L0 ${-length}L13 -12Z`,paper,ink,2);path(`M0 0L0 ${-length}L13 -12Z`,i===0?red:ink);c.rotate(TAU/8);}oval(0,0,12,12,wash(-9,-8,8,7,'#FFF6C6','#D8872A','#7E4015'),ink,2.5);oval(0,0,6,6,ink);});}
+// paper grain (cached), like the repo's stock.grain
+const GRAIN=(()=>{const cv2=document.createElement('canvas');cv2.width=cv2.height=512;const g2=cv2.getContext('2d');const r=rng(11);const im=g2.createImageData(512,512);for(let i=0;i<im.data.length;i+=4){const v=128+(r()+r()-1)*90;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=26;}g2.putImageData(im,0,0);return cv2;})();
+function grainOverlay(){c.save();c.globalCompositeOperation='multiply';const pat=c.createPattern(GRAIN,'repeat');c.fillStyle=pat;c.fillRect(0,0,W,H);c.restore();}
+// isometric blocks (adapted from rise-fall-map-essay)
+let ISO_OX=W*.5,ISO_OY=H*.55,ISO_S=1;
+function iso(x,y,z){return [ISO_OX+(x-z)*ISO_S,ISO_OY+((x+z)*.45-y)*ISO_S];}
+function face(points,color,stroke=null,w=1.4){path('M'+points.map(v=>iso(...v).join(' ')).join('L')+'Z',color,stroke,w);}
+function block(x,z,y,w,d,h,roof,east,south,st='rgba(33,23,17,.55)'){const r=x+w,b=z+d,top=y+h;face([[r,y,z],[r,y,b],[r,top,b],[r,top,z]],east,st);face([[x,y,b],[r,y,b],[r,top,b],[x,top,b]],south,st);face([[x,top,z],[r,top,z],[r,top,b],[x,top,b]],roof,st);}
+function rr(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function txt(s,x,y,size,col,al='center',wt=700,font=FD){c.font=`${wt} ${size}px ${font}`;c.fillStyle=col;c.textAlign=al;c.textBaseline='middle';c.fillText(s,x,y);}
+function chip(s,x,y,size,bg,fg,al='center',a=1){c.save();c.globalAlpha*=a;c.font=`800 ${size}px ${FD}`;const w=c.measureText(s).width+size*1.1,h=size*1.55;let x0=al==='center'?x-w/2:al==='left'?x:x-w;rr(x0,y-h/2,w,h,h/2);c.fillStyle=bg;c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=14;c.shadowOffsetY=4;c.fill();c.shadowColor='transparent';c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';c.fillText(s,x0+w/2,y+size*.04);c.restore();}
+function pop(t,t0,dur=.5){return clamp((t-t0)/dur)} // 0..1
+function back(t){const s=1.70158;t=clamp(t)-1;return t*t*((s+1)*t+s)+1}
+// ---------- primitives ----------
+function sky(top,bot){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bot);c.fillStyle=g;c.fillRect(0,0,W,H);}
+function sunDisc(x,y,r,col='#ffd36b',glow=1){const g=c.createRadialGradient(x,y,r*.2,x,y,r*3.2);g.addColorStop(0,col);g.addColorStop(.25,'rgba(255,211,107,.35)');g.addColorStop(1,'rgba(255,211,107,0)');c.fillStyle=g;c.globalAlpha=glow;c.fillRect(x-r*4,y-r*4,r*8,r*8);c.globalAlpha=1;c.beginPath();c.arc(x,y,r,0,PI*2);c.fillStyle=col;c.fill();}
+function stars(t,n=90,seed=3){const r=rng(seed);for(let i=0;i<n;i++){const x=r()*W,y=r()*H*.6,s=1+r()*2.2,tw=.5+.5*Math.sin(t*2+i);c.globalAlpha=.4+.6*tw;c.fillStyle='#fff';c.beginPath();c.arc(x,y,s,0,PI*2);c.fill();}c.globalAlpha=1;}
+function dune(y,amp,col,off=0,k=.004){c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=20){c.lineTo(x,y+Math.sin(x*k+off)*amp+Math.sin(x*k*2.3+off*1.7)*amp*.4);}c.lineTo(W,H);c.closePath();c.fillStyle=col;c.fill();}
+function pyramid(cx,by,w,h,o={}){const L_=cx-w/2,R_=cx+w/2,top=by-h;
+ c.beginPath();c.moveTo(L_,by);c.lineTo(cx,top);c.lineTo(cx+w*.06,by);c.closePath();c.fillStyle=o.l||P.sand2;c.fill();
+ c.beginPath();c.moveTo(cx,top);c.lineTo(R_,by);c.lineTo(cx+w*.06,by);c.closePath();c.fillStyle=o.r||P.sand3;c.fill();
+ // ink outline + hatching on shaded face
+ c.save();c.beginPath();c.moveTo(cx,top);c.lineTo(R_,by);c.lineTo(cx+w*.06,by);c.closePath();c.clip();c.strokeStyle='rgba(33,23,17,.22)';c.lineWidth=2;for(let k=-h;k<w;k+=14){c.beginPath();c.moveTo(cx+k,by);c.lineTo(cx+k+h*.55,by-h);c.stroke();}c.restore();
+ c.strokeStyle=ink;c.lineWidth=3.2;c.lineJoin='round';c.beginPath();c.moveTo(L_,by);c.lineTo(cx,top);c.lineTo(R_,by);c.closePath();c.stroke();c.beginPath();c.moveTo(cx,top);c.lineTo(cx+w*.06,by);c.stroke();
+ if(o.lines){c.strokeStyle='rgba(60,35,10,.25)';c.lineWidth=2;const n=o.lines;for(let i=1;i<n;i++){const y=by-h*i/n,dx=w/2*(1-i/n);c.beginPath();c.moveTo(cx-dx,y);c.lineTo(cx+dx,y);c.stroke();}}
+ if(o.shine){const g=c.createLinearGradient(L_,top,R_,by);g.addColorStop(0,`rgba(255,255,255,${.0})`);g.addColorStop(.5,`rgba(255,255,255,${.75*o.shine})`);g.addColorStop(1,'rgba(255,255,255,0)');c.save();c.beginPath();c.moveTo(L_,by);c.lineTo(cx,top);c.lineTo(R_,by);c.closePath();c.clip();c.fillStyle=`rgba(255,247,230,${.55*o.shine})`;c.fillRect(L_,top,w,h);c.fillStyle=g;c.fillRect(L_,top,w,h);c.restore();}
+}
+function nileBand(y,h,t,col1=P.nile,col2=P.nile2){c.fillStyle=col1;c.fillRect(0,y,W,h);c.strokeStyle=col2;c.lineWidth=3;c.globalAlpha=.7;for(let r=0;r<4;r++){c.beginPath();for(let x=0;x<=W;x+=24){const yy=y+h*.18+r*h*.22+Math.sin(x*.02+t*1.6+r)*5;x?c.lineTo(x,yy):c.moveTo(x,yy);}c.stroke();}c.globalAlpha=1;}
+function boat(x,y,s_,t,loaded=1,bob=1){
+ place(x,y+Math.sin(t*2)*4*bob,s_,s_,()=>{
+  glaze(0,22,250,18,'#0B3744AF');
+  for(let k=0;k<5;k++){const d=(t*40+k*19)%90;c.save();c.globalAlpha*=Math.sin(Math.PI*d/90);line(`M${-230-d} ${18+k*4} q34 4 67 0t68 0t54 0`,'#F8FADD',2.5);c.restore();}
+  c.rotate(Math.sin(t*2.2)*.02);
+  // mast, yard and rigging
+  line('M0 -8V-250M-86 -232L86 -232','#3C261C',7);
+  line('M-250 -108L0 -246L250 -108',ink,1.6);
+  // square sail
+  const sail=path('M-84 -228L84 -228Q96 -170 82 -112Q0 -96 -82 -112Q-96 -170 -84 -228Z',wash(-80,-228,90,-110,'#B68145','#F7E5B8','#FFF9DF','#E7C48F'),ink,2.6);
+  c.save();c.clip(sail);for(let k=0;k<8;k++){const x0=-72+k*20.5;line(`M${x0} -228 q4 60 0 118`,'#75442489',1.5);}
+  path('M-46 -196Q0 -216 46 -196Q0 -178 -46 -196Z',red,ink,1.5);oval(0,-196,7,7,paper,ink,2);oval(0,-196,3,4,ink);c.restore();
+  paint(sail,null,ink,2.6);
+  // cargo: white limestone blocks
+  if(loaded){for(let k=0;k<5;k++){const bx=-122+k*50,by=-34-(k%2)*34;rr(bx,by,46,38,5);c.fillStyle=wash(bx,by,bx+46,by+38,'#FFFDF3','#E9DDBB');c.fill();c.strokeStyle=ink;c.lineWidth=2.4;c.stroke();line(`M${bx+6} ${by+10}h22M${bx+6} ${by+20}h30`,'#B7A57A',1.5);}}
+  // crescent hull with raised papyrus-bundle ends
+  path('M-262 -128C-256 -86 -226 -38 -150 -14C-60 10 60 10 150 -14C226 -38 256 -86 262 -128C238 -104 214 -88 196 -80L-196 -80C-214 -88 -238 -104 -262 -128Z',wash(0,-80,0,14,'#E9B854','#AD4D28','#663319'),ink,3);
+  line('M-232 -102Q-120 -60 0 -56T232 -102','#FFCF70',2);
+  for(let k=-210;k<=200;k+=42)line(`M${k} -78 q4 36 14 62`,'#4a2512',1.8);
+  oval(-262,-132,9,9,'#2BB3A6',ink,2.2);oval(262,-132,9,9,'#2BB3A6',ink,2.2);
+  // steering oars
+  line('M-230 -88L-262 6M-215 -86L-244 14','#3C261C',6);
+ });
+}
+function person(x,y,s,o={}){c.save();c.translate(x,y);c.scale(s,s);const col=o.col||P.skin;
+ c.fillStyle=o.kilt||P.white;c.beginPath();c.moveTo(-26,-70);c.lineTo(26,-70);c.lineTo(34,0);c.lineTo(-34,0);c.closePath();c.fill();c.strokeStyle=ink;c.lineWidth=3;c.stroke();
+ c.fillStyle=col;rr(-24,-150,48,84,14);c.fill();c.strokeStyle=ink;c.lineWidth=3;c.stroke();
+ // arms
+ const w=o.write?Math.sin((o.t||0)*6)*4:0;c.strokeStyle=col;c.lineWidth=13;c.lineCap='round';c.beginPath();c.moveTo(-22,-132);c.lineTo(-44,-96);c.stroke();c.beginPath();c.moveTo(22,-132);c.lineTo(o.write?40+w:44,o.write?-92:-100+(o.wave?Math.sin((o.t||0)*5)*14:0));c.stroke();
+ c.beginPath();c.arc(0,-178,28,0,PI*2);c.fillStyle=col;c.fill();c.strokeStyle=ink;c.lineWidth=3;c.stroke();
+ // headcloth
+ c.fillStyle=o.cloth||P.lapis;c.beginPath();c.moveTo(-30,-176);c.quadraticCurveTo(0,-222,30,-176);c.lineTo(38,-130);c.lineTo(22,-150);c.lineTo(-22,-150);c.lineTo(-38,-130);c.closePath();c.fill();c.strokeStyle=ink;c.lineWidth=3;c.stroke();
+ c.fillStyle=P.gold;c.fillRect(-28,-186,56,7);
+ c.fillStyle='#222';c.beginPath();c.arc(-9,-174,3.2,0,PI*2);c.arc(9,-174,3.2,0,PI*2);c.fill();
+ c.strokeStyle='#222';c.lineWidth=2.5;c.beginPath();c.arc(0,-166,8,.2,PI-.2);c.stroke();
+ c.restore();}
+function glyphs(x,y,w,rows,t,reveal=1,seed=5,col='#5a3a18'){const r=rng(seed);c.save();c.fillStyle=col;c.strokeStyle=col;c.lineWidth=3;for(let i=0;i<rows;i++){const yy=y+i*34;const n=Math.floor(w/34);for(let j=0;j<n;j++){if((i*n+j)/(rows*n)>reveal)break;const gx=x+j*34+4,k=Math.floor(r()*5);c.globalAlpha=.85;if(k==0){c.beginPath();c.arc(gx+10,yy+10,8,0,PI*2);c.stroke();}else if(k==1){c.fillRect(gx+3,yy+2,14,20);}else if(k==2){c.beginPath();c.moveTo(gx+2,yy+22);c.lineTo(gx+10,yy);c.lineTo(gx+20,yy+22);c.stroke();}else if(k==3){c.fillRect(gx,yy+10,22,6);c.fillRect(gx+8,yy,6,22);}else{c.beginPath();c.ellipse(gx+10,yy+11,10,6,0,0,PI*2);c.fill();}}}c.restore();}
+function scroll(cx,cy,w,h,open=1,t=0,glow=0,reveal=1){const ww=w*clamp(open);c.save();c.translate(cx,cy);
+ if(glow){const g=c.createRadialGradient(0,0,h*.2,0,0,h*1.4);g.addColorStop(0,`rgba(255,200,90,${.55*glow})`);g.addColorStop(1,'rgba(255,200,90,0)');c.fillStyle=g;c.fillRect(-w,-h*1.6,w*2,h*3.2);}
+ c.fillStyle='#e8d29a';rr(-ww/2,-h/2,ww,h,10);c.fill();c.strokeStyle='#a98441';c.lineWidth=4;c.stroke();
+ c.fillStyle='#b88f4a';rr(-ww/2-14,-h/2-10,28,h+20,14);c.fill();rr(ww/2-14,-h/2-10,28,h+20,14);c.fill();
+ c.beginPath();c.rect(-ww/2+24,-h/2+10,ww-48,h-20);c.clip();glyphs(-ww/2+36,-h/2+22,ww-72,Math.floor((h-44)/34),t,reveal);
+ c.restore();}
+function tower(x,by,h,w=70){const tiers=5;for(let i=0;i<tiers;i++){const y0=by-h*i/tiers,y1=by-h*(i+1)/tiers,w0=w*(1-i*.14),w1=w*(1-(i+1)*.14);c.beginPath();c.moveTo(x-w0/2,y0);c.lineTo(x-w1/2,y1);c.lineTo(x+w1/2,y1);c.lineTo(x+w0/2,y0);c.closePath();c.fillStyle=['#b9472f','#c4573a','#cf6a45','#d98255','#e49a68'][i];c.fill();c.fillStyle='rgba(60,20,10,.35)';c.fillRect(x-w1/2-4,y1-4,w1+8,6);}
+ c.fillStyle='#e8b488';c.beginPath();c.arc(x,by-h-6,w*.17,PI,0);c.fill();}
+function ufo(x,y,s,t){c.save();c.translate(x,y+Math.sin(t*3)*6);c.scale(s,s);c.fillStyle='#9fb4c8';c.beginPath();c.ellipse(0,0,95,26,0,0,PI*2);c.fill();c.fillStyle='#6fd3ff';c.beginPath();c.ellipse(0,-14,42,34,0,PI,0);c.fill();c.fillStyle='#ffd36b';for(let i=-2;i<=2;i++){c.beginPath();c.arc(i*34,6,6,0,PI*2);c.fill();}c.restore();}
+function crossX(x,y,s,a=1){c.save();c.globalAlpha=a;c.strokeStyle=P.red;c.lineWidth=18;c.lineCap='round';c.beginPath();c.moveTo(x-s,y-s);c.lineTo(x+s,y+s);c.moveTo(x+s,y-s);c.lineTo(x-s,y+s);c.stroke();c.restore();}
+function tick(x,y,s,col=P.green){c.save();c.strokeStyle=col;c.lineWidth=16;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(x-s,y);c.lineTo(x-s*.25,y+s*.75);c.lineTo(x+s,y-s*.7);c.stroke();c.restore();}
+function bigNum(s,x,y,size,col,a=1,sub=''){c.save();c.globalAlpha=a;txt(s,x,y,size,col,'center',900);if(sub)txt(sub,x,y+size*.78,size*.34,'#fff','center',700);c.restore();}
+// plate for text over scenes
+function plate(x,y,w,h,a=.55){c.save();c.globalAlpha=a;rr(x,y,w,h,22);c.fillStyle='#0b1226';c.fill();c.restore();}
+// ---------- schematic map ----------
+function mapBase(ox,oy,sc,a=1){c.save();c.translate(ox,oy);c.scale(sc,sc);c.globalAlpha=a;
+ // land
+ c.fillStyle='#f0dfae';rr(-420,-440,840,880,40);c.fill();c.strokeStyle=ink;c.lineWidth=5;c.stroke();
+ // med sea top
+ c.fillStyle='#9ccbd4';c.fillRect(-420,-440,840,70);c.strokeStyle=ink;c.lineWidth=3;c.strokeRect(-420,-440,840,70);
+ // red sea band (right, diagonal)
+ c.fillStyle='#8cc3d0';c.beginPath();c.moveTo(420,-130);c.lineTo(250,40);c.lineTo(250,440);c.lineTo(420,440);c.closePath();c.fill();c.strokeStyle=ink;c.lineWidth=4;c.stroke();
+ // sinai
+ c.fillStyle='#e0c789';c.beginPath();c.moveTo(250,-130);c.lineTo(420,-130);c.lineTo(420,40);c.lineTo(330,-30);c.closePath();c.fill();
+ // nile
+ c.strokeStyle=P.nile;c.lineWidth=16;c.lineCap='round';c.beginPath();c.moveTo(-60,430);c.bezierCurveTo(-90,200,-20,60,-40,-200);c.lineTo(-40,-290);c.stroke();
+ c.lineWidth=7;c.beginPath();c.moveTo(-40,-290);c.lineTo(-120,-370);c.moveTo(-40,-290);c.lineTo(10,-372);c.stroke();
+ c.restore();}
+const MP={giza:[-30,-250],tura:[-26,-215],jarf:[185,-130],aswan:[-62,415],ainsok:[165,-190]};
+function mapPt(ox,oy,sc,k){return [ox+MP[k][0]*sc,oy+MP[k][1]*sc];}
+function pin(x,y,label,col=P.red,a=1,size=34,dir='r'){c.save();c.globalAlpha=a;c.fillStyle=col;c.beginPath();c.arc(x,y,12,0,PI*2);c.fill();c.strokeStyle='#fff';c.lineWidth=4;c.stroke();const al=dir==='r'?'left':'right';const dx=dir==='r'?22:-22;c.font=`800 ${size}px ${FD}`;c.lineWidth=7;c.strokeStyle='rgba(255,255,255,.9)';c.textAlign=al;c.textBaseline='middle';c.strokeText(label,x+dx,y);c.fillStyle='#2b1d12';c.fillText(label,x+dx,y);c.restore();}
+// ---------- captions ----------
+function sentenceCaps(){const out=[];for(const ln of L){const parts=ln.text.match(/[^।?!]+[।?!]?/g).map(s=>s.trim()).filter(Boolean);const tot=parts.reduce((a,p)=>a+p.length,0);let t0=ln.start;for(const p of parts){const d=(ln.end-ln.start)*p.length/tot;out.push({s:t0,e:t0+d,text:p});t0+=d;}}return out;}
+const CAPS=sentenceCaps();
+function wrap(s,maxW,size){c.font=`800 ${size}px ${FD}`;const words=s.split(' ');const lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(c.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;}else cur=t;}if(cur)lines.push(cur);return lines;}
+function drawCaption(t){const cap=CAPS.find(k=>t>=k.s&&t<k.e+.12);if(!cap)return;const a=clamp((t-cap.s)/.18)*clamp((cap.e+.12-t)/.18);const size=50;const ls=wrap(cap.text,1560,size);const lh=size*1.45;const h=ls.length*lh+30;const y0=H-60-h;c.save();c.globalAlpha=a*.78;rr(160,y0,1600,h,26);c.fillStyle='#0b1226';c.fill();c.globalAlpha=a;ls.forEach((l,i)=>{txt(l,W/2,y0+15+lh*(i+.5),size,'#fff7e6','center',800);});c.restore();}
+// ---------- scene machinery ----------
+const LS=id=>L[id-1];
+const S=(a,b)=>[LS(a).start-.2,LS(b).end+.3];
+function scene(t,a,b){return t>=LS(a).start-.2&&t<LS(b).end+.5;}
+let GT=0;
+// ---------- SCENES ----------
+function sceneTitle(t){ // 0..~3.2
+ sky('#0e1b3d','#31457d');stars(t,120);dune(H*.78,24,'#1a2347',1);dune(H*.86,20,'#101733',3);
+ pyramid(W*.5,H*.8,640,430,{l:'#3a4676',r:'#2a3560'});
+ const a=ease(.2,1.2,t);c.globalAlpha=a;txt('पिरामिड बनाने वाले की डायरी',W/2,H*.40,104,P.white,'center',900,FS);
+ txt('भाग १  ·  मिस्र की सच्ची कहानियाँ',W/2,H*.40+105,48,P.gold,'center',700);c.globalAlpha=1;}
+function sceneHook(t){ // L1-L4
+ const A=LS(1).start,B=LS(4).end;
+ if(t<LS(3).start-.3||true){sky('#0b1330','#27407f');stars(t,110);}
+ dune(H*.80,20,'#1a2347',1);dune(H*.9,18,'#0e1530',2);
+ pyramid(W*.80,H*.80,520,350,{l:'#2f3b6a',r:'#222c53'});
+ // lamp light + Merer writing
+ const lg=c.createRadialGradient(560,640,40,560,640,520);lg.addColorStop(0,'rgba(255,190,90,.45)');lg.addColorStop(1,'rgba(255,190,90,0)');c.fillStyle=lg;c.fillRect(0,0,1100,H);
+ person(520,H*.86,1.7,{write:true,t,kilt:P.white,cloth:P.lapis});
+ // table + scroll
+ c.fillStyle='#5b3a1e';rr(300,H*.80,520,26,8);c.fill();
+ scroll(640,H*.745,360,120,1,t,.6,ease(LS(1).start,LS(1).end,t));
+ // lamp
+ c.fillStyle='#ffcf6b';c.beginPath();c.ellipse(840,H*.775,26,20,0,0,PI*2);c.fill();
+ // chips
+ const H4=t>=LS(4).start;
+ if(!H4&&t>=LS(1).start+1.8)chip('४,५०० साल पहले',W*.30,170,52,P.gold,P.ink,'center',pop(t,LS(1).start+1.8));
+ if(!H4&&t>=LS(1).start+4.2)chip('नाम: मेरेर',W*.30,260,48,P.lapis,'#fff','center',pop(t,LS(1).start+4.2));
+ if(!H4&&t>=LS(1).start+6.2)chip('काम: पत्थर ढोना',W*.30,350,48,P.turq,P.ink,'center',pop(t,LS(1).start+6.2));
+ if(!H4&&t>=LS(2).start){c.save();const g=ease(LS(2).start,LS(2).start+1.5,t);c.globalAlpha=g;chip('दुनिया के सबसे पुराने लिखे पन्ने',W*.62,200,54,P.white,P.ink,'center',1);c.restore();}
+ if(!H4&&t>=LS(3).start){const u=t-LS(3).start;c.save();plate(W*.52,300,820,380,.35);c.restore();
+  ufo(W*.60,420,1.1,t);crossX(W*.60,420,70,pop(u,.4));
+  c.fillStyle='#fff';txt('जादू',W*.78,420,70,P.gold,'center',900);crossX(W*.78,420,70,pop(u,1.0));
+  chip('बस: नावें · नील नदी · समय-सीमा',W*.64,600,46,P.turq,P.ink,'center',pop(u,2.2));}
+ if(t>=LS(4).start){const u=t-LS(4).start;c.save();c.globalAlpha=.55*pop(u,0,.6);c.fillStyle='#0b1226';c.fillRect(0,0,W,H);c.restore();
+  txt('पिरामिड किसने बनाया?',W/2,H*.38,120,P.white,'center',900,FS);txt('?',W*.80,H*.58,200,P.gold,'center',900);}
+}
+function sceneSize(t){ // L5-L9
+ const u=t-LS(5).start;sky('#8fd0f0','#fbe7b4');sunDisc(W*.84,170,70);dune(H*.84,22,'#e6c27a',0);dune(H*.92,16,'#d9ac5c',2);
+ const s5=ease(0,1.2,u);
+ const ph=lerp(150,560,s5);pyramid(W*.38,H*.86,lerp(240,860,s5),ph,{lines:14});
+ if(t>=LS(6).start){const v=t-LS(6).start;
+  // towers beside
+  const tp=ease(.2,1.4,v);tower(W*.74,H*.86,lerp(0,230,tp)||1,74);tower(W*.74,H*.86-230,lerp(0,230,ease(1.4,2.6,v))||1,64);
+  c.save();c.setLineDash([12,10]);c.strokeStyle='#2b1d12';c.lineWidth=4;c.beginPath();c.moveTo(W*.20,H*.86-560);c.lineTo(W*.80,H*.86-560);c.stroke();c.restore();
+  chip('~१४६ मीटर',W*.38,H*.86-600,56,P.gold,P.ink,'center',pop(v,.3));
+  chip('२ × क़ुतुब मीनार (७२.५ मी)',W*.77,H*.86-520,42,P.red,'#fff','center',pop(v,2.6));}
+ if(t>=LS(7).start){const v=t-LS(7).start;c.save();c.globalAlpha=pop(v,0,.4)*.9;rr(W*.50,70,820,300,28);c.fillStyle='#0b1226';c.fill();c.restore();
+  bigNum('२३ लाख',W*.69,170,110,P.gold,pop(v,.2),'पत्थर के टुकड़े');
+  chip('हर टुकड़ा: २.५ – १५ टन',W*.69,325,44,P.turq,P.ink,'center',pop(v,3.2));}
+ if(t>=LS(8).start){const v=t-LS(8).start;c.save();c.globalAlpha=pop(v,0,.4)*.9;rr(W*.50,70,820,300,28);c.fillStyle='#0b1226';c.fill();c.restore();bigNum('६० लाख टन',W*.69,170,104,P.gold,pop(v,.1),'कुल वज़न');}
+ if(t>=LS(9).start){const v=t-LS(9).start;c.save();c.globalAlpha=pop(v,0,.4)*.9;rr(W*.50,70,820,300,28);c.fillStyle='#0b1226';c.fill();c.restore();bigNum('~४,००० साल',W*.69,170,104,P.gold,pop(v,.1),'दुनिया की सबसे ऊँची इमारत');}
+}
+function sceneQ(t){ // L10 + L11 intro
+ sky('#8fd0f0','#fbe7b4');dune(H*.86,22,'#e6c27a',0);pyramid(W*.5,H*.86,900,580,{lines:14});
+ const u=t-LS(10).start;
+ const qs=[['कहाँ से?',W*.22,300],['कैसे?',W*.5,230],['किसने?',W*.78,300]];
+ qs.forEach((q,i)=>{const a=back((u-.5-i*1.4)/.6);if(a>0){c.save();c.translate(q[1],q[2]);c.scale(a,a);chip(q[0],0,0,76,i==1?P.gold:P.white,P.ink,'center',1);c.restore();}});
+}
+function sceneStones(t){ // L11-L16
+ sky('#f6e3b0','#f0d08a');
+ const cx=W*.5,by=H*.80,w=1100,h=620;
+ // base ground
+ c.fillStyle='#d9ac5c';c.fillRect(0,by,W,H-by);
+ const u=t-LS(11).start;
+ // outline fill: core
+ const coreOn=t>=LS(12).start,casOn=t>=LS(13).start,graOn=t>=LS(15).start;
+ c.beginPath();c.moveTo(cx-w/2,by);c.lineTo(cx,by-h);c.lineTo(cx+w/2,by);c.closePath();c.fillStyle=coreOn?'#c79a52':'#e8cf99';c.fill();
+ if(coreOn){c.strokeStyle='rgba(60,35,10,.3)';c.lineWidth=2;for(let i=1;i<16;i++){const y=by-h*i/16,dx=w/2*(1-i/16);c.beginPath();c.moveTo(cx-dx,y);c.lineTo(cx+dx,y);c.stroke();}}
+ if(casOn){const v=ease(LS(13).start,LS(13).start+2,t);c.save();c.beginPath();c.moveTo(cx-w/2,by);c.lineTo(cx,by-h);c.lineTo(cx+w/2,by);c.lineTo(cx+w/2-70,by);c.lineTo(cx,by-h+95);c.lineTo(cx-w/2+70,by);c.closePath();c.fillStyle=`rgba(255,247,230,${v})`;c.fill();c.lineWidth=5;c.strokeStyle='#fff';c.stroke();
+  // sparkles
+  for(let i=0;i<6;i++){const sx=cx-w*.3+i*w*.12,sy=by-h*.25-(i%3)*60;const k=.5+.5*Math.sin(t*4+i*1.7);c.fillStyle=`rgba(255,255,255,${.9*k*v})`;c.beginPath();c.arc(sx,sy,6+8*k,0,PI*2);c.fill();}c.restore();}
+ if(graOn){const v=ease(LS(15).start,LS(15).start+1.2,t);c.save();c.globalAlpha=v;rr(cx-90,by-h*.42,180,110,10);c.fillStyle='#7d6b72';c.fill();c.strokeStyle='#4a3a42';c.lineWidth=5;c.stroke();for(let i=0;i<30;i++){c.fillStyle=i%2?'#8d7b83':'#6c5a62';c.fillRect(cx-86+(i*37)%172,by-h*.42+8+((i*53)%90),9,9);}c.restore();}
+ // labels
+ if(coreOn)chip('भीतरी हिस्सा: गीज़ा का चूना-पत्थर',50,H*.40,40,P.sand3,'#fff','left',pop(t,LS(12).start+.8));
+ if(casOn)chip('बाहरी चमक: तुरा का सफ़ेद पत्थर',W-50,H*.28,40,P.white,P.ink,'right',pop(t,LS(13).start+.6));
+ if(graOn)chip('राजा का कक्ष: असवान का ग्रेनाइट',W-50,H*.46,40,'#7d6b72','#fff','right',pop(t,LS(15).start+.6));
+ if(t>=LS(14).start){const v=t-LS(14).start;chip('तुरा  →  नील नदी  →  गीज़ा',W*.5,150,52,P.nile,'#fff','center',pop(v,.3));}
+ if(t>=LS(15).start+3.5){chip('~८०० किमी दूर',W-50,H*.46+78,38,P.red,'#fff','right',pop(t,LS(15).start+3.5));}
+ if(t>=LS(16).start){const v=t-LS(16).start;chip('अंदर: ३ ज्ञात कक्ष',W*.30,200,50,P.lapis,'#fff','center',pop(v,.2));chip('प्राचीन नाम: अख़ेत-खुफ़ू',W*.30,285,46,P.gold,P.ink,'center',pop(v,3));}
+}
+function sceneJarf(t){ // L17-L27 map based
+ sky('#f3e2b8','#e2c88c');
+ const u=t-LS(17).start;
+ const zoom=ease(0,3,u)*(t<LS(19).start?1:1);const sc=lerp(.95,1.2,ease(LS(18).start,LS(19).start+2,t));
+ const ox=lerp(W*.5,W*.34,ease(LS(18).start,LS(19).start+2,t)),oy=H*.5;
+ mapBase(ox,oy,sc);
+ compass(W*.09,H*.76,92);c.save();c.strokeStyle=ink;c.lineWidth=8;c.strokeRect(24,24,W-48,H-48);c.restore();
+ const pj=mapPt(ox,oy,sc,'jarf'),pg=mapPt(ox,oy,sc,'giza');
+ pin(pg[0],pg[1],'गीज़ा',P.gold,pop(t,LS(17).start+1),32,'l');
+ const pa=pop(t,LS(17).start+3.2);
+ // pulse
+ const pulse=.5+.5*Math.sin(t*4);c.strokeStyle=P.red;c.lineWidth=5;c.globalAlpha=pa;c.beginPath();c.arc(pj[0],pj[1],24+16*pulse,0,PI*2);c.stroke();c.globalAlpha=1;
+ pin(pj[0]-6,pj[1],'वादी अल-जर्फ़',P.red,pa,36,'l');
+ chip('लाल सागर',ox+370*sc,oy+260*sc,40,P.nile,'#fff','center',pop(t,LS(17).start+2));
+ chip('सरलीकृत नक़्शा',W*.12,H*.07,30,'rgba(0,0,0,.45)','#fff','center',1);
+ chip('सिनाई',ox+345*sc,oy-60*sc,34,P.sand3,'#fff','center',pop(t,LS(19).start+.5));
+ // right info panel
+ const px=W*.66,py=130;
+ if(t>=LS(18).start&&t<LS(23).start){c.save();c.globalAlpha=pop(t,LS(18).start,.4);rr(px,py,W*.30,230,26);c.fillStyle='#0b1226';c.fill();c.restore();bigNum('सबसे पुराना',px+W*.15,py+75,70,P.gold,pop(t,LS(18).start+.2));txt('ज्ञात बंदरगाह',px+W*.15,py+160,52,'#fff','center',800);}
+ if(t>=LS(19).start&&t<LS(20).start){c.save();c.globalAlpha=pop(t,LS(19).start,.4);rr(px,py+260,W*.30,200,26);c.fillStyle='#0b1226';c.fill();c.restore();txt('तांबा  ·  फ़िरोज़ा',px+W*.15,py+330,56,P.turq,'center',900);txt('सिनाई की खदानें',px+W*.15,py+405,44,'#fff','center',700);}
+ if(t>=LS(20).start&&t<LS(22).start){const v=t-LS(20).start;c.save();c.globalAlpha=pop(v,0,.4);rr(px,py+260,W*.30,260,26);c.fillStyle='#0b1226';c.fill();c.restore();
+  for(let i=0;i<5;i++){const a=pop(v,.6+i*.35);c.save();c.globalAlpha=a;c.translate(px+90+i*92,py+340);c.fillStyle='#bdb7aa';c.strokeStyle='#6d675a';c.lineWidth=4;c.beginPath();c.moveTo(0,-34);c.lineTo(26,10);c.lineTo(-26,10);c.closePath();c.fill();c.stroke();c.beginPath();c.arc(0,-40,8,0,PI*2);c.stroke();c.restore();}
+  txt('~१०० पत्थर के लंगर',px+W*.15,py+445,48,P.gold,'center',900);}
+ if(t>=LS(21).start&&t<LS(22).start){const v=t-LS(21).start;c.save();c.globalAlpha=.0;c.restore();}
+ if(t>=LS(21).start&&t<LS(23).start){const v=t-LS(21).start;c.save();c.globalAlpha=pop(v,0,.4);rr(px,py+260,W*.30,260,26);c.fillStyle='#0b1226';c.fill();c.restore();
+  // cave + boat parts
+  c.save();c.translate(px+W*.15,py+400);c.fillStyle='#6b5a3d';c.beginPath();c.arc(0,40,110,PI,0);c.fill();c.fillStyle='#1c150b';c.beginPath();c.arc(0,40,78,PI,0);c.fill();
+  const k=pop(v,1.2);c.fillStyle='#a4743a';for(let i=0;i<5;i++){c.fillRect(-60+i*24,-10-(i%2)*14,16,70*k);}c.restore();
+  txt('गुफ़ाएँ: नावें खोलकर रखी जाती थीं',px+W*.15,py+325,36,'#fff','center',800);}
+ if(t>=LS(22).start&&t<LS(23).start){const v=t-LS(22).start;c.save();c.globalAlpha=pop(v,0,.4);rr(px,py+260,W*.30,230,26);c.fillStyle='#0b1226';c.fill();c.restore();txt('खुदाई-दल का दावा:',px+W*.15,py+320,38,'#fff','center',700);txt('सबसे पुराना, सबसे पूरा',px+W*.15,py+385,46,P.gold,'center',900);txt('बंदरगाह-परिसर (१००० साल से पुराना)',px+W*.15,py+445,32,'#fff','center',700);}
+ if(t>=LS(23).start&&t<LS(24).start){const v=t-LS(23).start;
+  c.save();c.globalAlpha=pop(v,0,.5);c.fillStyle='rgba(11,18,38,.72)';c.fillRect(0,0,W,H);c.restore();
+  const k=ease(0,1,v);
+  if(t<LS(24).start){person(W*.30,H*.80,1.5,{wave:true,t,cloth:'#ffffff',kilt:'#d9d2c0',col:'#d9a679'});chip('पियरे तालेत की फ़्रांसीसी टीम',W*.30,H*.22,52,P.lapis,'#fff','center',pop(v,.8));chip('गुफ़ाओं में: पैपाइरस के सैकड़ों टुकड़े',W*.64,H*.44,50,P.gold,P.ink,'center',pop(v,3.5));}
+  scroll(W*.64,H*.58,520,190,pop(v,1.2,1.0),t,.5,1);}
+ if(t>=LS(24).start){const v=t-LS(24).start;c.save();c.globalAlpha=pop(v,0,.4);c.fillStyle='rgba(11,18,38,.72)';c.fillRect(0,0,W,H);c.restore();
+  // papyrus plant
+  c.save();c.translate(W*.22,H*.80);c.strokeStyle='#4f9a4a';c.lineWidth=14;c.lineCap='round';for(let i=0;i<7;i++){c.beginPath();c.moveTo(i*22-66,0);c.quadraticCurveTo(i*26-70+Math.sin(t*2+i)*8,-190,i*30-90,-330);c.stroke();c.fillStyle='#6fb85a';c.beginPath();c.arc(i*30-90,-336,26,0,PI*2);c.fill();}c.restore();
+  scroll(W*.64,H*.52,620,230,1,t,.6,1);
+  chip('पैपाइरस = प्राचीन मिस्र का काग़ज़',W*.64,H*.20,52,P.turq,P.ink,'center',pop(v,.4));
+  if(t>=LS(25).start){const w=t-LS(25).start;chip('अब तक मिले सबसे पुराने लिखे पैपाइरस',W*.64,H*.80,50,P.gold,P.ink,'center',pop(w,.3));}
+  if(t>=LS(26).start){const w=t-LS(26).start;c.save();c.globalAlpha=pop(w,0,.5);rr(W*.64-330,H*.27,660,100,20);c.fillStyle=P.white;c.fill();txt('खुफ़ू का क्षितिज',W*.64,H*.27+50,66,P.ink,'center',900,FS);c.restore();}
+  if(t>=LS(27).start){const w=t-LS(27).start;chip('पिरामिड बनते वक़्त के लोगों के हाथ का लिखा',W*.64,H*.88-20,44,P.red,'#fff','center',pop(w,.2));}
+ }
+}
+function sceneMerer(t){ // L28-L31
+ sky('#f6e3b0','#f0cf8a');dune(H*.84,20,'#e1b86a',0);
+ const u=t-LS(28).start;
+ // desk + merer
+ c.fillStyle='#5b3a1e';rr(240,H*.76,780,28,10);c.fill();
+ person(480,H*.86,1.9,{write:true,t,cloth:P.lapis});
+ scroll(760,H*.70,440,160,1,t,.2,ease(LS(30).start,LS(30).end,t)*0+1);
+ // title chips
+ chip('मेरेर',W*.66,170,100,P.lapis,'#fff','center',pop(u,.2));
+ if(t>=LS(29).start){const v=t-LS(29).start;chip('राजा नहीं',W*.60,320,56,P.red,'#fff','center',pop(v,.5));chip('बड़ा पुजारी नहीं',W*.82,320,56,P.red,'#fff','center',pop(v,1.8));
+  crossX(W*.60+160,320,0,0);
+  chip('मध्यम दर्जे का अधिकारी: निरीक्षक',W*.70,430,54,P.gold,P.ink,'center',pop(v,3.5));
+  if(t>=LS(29).start+6){chip('एक नाव  +  एक टोली',W*.70,540,56,P.turq,P.ink,'center',pop(v,6.2));}}
+ if(t>=LS(30).start){const v=t-LS(30).start;c.save();c.globalAlpha=pop(v,0,.4);rr(W*.52,640,W*.44,300,26);c.fillStyle='#0b1226';c.fill();c.restore();
+  ['कहाँ गए','कहाँ रुके','क्या लादा'].forEach((s,i)=>{const a=pop(v,.8+i*1.4);c.save();c.globalAlpha=a;txt('✓  '+s,W*.74,700+i*80,56,i==0?P.gold:i==1?P.turq:'#fff','center',900);c.restore();});
+  chip('कई महीनों का पूरा ब्योरा',W*.74,950,40,P.gold,P.ink,'center',pop(v,5.2));}
+ if(t>=LS(31).start){const v=t-LS(31).start;c.save();c.globalAlpha=.7*pop(v,0,.4);c.fillStyle='#0b1226';c.fillRect(0,0,W,H);c.restore();
+  // timeline of Khufu reign
+  c.save();c.globalAlpha=pop(v,.3);c.strokeStyle='#fff7e6';c.lineWidth=10;c.lineCap='round';c.beginPath();c.moveTo(300,H*.5);c.lineTo(1620,H*.5);c.stroke();
+  const x=lerp(300,1560,ease(.8,3,v));pyramid(W*.5,H*.5-40,300,0*0+10,{});c.restore();
+  chip('खुफ़ू का राज',W*.5,H*.28,60,P.gold,P.ink,'center',pop(v,.2));
+  const px=lerp(300,1500,ease(.8,3.5,v));c.save();c.globalAlpha=pop(v,.6);pyramid(px+60,H*.5-14,200,lerp(60,160,ease(.8,3.5,v)),{lines:5});c.restore();
+  chip('डायरी: राज के आख़िरी दौर में (संभवतः)',W*.5,H*.72,50,P.turq,P.ink,'center',pop(v,3.5));}
+}
+function sceneJourney(t){ // L32-L40
+ const u=t-LS(32).start;
+ // map-like strip: Tura (left) -> She-Khufu -> Giza (right)
+ const night=t>=LS(34).start&&t<LS(35).start;
+ const nightK=ease(LS(34).start,LS(34).start+1,t)-ease(LS(35).start-.5,LS(35).start+.6,t);
+ sky(`rgb(${lerp(160,14,nightK)|0},${lerp(212,27,nightK)|0},${lerp(240,61,nightK)|0})`,`rgb(${lerp(253,40,nightK)|0},${lerp(233,64,nightK)|0},${lerp(186,125,nightK)|0})`);
+ if(nightK>.2){c.save();c.globalAlpha=nightK;stars(t,90);c.restore();}else sunDisc(W*.15,200,64,'#ffd36b',1);
+ dune(H*.62,18,lerp(0xe6,0x1a,nightK)<128?'#1a2347':'#e6c27a',0);
+ // landmarks
+ const xT=260,xS=W*.52,xG=1640;
+ // Tura quarry
+ c.fillStyle='#d8cdb0';c.beginPath();c.moveTo(xT-170,H*.66);c.lineTo(xT-120,H*.5);c.lineTo(xT+100,H*.5);c.lineTo(xT+170,H*.66);c.closePath();c.fill();
+ for(let i=0;i<5;i++){c.fillStyle='#f4ead2';rr(xT-120+i*44,H*.5+(i%2)*26,40,34,5);c.fill();}
+ pyramid(xG,H*.66,330,240,{l:night?'#2f3b6a':P.sand2,r:night?'#222c53':P.sand3,shine:night?0:.5,lines:8});
+ // She-Khufu hut
+ c.fillStyle=night?'#2b3a66':'#c79a52';rr(xS-70,H*.55,140,90,10);c.fill();c.fillStyle=night?'#ffd36b':'#8a5a2b';rr(xS-14,H*.60,28,44,6);c.fill();
+ nileBand(H*.66,H*.34,t,night?'#1c3a6b':P.nile,night?'#3a6fb0':P.nile2);
+ // labels
+ chip('तुरा खदान',xT,H*.43,44,P.sand3,'#fff','center',pop(t,LS(32).start+1.2));
+ chip('शे-खुफ़ू (रात का पड़ाव)',xS,H*.47,40,P.lapis,'#fff','center',pop(t,LS(34).start));
+ chip('अख़ेत-खुफ़ू (गीज़ा)',xG-30,H*.30,44,P.gold,P.ink,'center',pop(t,LS(35).start));
+ // boat position along time
+ let bx,loaded=1;
+ const t0=LS(32).start;
+ if(t<LS(32).start+3)bx=lerp(xT+80,xT+80,0);
+ bx=xT+80;
+ if(t>=LS(32).start+3)bx=lerp(xT+80,xS,ease(LS(32).start+3,LS(34).start+2,t));
+ if(t>=LS(34).start+2)bx=lerp(xS,xG-300,ease(LS(35).start-1,LS(35).start+5,t));
+ if(t>=LS(35).start+5)bx=lerp(xG-300,xT+240,ease(LS(36).start+1,LS(36).start+6,t));
+ if(t>=LS(36).start+1.5)loaded=0;
+ if(t>=LS(32).start+2.4&&t<LS(35).start+5.5)loaded=1;
+ if(t<LS(32).start+2.4)loaded=0;
+ if(t>=LS(32).start)boat(bx,H*.80,.75,t,loaded);
+ // step chips
+ if(t>=LS(32).start&&t<LS(33).start){chip('१  तुरा पहुँचो',W*.5,150,52,P.white,P.ink,'center',pop(u,.3));if(u>3.4)chip('२  नावों पर पत्थर लादो',W*.5,235,52,P.white,P.ink,'center',pop(u,3.4));}
+ if(t>=LS(33).start&&t<LS(34).start)chip('३  नील और नहरों से गीज़ा की ओर',W*.5,150,52,P.white,P.ink,'center',pop(t,LS(33).start+.3));
+ if(t>=LS(36).start&&t<LS(37).start)chip('पत्थर उतारो  →  ख़ाली नावें वापस',W*.5,150,52,P.white,P.ink,'center',pop(t,LS(36).start+.3));
+ if(t>=LS(36).start+4&&t<LS(37).start+.6)chip('कई महीनों में कई चक्कर',W*.5,235,50,P.gold,P.ink,'center',pop(t,LS(36).start+4));
+ if(t>=LS(37).start&&t<LS(38).start){const v=t-LS(37).start;c.save();c.globalAlpha=pop(v,0,.4)*.85;rr(300,110,1320,230,28);c.fillStyle='#0b1226';c.fill();c.restore();
+  txt('तालेत: पत्थर गीज़ा के बंदरगाह पर उतरते थे',W/2,170,50,'#fff','center',800);
+  chip('लेहनर: तब यहाँ झीलों और जलमार्गों का जाल',W/2,262,48,P.turq,P.ink,'center',pop(v,3));}
+ if(t>=LS(38).start&&t<LS(39).start){const v=t-LS(38).start;c.save();c.globalAlpha=pop(v,0,.4)*.9;rr(280,110,1360,250,28);c.fillStyle='#0b1226';c.fill();c.restore();
+  txt('आज: ट्रक',W*.30,190,76,'#fff','center',900);
+  c.save();c.translate(W*.30,270);c.fillStyle='#c8442c';rr(-80,-34,100,60,8);c.fill();c.fillStyle='#e0e0e0';rr(20,-34,60,50,8);c.fill();c.fillStyle='#222';c.beginPath();c.arc(-50,34,16,0,PI*2);c.arc(50,34,16,0,PI*2);c.fill();c.restore();
+  txt('तब: नील नदी = हाइवे',W*.68,190,76,P.gold,'center',900);}
+ if(t>=LS(39).start){const v=t-LS(39).start;c.save();c.globalAlpha=pop(v,0,.8)*.35;c.fillStyle='#ffffff';c.fillRect(0,0,W,H);c.restore();
+  person(W*.18,H*.82,1.5,{write:true,t});
+  chip('कल्पना कीजिए…',W*.5,150,60,P.white,P.ink,'center',pop(v,.2));
+  if(v>3)chip('सुबह की धुंध · शांत नील · नावों पर सफ़ेद पत्थर',W*.5,240,46,P.turq,P.ink,'center',pop(v,3));}
+ if(t>=LS(40).start){const v=t-LS(40).start;c.save();c.globalAlpha=.5*pop(v,0,.4);c.fillStyle='#0b1226';c.fillRect(0,0,W,H);c.restore();
+  txt('एक नाव में कितना वज़न?',W/2,H*.40,110,P.white,'center',900,FS);chip('कमेंट में अपना अंदाज़ा लिखिए',W/2,H*.40+140,56,P.gold,P.ink,'center',pop(v,1.5));
+  c.save();c.translate(W*.5,H*.76);c.scale(.55,.55);c.globalAlpha=pop(v,.8);boat(0,0,1,t,1);c.restore();}
+}
+function sceneAnkh(t){ // L41-L44
+ sky('#f6e3b0','#f0d08a');
+ const u=t-LS(41).start;
+ // org chart
+ const nodes=[[W*.5,300,'अंखहाफ़  ·  कुलीन, अधीक्षक',P.gold,P.ink,LS(41).start+.2],[W*.5,520,'मेरेर  ·  निरीक्षक',P.lapis,'#fff',LS(43).start+.2],[W*.25,740,'नाव-टोली १',P.turq,P.ink,LS(43).start+2],[W*.5,740,'नाव-टोली २',P.turq,P.ink,LS(43).start+2.6],[W*.75,740,'नाव-टोली ३',P.turq,P.ink,LS(43).start+3.2]];
+ // edges
+ const e=[[0,1],[1,2],[1,3],[1,4]];
+ e.forEach(([a,b])=>{const n1=nodes[a],n2=nodes[b];const k=pop(t,n2[5]);c.strokeStyle='#5b3a1e';c.lineWidth=7;c.globalAlpha=k;c.beginPath();c.moveTo(n1[0],n1[1]+54);c.lineTo(n1[0]+(n2[0]-n1[0])*k,n1[1]+54+(n2[1]-n1[1]-108)*k);c.stroke();c.globalAlpha=1;});
+ nodes.forEach(n=>{const k=back(pop(t,n[5],.6));if(k>0){c.save();c.translate(n[0],n[1]);c.scale(k,k);chip(n[2],0,0,52,n[3],n[4],'center',1);c.restore();}});
+ if(t>=LS(42).start){const v=t-LS(42).start;chip('रो-शे-खुफ़ू: गीज़ा के पास का बंदरगाह-इलाक़ा',W*.5,150,44,P.red,'#fff','center',pop(v,.4));}
+ if(t>=LS(43).start+5){chip('अफ़रा-तफ़री नहीं: पूरी व्यवस्था + हिसाब-किताब',W*.5,900,50,P.white,P.ink,'center',pop(t,LS(43).start+5.5));}
+ if(t>=LS(44).start){const v=t-LS(44).start;c.save();c.globalAlpha=.88*pop(v,0,.4);c.fillStyle='#0b1226';c.fillRect(0,0,W,H);c.restore();
+  pyramid(W*.5,H*.80,880,520,{shine:ease(1,4,v),lines:12});
+  chip('ये पत्थर किसलिए?',W*.5,150,64,P.white,P.ink,'center',pop(v,.2));
+  chip('तालेत का मत: शायद बाहरी चमकदार परत के लिए',W*.5,250,46,P.gold,P.ink,'center',pop(v,2.8));
+  chip('डायरी ख़ुद ये नहीं कहती',W*.5,H*.90,46,P.red,'#fff','center',pop(v,6.5));}
+}
+function sceneAlien(t){ // L45-L46
+ sky('#0e1b3d','#31457d');stars(t,120);const u=t-LS(45).start;
+ ufo(W*.30,380,1.7,t);crossX(W*.30,380,120,pop(u,1.3));
+ chip('एलियन को नावों की क्या ज़रूरत?',W*.30,640,46,P.white,P.ink,'center',pop(u,.4));
+ if(t>=LS(46).start){const v=t-LS(46).start;c.save();c.globalAlpha=pop(v,0,.4);rr(W*.55,200,W*.40,560,30);c.fillStyle='#fff7e6';c.fill();c.restore();
+  [['हर पत्थर का हिसाब',.6],['हर यात्रा की तारीख़',2.2],['हर पड़ाव का नाम',3.8]].forEach(([s,d],i)=>{const a=pop(v,d);c.save();c.globalAlpha=a;txt(s,W*.78,330+i*130,54,P.ink,'center',900);tick(W*.585,330+i*130,28);c.restore();});
+  chip('ये कहानी इंसानों की है',W*.75,820,56,P.gold,P.ink,'center',pop(v,5.3));}
+}
+
+function palm(x,z,sz,t){const [u,v]=iso(x,0,z);c.save();c.translate(u,v);c.scale(sz,sz);line('M0 0Q6 -40 0 -78','#6b4a2a',7);line('M0 0Q6 -40 0 -78',ink,1.4);
+ for(let k=0;k<7;k++){const a=-Math.PI/2+(k-3)*.55+Math.sin(t*1.4+k)*.04;c.save();c.translate(0,-78);c.rotate(a+Math.PI/2);path('M0 0Q28 -10 52 14Q28 0 0 6Z','#3f8a48',ink,1.6);c.restore();}c.restore();}
+function worker(x,z,t,ph,col){const [u,v]=iso(x,0,z);const bob=Math.abs(Math.sin(t*6+ph))*4;c.save();c.translate(u,v-bob);
+ rr(-9,-36,18,24,6);c.fillStyle=col;c.fill();c.strokeStyle=ink;c.lineWidth=1.8;c.stroke();
+ path('M-10 -14L10 -14L13 4L-13 4Z','#fff7e6',ink,1.6);oval(0,-46,9,9,'#c98b5a',ink,1.8);oval(0,-50,9,5,'#222');
+ c.restore();}
+function isoTown(t){
+ ISO_OX=W*.60;ISO_OY=H*.60;ISO_S=1.2;const E='rgba(33,23,17,.55)';
+ const G=330;
+ face([[-G,0,-G],[G,0,-G],[G,0,G],[-G,0,G]],'#ebd195',ink,3);
+ // river strip (Nile) along the front-right edge
+ face([[G-60,0,-G],[G,0,-G],[G,0,G],[G-60,0,G]],'#5fb7d4',ink,2);
+ // pyramid in the background
+ {const x=-70,z=-300,w=150,hh=120,m=x+w/2,b=z+w,r=x+w;face([[x,0,b],[r,0,b],[m,hh,z+w/2]],'#e8c070',E,2);face([[r,0,z],[r,0,b],[m,hh,z+w/2]],'#b98a3e',E,2);}
+ // cemetery of the workers: small mastabas
+ for(let k=0;k<4;k++){const x=150+k*30,z=-250+(k%2)*34;block(x,z,0,24,20,10+(k%3)*3,'#e2d3ac','#b9a77c','#d3c196');}
+ // mudbrick houses
+ const hs=[[-290,-170],[-220,-170],[-150,-170],[-290,-90],[-220,-90],[-150,-90],[-290,-10],[-220,-10],[-150,-10]];
+ hs.forEach(([x,z],i)=>{const h=30+((i*7)%3)*7;block(x,z,0,54,48,h,'#d9b27a','#a87a45','#c9985a',E);block(x+20,z+48,0,13,1.6,18,'#2e1d0e','#2e1d0e','#4a2f18','rgba(0,0,0,0)');});
+ // bakery with domed ovens, smoke and loaves
+ block(10,-120,0,130,70,24,'#c79a52','#8f6738','#b0834a',E);
+ for(let k=0;k<3;k++){const [u,v]=iso(36+k*38,24,-92);oval(u,v-8,22,15,wash(u-20,v-20,u+20,v+10,'#d88a52','#a24f28'),ink,2);oval(u+6,v-4,8,6,'#ffb24a');
+  for(let p=0;p<4;p++){const ph=(t*.45+p*.25+k*.13)%1;c.save();c.globalAlpha=(1-ph)*.75;oval(u+Math.sin(ph*6+k)*8,v-24-ph*90,9+ph*16,9+ph*16,'#f1efe6');c.restore();}}
+ // table with bread loaves
+ block(20,-30,0,70,26,14,'#c79a52','#8f6738','#b0834a',E);
+ for(let k=0;k<6;k++){const [u,v]=iso(28+k*10,18,-24+(k%2)*8);oval(u,v,7,4.6,'#d98d45',ink,1.4);}
+ // palms
+ palm(-60,60,1.2,t);palm(120,40,1,t);palm(-310,150,1.1,t);
+ // workers walking between town and the pyramid road
+ for(let k=0;k<7;k++){const p=((t*.06+k/7)%1);worker(-300+p*560,110+(k%2)*18,t,k,['#2b4a8c','#c8442c','#2bb3a6','#f2b632'][k%4]);}
+ // carrying bread: two figures near the bakery
+ worker(-30,-40,t,1,'#c8442c');worker(0,-20,t,2,'#2b4a8c');
+}
+function sceneWorkers(t){ // L47-L53
+ sky('#9fd6f0','#fbe7b4');sunDisc(W*.9,150,60);
+ const u=t-LS(47).start;
+ isoTown(t);
+ if(t>=LS(47).start&&t<LS(48).start){c.save();c.globalAlpha=.55;c.fillStyle='#0b1226';c.fillRect(0,0,W,H);c.restore();txt('पिरामिड बनाया किसने?',W/2,H*.38,120,P.white,'center',900,FS);}
+ if(t>=LS(48).start&&t<LS(49).start){const v=t-LS(48).start;c.save();c.globalAlpha=.5;c.fillStyle='#0b1226';c.fillRect(0,0,W,H);c.restore();txt('"गुलामों ने… कोड़ों के डर से"',W/2,H*.38,84,P.white,'center',900,FS);c.save();c.globalAlpha=pop(v,1.8);c.translate(W/2,H*.38);c.rotate(-.1);chip('सच?',0,150,90,P.red,'#fff','center',1);c.restore();}
+ if(t>=LS(49).start&&t<LS(51).start){const v=t-LS(49).start;chip('गीज़ा के पास: कर्मचारियों का पूरा शहर',W*.5,150,60,P.lapis,'#fff','center',pop(v,.2));}
+ if(t>=LS(50).start&&t<LS(51).start){const v=t-LS(50).start;
+  const items=[['🍞','बड़ी रोटी-भट्टियाँ',.4],['⬛','रोटी के साँचे',2.4],['🦴','सूअर की हड्डियाँ → लोग यहीं बसे थे',4.4],['⚰','मज़दूरों का अपना क़ब्रिस्तान',7]];
+  c.save();c.globalAlpha=pop(v,0,.4)*.92;rr(40,230,980,430,30);c.fillStyle='#0b1226';c.fill();c.restore();
+  items.forEach(([ic,s,d],i)=>{const a=pop(v,d);c.save();c.globalAlpha=a;txt('•',80,300+i*92,60,P.gold,'left',900);txt(s,130,300+i*92,48,i==2?P.gold:'#fff','left',800);c.restore();});}
+ if(t>=LS(51).start&&t<LS(52).start){const v=t-LS(51).start;c.save();c.globalAlpha=.97*pop(v,0,.4);c.fillStyle='#0b1226';c.fillRect(0,0,W,H);c.restore();
+  bigNum('२० – ३० हज़ार',W/2,H*.30,150,P.gold,pop(v,.3),'कर्मचारी (विद्वानों का अनुमान)');
+  // people icons grid filling
+  const n=Math.floor(60*ease(.6,3,v));for(let i=0;i<n;i++){const x=260+(i%20)*70,y=640+Math.floor(i/20)*120;c.fillStyle=i%3?P.skin:'#a8714a';c.beginPath();c.arc(x,y,16,0,PI*2);c.fill();c.fillStyle=P.white;rr(x-14,y+18,28,52,10);c.fill();}}
+ if(t>=LS(52).start&&t<LS(53).start){const v=t-LS(52).start;c.save();c.globalAlpha=.98*pop(v,0,.4);c.fillStyle='#0b1226';c.fillRect(0,0,W,H);c.restore();
+  chip('राशन + मेहनताना पाने वाले कर्मचारी',W/2,H*.36,70,P.turq,P.ink,'center',pop(v,.3));
+  c.save();c.globalAlpha=pop(v,3.5);c.translate(W/2,H*.62);c.rotate(-.08);rr(-320,-80,640,160,20);c.strokeStyle=P.red;c.lineWidth=14;c.stroke();txt('गुलाम नहीं',0,0,110,P.red,'center',900);c.restore();
+  chip('(विद्वानों के अनुसार: बहुत संभव)',W/2,H*.84,40,P.gold,P.ink,'center',pop(v,5));}
+ if(t>=LS(53).start){const v=t-LS(53).start;c.save();c.globalAlpha=pop(v,0,.5);c.fillStyle='#0b1226';c.fillRect(0,0,W,H);c.restore();
+  txt('एक राजा का सपना',W*.5,H*.34,92,'#9aa6c4','center',800,FS);txt('+',W*.5,H*.46,80,P.gold,'center',900);txt('हज़ारों आम लोगों की मेहनत',W*.5,H*.60,96,P.white,'center',900,FS);}
+}
+function sceneEnd(t){ // L54-L58
+ const u=t-LS(54).start;
+ sky(`rgb(${lerp(14,255,ease(LS(55).start,LS(56).start+3,t))|0},${lerp(27,214,ease(LS(55).start,LS(56).start+3,t))|0},${lerp(61,150,ease(LS(55).start,LS(56).start+3,t))|0})`,'#f6c98a');
+ const rise=ease(LS(55).start,LS(57).start,t);sunDisc(W*.5,lerp(H*.9,H*.46,rise),90,'#ffd36b',rise);
+ dune(H*.84,20,'#c79a52',0);pyramid(W*.22,H*.84,520,340,{lines:10});pyramid(W*.80,H*.84,420,270,{lines:8});
+ nileBand(H*.90,H*.10,t);boat(W*.52,H*.93,.55,t,1);
+ if(t<LS(55).start+.2){c.save();c.globalAlpha=.4;c.fillStyle='#0b1226';c.fillRect(0,0,W,H);c.restore();chip('मेरेर की डायरी हमें क्या सिखाती है?',W/2,H*.3,66,P.white,P.ink,'center',pop(u,.2));}
+ if(t>=LS(55).start){const v=t-LS(55).start;c.save();c.globalAlpha=.5*pop(v,0,.4);c.fillStyle='#0b1226';c.fillRect(0,0,W,H*.42);c.restore();
+  txt('इतिहास सिर्फ़ राजाओं के नाम नहीं होता',W/2,H*.15,70,'#fff','center',900,FS);
+  c.save();c.globalAlpha=pop(v,3.2);txt('वो एक नाविक की डायरी में भी छुपा होता है',W/2,H*.27,64,P.gold,'center',900,FS);c.restore();}
+ if(t>=LS(56).start){const v=t-LS(56).start;scroll(W*.5,H*.62,560,170,1,t,.6,1);chip('साढ़े चार हज़ार साल पुराना हिसाब, आज का सच',W/2,H*.44,50,P.white,P.ink,'center',pop(v,.4));}
+ if(t>=LS(57).start){const v=t-LS(57).start;c.save();c.globalAlpha=pop(v,0,.5);c.fillStyle='rgba(11,18,38,.985)';c.fillRect(0,0,W,H);c.restore();
+  chip('अगला वीडियो',W/2,H*.26,52,P.gold,P.ink,'center',pop(v,.4));
+  txt('दुनिया की पहली हड़ताल',W/2,H*.42,120,P.white,'center',900,FS);
+  txt('जब राजाओं की क़ब्रें बनाने वाले कारीगरों ने काम रोक दिया',W/2,H*.58,52,'#d7dcee','center',700);}
+ if(t>=LS(58).start){const v=t-LS(58).start;chip('सब्सक्राइब कीजिए',W/2,H*.68,70,P.red,'#fff','center',pop(v,.4));chip('कौन सा तथ्य सबसे ज़्यादा हैरान कर गया? कमेंट में बताइए',W/2,H*.79,46,P.white,P.ink,'center',pop(v,1.8));}
+}
+// ---------- timeline ----------
+const SCENES=[
+ [0,LS(1).start,sceneTitle],
+ [LS(1).start,LS(5).start-.2,sceneHook],
+ [LS(5).start-.2,LS(10).start,sceneSize],
+ [LS(10).start,LS(11).start,sceneQ],
+ [LS(11).start,LS(17).start-.2,sceneStones],
+ [LS(17).start-.2,LS(28).start-.2,sceneJarf],
+ [LS(28).start-.2,LS(32).start-.2,sceneMerer],
+ [LS(32).start-.2,LS(41).start-.2,sceneJourney],
+ [LS(41).start-.2,LS(45).start-.2,sceneAnkh],
+ [LS(45).start-.2,LS(47).start-.2,sceneAlien],
+ [LS(47).start-.2,LS(54).start-.2,sceneWorkers],
+ [LS(54).start-.2,TOTAL+1,sceneEnd]
+];
+let fontsReady=false;
+function draw(t){
+ GT=t;c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
+ let sc=SCENES.find(s=>t>=s[0]&&t<s[1])||SCENES[SCENES.length-1];
+ const lt=t-sc[0];
+ // gentle camera push
+ const z=1+.025*clamp(lt/ Math.max(6,sc[1]-sc[0]));c.translate(W/2,H/2);c.scale(z,z);c.translate(-W/2,-H/2);
+ sc[2](t);
+ c.restore();
+ // fades at scene boundaries
+ const near=SCENES.map(s=>s[0]).filter(x=>x>0).reduce((m,x)=>Math.min(m,Math.abs(t-x)),9);
+ if(near<.2&&t>.1){c.save();c.globalAlpha=(1-near/.2)*.35;c.fillStyle='#000';c.fillRect(0,0,W,H);c.restore();}
+ if(t<.4){c.save();c.globalAlpha=1-t/.4;c.fillStyle='#000';c.fillRect(0,0,W,H);c.restore();}
+ if(t>TOTAL-1.2){c.save();c.globalAlpha=clamp((t-(TOTAL-1.2))/1.0);c.fillStyle='#000';c.fillRect(0,0,W,H);c.restore();}
+ grainOverlay();
+ drawCaption(t);
+ // vignette
+ const g=c.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,H*.95);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.28)');c.fillStyle=g;c.fillRect(0,0,W,H);
+}
+window.DUR=TOTAL;window.EXPLAINER_META={id:'ep01',title:'EP01',duration:TOTAL};
+window.seekTo=t=>{draw(t);};
+Promise.all([document.fonts.load('800 40px "NotoDeva"'),document.fonts.load('900 40px "NotoDevaSerif"')]).then(()=>{window.READY=true;draw(0);});
+</script></body></html>
