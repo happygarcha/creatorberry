@@ -7,4 +7,5 @@ The song is not stored here. Save it as `song.mp3` in this folder, then:
 
     cp timing.keep timing.json
     python prep.py
-    python video.py render out.mp4
+    python video.py render out.mp4         # 4:3
+    python video_tall.py render reel.mp4   # 9:16
