@@ -23,7 +23,7 @@ window.drawShort=(t,cfg)=>{ // t = absolute time on the long timeline; cfg={titl
  const cap=CAPS.find(k=>t>=k.s&&t<k.e+.12);
  if(cap&&t<=cfg.t1+.2){const ls=capWrap(cap.text,860,56);const lh=82,h=ls.length*lh+44,y0=1340;V.save();V.fillStyle='rgba(21,17,23,.3)';V.fillRect(70+8,y0+9,940,h);V.fillStyle='#faf6ee';V.fillRect(70,y0,940,h);V.strokeStyle='#151117';V.lineWidth=5;V.strokeRect(70,y0,940,h);V.fillStyle='#151117';V.font=`800 56px ${SANS}`;ls.forEach((l,i)=>V.fillText(l,540,y0+22+lh*(i+.5)));V.restore();}
  // CTA in the tail
- if(t>cfg.t1+.1){const a=Math.min(1,(t-cfg.t1-.1)/.4);V.save();V.globalAlpha=a;V.fillStyle='#faf6ee';V.fillRect(70,1340,940,250);V.strokeStyle='#151117';V.lineWidth=6;V.strokeRect(70,1340,940,250);V.fillStyle='#cf4a37';V.font=`900 62px ${SANS}`;V.fillText('पूरा वीडियो चैनल पर देखिए',540,1425);V.fillStyle='#151117';V.font=`800 44px ${SANS}`;V.fillText('४,५०० साल पुरानी डायरी',540,1510);V.restore();}
+ if(t>cfg.t1+.1){const a=Math.min(1,(t-cfg.t1-.1)/.4);V.save();V.globalAlpha=a;V.fillStyle='#faf6ee';V.fillRect(70,1340,940,250);V.strokeStyle='#151117';V.lineWidth=6;V.strokeRect(70,1340,940,250);V.fillStyle='#cf4a37';V.font=`900 62px ${SANS}`;V.fillText('पूरा वीडियो चैनल पर देखिए',540,1425);V.fillStyle='#151117';V.font=`800 44px ${SANS}`;V.fillText('4,500 साल पुरानी डायरी',540,1510);V.restore();}
  V.fillStyle='#cf4a37';V.fillRect(250,1690,580,110);V.strokeStyle='#151117';V.lineWidth=6;V.strokeRect(250,1690,580,110);V.fillStyle='#faf6ee';V.font=`900 50px ${SANS}`;V.fillText('सब्सक्राइब कीजिए',540,1746);
  if(t<cfg.t0+.2){V.save();V.globalAlpha=1-(t-cfg.t0)/.2;V.fillStyle='#000';V.fillRect(0,0,1080,1920);V.restore();}
 };

@@ -1,4 +1,4 @@
-# EP01 upload package: "४,५०० साल पुरानी डायरी"
+# EP01 upload package: "4,500 साल पुरानी डायरी"
 1. Watch the whole video once (check narration, spellings, any wrong frame).
 2. YouTube Studio > Create > Upload video: ep01_final_v1.mp4
 3. Title: title.txt   Description: description.txt   Tags: tags.txt   Thumbnail: thumbnail_A.jpg
