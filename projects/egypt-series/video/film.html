@@ -496,7 +496,7 @@ function drawFrame(t){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
  const near=SCENES.map(s=>s[0]).filter(x=>x>0).reduce((m,x)=>Math.min(m,Math.abs(t-x)),9);if(near<.2&&t>.1){g.save();g.globalAlpha=(1-near/.2)*.35;g.fillStyle='#000';g.fillRect(0,0,W,H);g.restore();}
  if(t<.4){g.save();g.globalAlpha=1-t/.4;g.fillStyle='#000';g.fillRect(0,0,W,H);g.restore();}
  if(t>TOTAL-1.2){g.save();g.globalAlpha=clampv((t-(TOTAL-1.2))/1.0);g.fillStyle='#000';g.fillRect(0,0,W,H);g.restore();}
- g.fillStyle=grain;g.fillRect(0,0,W,H);drawCaption(t);}
+ g.fillStyle=grain;g.fillRect(0,0,W,H);if(!window.SKIPCAP)drawCaption(t);}
 window.DUR=TOTAL;window.seekTo=t=>drawFrame(t);
 
 window.drawThumb=(v)=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
