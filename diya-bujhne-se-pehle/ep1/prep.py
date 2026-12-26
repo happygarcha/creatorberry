@@ -1,33 +1,27 @@
+# Cut the narration into its lines (voice/segments.json), tighten long pauses, place them on the film's timeline.
 import json,subprocess,pathlib,numpy as np,soundfile as sf
-H=pathlib.Path(__file__).parent
-a=json.load(open(H/'voice/align.json'))['alignment']
-lines=[];cur='';t0=None;t1=0
-for c,x,y in zip(a['characters']+['\n'],a['character_start_times_seconds']+[0],a['character_end_times_seconds']+[0]):
-    if c=='\n':
-        if cur.strip(): lines.append([cur.strip(),t0,t1])
-        cur='';t0=None;continue
-    if t0 is None:t0=x
-    cur+=c;t1=y
+H=pathlib.Path(__file__).parent; segs=json.load(open(H/'voice/segments.json')); sr=48000
 subprocess.run(['ffmpeg','-v','error','-y','-i',str(H/'voice/ep1.mp3'),'-ar','48000','-ac','1',str(H/'voice/ep1.wav')],check=True)
-v,sr=sf.read(H/'voice/ep1.wav');dur=len(v)/sr
-cuts=[0]+[(lines[i][2]+lines[i+1][1])/2 for i in range(len(lines)-1)]+[dur]
-# extra silence before each line (seconds)
-gap=[0,.3,1.2,1.2,.5,.6,.3,.5,.6,.4,.9,.6,.7,1.9,.5]
-t=3.8;out=[];segs=[]
-import re
-for i,(txt,s,e) in enumerate(lines):
-    t+=gap[i]
-    segs.append((cuts[i],cuts[i+1],t))
-    out.append({"i":i,"text":re.sub(r'\[[a-z ]+\]\s*','',txt),"t0":round(t+s-cuts[i],3),"t1":round(t+e-cuts[i],3)})
-    t+=cuts[i+1]-cuts[i]
-DUR=round(t+5.0,2)
-buf=np.zeros(int(DUR*sr))
-for c0,c1,at in segs:
-    x=v[int(c0*sr):int(c1*sr)].copy();n=min(480,len(x)//2)
-    x[:n]*=np.linspace(0,1,n);x[-n:]*=np.linspace(1,0,n)
-    j=int(at*sr);buf[j:j+len(x)]+=x
+v,_=sf.read(H/'voice/ep1.wav')
+def tighten(x,keep=0.45,th=0.012):
+    n=480; loud=np.array([np.sqrt(np.mean(x[i:i+n]**2))>th for i in range(0,len(x),n)])
+    idx=np.flatnonzero(loud); x=x[max(0,idx[0]-3)*n:(idx[-1]+8)*n]; loud=loud[max(0,idx[0]-3):idx[-1]+8]
+    out=[];run=0
+    for k in range(len(loud)):
+        run=0 if loud[k] else run+1
+        if run<=int(keep*100): out.append(x[k*n:(k+1)*n])
+    return np.concatenate(out)
+gap=[0,.3,.9,.9,.4,.5,.2,.4,.5,.3,.7,.3,.5,1.4,.4]   # silence before each line, seconds
+t=3.4;out=[];parts=[]
+for i,s in enumerate(segs):
+    x=tighten(v[int(s['a']*sr):int(s['b']*sr)].copy()); f=min(480,len(x)//2)
+    x[:f]*=np.linspace(0,1,f); x[-f:]*=np.linspace(1,0,f)
+    t+=gap[i]; parts.append((x,t)); out.append({"i":i,"text":s['text'],"t0":round(t,3),"t1":round(t+len(x)/sr,3)}); t+=len(x)/sr
+DUR=round(t+4.6,2); buf=np.zeros(int(DUR*sr))
+for x,at in parts:
+    j=int(at*sr); buf[j:j+len(x)]+=x
 sf.write(H/'voice/placed.wav',buf,sr)
 json.dump({"dur":DUR,"L":out},open(H/'timeline.json','w'),ensure_ascii=False)
 open(H/'timeline.js','w').write('window.TL='+json.dumps({"dur":DUR,"L":out},ensure_ascii=False)+';')
 for l in out: print(l['i'],l['t0'],l['t1'],l['text'])
-print(DUR,len(lines))
+print(DUR)
