@@ -2,3 +2,6 @@
 *.mp4
 test.jpg
 still.png
+*.wav
+timing_short.json
+pkg/
