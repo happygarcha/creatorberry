@@ -80,13 +80,15 @@ function scene(t){
  let shake=0;for(const c of CALL){const d=t-c;if(d>0&&d<.7)shake=Math.sin(d*55)*(1-d/.7)*7}
  // visitor outside
  if(t>T(10)+2&&t<TL.dur){const app=eo(seg(t,E(10)-.8,E(10)+.6)),hug=eio(seg(t,T(12)-.2,T(12)+.7)),turn=seg(t,E(14)+.35,E(14)+.4);
-  if(open>0){X.save();X.globalAlpha=app;puppet(turn>=1?GHOST:WET,{x:DX+40+hug*80,y:GY,s:1.12,face:1,head:turn>=1?-.12:.1,a1:-.4-hug*.8,b1:-.6-hug*.5,a2:.2-hug*.9,b2:-.4},t,3);X.restore();
+  if(open>0){X.save();X.globalAlpha=app;puppet(turn>=1?GHOST:WET,{x:DX+40+hug*80,y:GY,s:1.12,face:1,head:turn>=1?-.12:.1,a1:-.4-hug*.8,b1:-.6,a2:.2-hug*1.2,b2:-.4-hug*.1},t,3);X.restore();
    for(let i=0;i<9;i++){const ph=(t*.9+i*.37)%1;X.fillStyle=`rgba(30,60,110,${app*(1-ph)*.8})`;X.beginPath();X.ellipse(DX+hug*130-20+i*13,GY-260+ph*250+(i%3)*30,4,10,0,0,7);X.fill()}}}
  // Guddi inside
  const step=eio(seg(t,T(7),T(7)+1.6)),back=eio(seg(t,T(7)+1.9,E(7))),op=eio(seg(t,T(10)+2.4,E(10)-.9)),hug=eio(seg(t,T(12)-.2,T(12)+.7)),look=seg(t,T(14)+.5,T(14)+.9);
+ // arms: negative = forward. reach = to the latch; grip = hug, released when she turns round
+ const reach=Math.max(step*(1-back*.7),op*(1-seg(t,E(10)+.1,E(10)+.8))),grip=hug*(1-seg(t,T(14)+.3,T(14)+.7)),mix=(a,b,c)=>lerp(lerp(a,b,reach),c,grip);
  const gx=lerp(960,900,Math.max(step*(1-back*.45),op))-hug*25;
- puppet(GUDDI,{x:gx,y:GY,s:.98,face:look>.5?1:-1,head:t>T(3)&&t<T(10)?-.1:(look?-.08:0),lean:hug*.14,
-  a1:lerp(-.2,1.45,Math.max(step*(1-back*.7),op,hug)),b1:lerp(-.5,.15,Math.max(step,op)),a2:hug*1.3+.2,walk:(t>T(7)&&t<T(7)+1.6)},t,1);
+ puppet(GUDDI,{x:gx,y:GY,s:.98,face:look>.5?1:-1,head:t>T(3)&&t<T(10)?-.1:(look?-.08:0),lean:grip*.14,
+  a1:mix(-.2,-.65,-1.2),b1:mix(-.5,-.95,-.5),a2:lerp(.2,-1.05,grip),b2:lerp(-.3,-.5,grip),walk:(t>T(7)&&t<T(7)+1.6)},t,1);
  // door (hinge on left, swings open)
  X.save();X.translate(DX+shake,GY);X.scale(1-open*.84,1);X.drawImage(door.c,door.x0,door.y0);X.restore();
  // Amma leaving for the fair
