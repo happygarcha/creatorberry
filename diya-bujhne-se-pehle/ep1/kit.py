@@ -5,7 +5,12 @@ S=[("YouTube Shorts",[
 ("Title option B","आधी रात को माँ की आवाज़… दरवाज़ा मत खोलना 😨 | Bhoot Ki Kahani"),
 ("Description","दरवाज़ा मत खोलना! आधी रात को माँ की आवाज़ आई, पर क्या वो सच में माँ थी? सुनिए गाँव की एक डरावनी कहानी — Short horror story in Hindi.\n\nभैरूपुर गाँव का एक ही नियम है: रात को कोई नाम लेकर पुकारे, तो तीसरी आवाज़ से पहले जवाब मत देना।\n\n📺 सीरीज़: दीया बुझने से पहले — भाग १: तीसरी आवाज़\n🔔 अगला भाग: सातवीं थाली। Subscribe करें।\n\nऐसी ही भूत की कहानी और गाँव की भूतिया कहानियाँ हिंदी में सुनने के लिए चैनल follow करें।\n\nयह काल्पनिक कहानी है। आवाज़ AI से बनाई गई है।\n\n#shorts #horrorstory #hindihorrorstory"),
 ("Tags","horror story in hindi, short horror story in hindi, bhoot ki kahani, bhoot ki kahani in hindi, डरावनी कहानी, भूत की कहानी, गांव की डरावनी कहानी, darawni kahani, bhutiya kahani, horror shorts, new horror story in hindi, darwaza mat kholna, hindi horror story, shadow puppet story"),
-("Pinned comment","आधी रात को माँ की आवाज़ आए, तो आप दरवाज़ा खोलेंगे? 👇 'हाँ' या 'ना' लिखिए।")]),
+("Pinned comment","आधी रात को माँ की आवाज़ आए, तो आप दरवाज़ा खोलेंगे? 👇 'हाँ' या 'ना' लिखिए।"),
+("English title","Don't Open the Door! 😱 Hindi Village Horror Story | Part 1"),
+("English description","At midnight Guddi hears her mother's voice at the door. In her village the rule is clear: never answer before the third call. A short Hindi horror story told with shadow puppets.\n\nDiya Bujhne Se Pehle, Part 1: The Third Call. The voice is AI-generated."),
+("Playlist name","दीया बुझने से पहले | Hindi Horror Story Series"),
+("Playlist description","गाँव की डरावनी कहानी, एक-एक मिनट के भागों में। भैरूपुर गाँव, एक नियम, और वो रातें जब कोई पुकारता है। Short horror story in Hindi, भूत की कहानी series."),
+("Upload settings","Audience: No, it's not made for kids\nCategory: Entertainment\nVideo language: Hindi\nAltered or synthetic content: Yes (AI voice)\nPaid promotion: No\nPlaylist: दीया बुझने से पहले\nSubtitles: Hindi (subtitles_hi.srt), English (subtitles_en.srt)\nEnglish title and description: add under Subtitles / Translations in YouTube Studio\nVisibility: Public")]),
 ("Instagram Reels",[
 ("Caption","दरवाज़ा मत खोलना! 😱 आधी रात को माँ की आवाज़ आई… पर माँ तो अंदर सो रही थी।\n\nगाँव की डरावनी कहानी | Horror story in Hindi\nदीया बुझने से पहले — भाग १: तीसरी आवाज़\n\nआप दरवाज़ा खोलते? Comment करो 👇 भाग २ के लिए follow करो।\n\n#horrorstory #hindihorrorstory #bhootkikahani #डरावनीकहानी #horrorreels")]),
 ("TikTok",[
