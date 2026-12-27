@@ -30,7 +30,8 @@ bed+=wind*(.012+.008*np.sin(2*np.pi*.11*tt))*(tt<E(12)+.6)
 D=146.83
 for at,semi,d in[(0.6,0,3.4),(T(1),7,3.2),(T(1)+3.3,6,2.4),(T(2),3,2.6),(T(4),0,4.5),(T(6),1,4),(T(7),0,4.2),(T(10),7,3),(T(10)+3,5,3),(T(11),6,3.5),(T(12),7,2.6)]:
     add(bed,bow(D*2**(semi/12),d),at,.035)
-add(fx,gong(98),.5,.5);add(fx,wood(),.2,.3)
+add(fx,drum(60,1.3),0,.9);add(fx,gong(98),TL['hook']['t1']+.1,.5)
+for k in (0,.28): add(fx,wood(),TL['hook']['t1']-.05+k,.35)
 for c,g in[(E(3)-.8,.5),(T(5),.65),(T(9),.95)]: add(fx,drum(),max(0,c-.12),g)
 for i in range(3): add(fx,wood(),T(2)+.1+i*.55,.12)
 for at in np.arange(T(7),E(7)+.5,.95): add(fx,drum(55,.4),at,.5);add(fx,drum(50,.4),at+.24,.3)

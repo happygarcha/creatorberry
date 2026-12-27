@@ -11,17 +11,20 @@ def tighten(x,keep=0.45,th=0.012):
         run=0 if loud[k] else run+1
         if run<=int(keep*100): out.append(x[k*n:(k+1)*n])
     return np.concatenate(out)
-gap=[0,.3,.9,.9,.4,.5,.2,.4,.5,.3,.7,.3,.5,1.4,.4]   # silence before each line, seconds
-t=3.4;out=[];parts=[]
+gap=[0,.3,.7,.7,.4,.5,.2,.4,.5,.3,.7,.3,.5,1.4,.4]   # silence before each line, seconds
+h,_=sf.read(H/'voice/hook.wav')
+h=tighten(h,keep=0.2)
+hook={"text":"रात को कोई पुकारे… दरवाज़ा मत खोलना!","t0":0.15,"t1":round(0.15+len(h)/sr,3)}
+t=hook['t1']+0.3;out=[];parts=[(h,hook['t0'])]
 for i,s in enumerate(segs):
     x=tighten(v[int(s['a']*sr):int(s['b']*sr)].copy()); f=min(480,len(x)//2)
     x[:f]*=np.linspace(0,1,f); x[-f:]*=np.linspace(1,0,f)
     t+=gap[i]; parts.append((x,t)); out.append({"i":i,"text":s['text'],"t0":round(t,3),"t1":round(t+len(x)/sr,3)}); t+=len(x)/sr
-DUR=round(t+4.6,2); buf=np.zeros(int(DUR*sr))
+DUR=round(t+4.0,2); buf=np.zeros(int(DUR*sr))
 for x,at in parts:
     j=int(at*sr); buf[j:j+len(x)]+=x
 sf.write(H/'voice/placed.wav',buf,sr)
-json.dump({"dur":DUR,"L":out},open(H/'timeline.json','w'),ensure_ascii=False)
-open(H/'timeline.js','w').write('window.TL='+json.dumps({"dur":DUR,"L":out},ensure_ascii=False)+';')
+json.dump({"dur":DUR,"hook":hook,"L":out},open(H/'timeline.json','w'),ensure_ascii=False)
+open(H/'timeline.js','w').write('window.TL='+json.dumps({"dur":DUR,"hook":hook,"L":out},ensure_ascii=False)+';')
 for l in out: print(l['i'],l['t0'],l['t1'],l['text'])
 print(DUR)
