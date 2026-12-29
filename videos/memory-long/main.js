@@ -1,5 +1,6 @@
 // 2D outlined characters, props, labels and camera, composited over the 3D backdrops.
 import { backdrop } from './sets.js';
+const LOGO = new Image(); LOGO.src = '/logo.png'; await LOGO.decode();
 
 const W = 1920, H = 1080, TAU = Math.PI * 2, INK = '#241a52';
 const cv = document.getElementById('c'), g = cv.getContext('2d');
@@ -336,13 +337,10 @@ function endCard(t) {
   return cv.toDataURL('image/jpeg', .9);
 }
 
-// channel brand: an original "Z lightning" badge and the Zapzaper wordmark
+// channel brand: the Zapzaper logo (logo.png) and wordmark
 function zapLogo(x, y, r) {
-  g.save(); g.translate(x, y); g.scale(r / 100, r / 100);
-  g.beginPath(); g.arc(0, 0, 100, 0, TAU); paint('#ffe23d', 9);
-  g.beginPath(); g.arc(0, 0, 78, 0, TAU); paint('#3b2bd6', 7);
-  poly([[-38, -50], [44, -50], [6, -8], [38, -8], [-30, 62], [-10, 10], [-42, 10], [-2, -28], [-38, -28]], '#ffe23d');
-  g.restore();
+  g.save(); g.beginPath(); g.arc(x, y, r, 0, TAU); g.clip(); g.drawImage(LOGO, x - r * 1.005, y - r * 1.005, r * 2.01, r * 2.01); g.restore();
+  g.beginPath(); g.arc(x, y, r, 0, TAU); g.strokeStyle = '#fff'; g.lineWidth = Math.max(2, r * .07); g.stroke();
 }
 function brand(cx, cy, size) {
   g.font = `900 ${size}px "Inter Display", Inter`;
@@ -352,10 +350,3 @@ function brand(cx, cy, size) {
   tx('Zap', x + 2 * r + gap + a / 2, cy, size, '#ffe23d', INK, size * .24);
   tx('zaper', x + 2 * r + gap + a + b / 2, cy, size, '#fff', INK, size * .24);
 }
-// 800x800 channel profile picture
-window.logo = () => {
-  const c = document.createElement('canvas'); c.width = c.height = 800;
-  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#3b2bd6'; g.fillRect(0, 0, 800, 800); zapLogo(400, 400, 370);
-  c.getContext('2d').drawImage(cv, 0, 0, 800, 800, 0, 0, 800, 800);
-  return c.toDataURL('image/png');
-};
