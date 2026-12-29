@@ -261,3 +261,4 @@ From her cardigan, she pulls a binder. It is much older than yours, and much, mu
 Day fourteen thousand, six hundred, says grandma, clicking her pen. Subject is finally ready for level two. || kitchen.0 ; gran,.5,write,smirk ; ^gran ; !LEVEL 2 ; ~sting
 Your mother slowly turns to look at you. You slowly hand her a sock. || kitchen.0 ; mom,.3,stand,shock ; me14,.7,reach,happy ; +sock,.54,.55,2,#9aa0aa ; ~tada
 If you would like to know what happens in level two, subscribe. Grandma is counting. And she never forgets. || garden.0 ; gran,.3,point,smirk ; me14,.55,wave,happy ; mom,.78,cover,shock ; !SUBSCRIBE ; ~applause
+Like this video, share it with someone who always loses their keys, and subscribe for level two. || endcard ; ~applause

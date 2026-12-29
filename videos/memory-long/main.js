@@ -227,6 +227,7 @@ function parse(shot) {
 const BACK = new Set(['palace', 'screen', 'washer', 'limo', 'van', 'machine']);
 
 window.renderShot = (shot, t, dur, n) => {
+  if (shot.startsWith('endcard')) return endCard(t);
   const S = parse(shot), p = clamp(t / dur);
   const heads = {};
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
@@ -308,3 +309,26 @@ window.thumb2 = () => {
   big('LATER', 1500, 300, 175, '#ffe23d', .035);
   return cv.toDataURL('image/jpeg', .93);
 };
+
+// closing screen: like / share / subscribe and a comment prompt
+function endCard(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = '#3b2bd6'; g.fillRect(0, 0, W, H); g.fillStyle = '#4a37e4';
+  for (let i = 0; i < 18; i++) { const q = i * TAU / 18 + t * .05; g.beginPath(); g.moveTo(960, 540); g.arc(960, 540, 1800, q, q + TAU / 36); g.fill(); }
+  tx('THANKS FOR WATCHING!', 960, 120, 118, '#ffe23d', INK, 30);
+  const button = (i, x, w, col, label, icon) => {
+    const k = pop((t - .3 - i * .45) * 2.6); if (k <= 0) return;
+    g.save(); g.translate(x, 340); g.scale(k * (1 + .035 * Math.sin(t * 4 - i)), k * (1 + .035 * Math.sin(t * 4 - i)));
+    rr(-w / 2, -85, w, 170, 85, col, 12); g.save(); g.translate(-w / 2 + 92, 0); icon(); g.restore();
+    tx(label, 58, 4, 70, '#fff', INK, 14); g.restore();
+  };
+  button(0, 360, 440, '#2f9bff', 'LIKE', () => { rr(-38, -4, 24, 56, 6, '#fff', 7); poly([[-6, -4], [14, -52], [30, -46], [24, -10], [52, -8], [42, 52], [-6, 52]], '#fff'); });
+  button(1, 862, 470, '#22b573', 'SHARE', () => { poly([[-44, 46], [-30, -6], [6, -16], [6, -46], [52, -2], [6, 42], [6, 12], [-22, 18]], '#fff'); });
+  button(2, 1490, 690, '#ff2d3d', 'SUBSCRIBE', () => { g.save(); g.rotate(Math.sin(t * 9) * .16); poly([[-42, 24], [-30, 6], [-26, -26], [0, -46], [26, -26], [30, 6], [42, 24]], '#fff'); rr(-11, 28, 22, 18, 9, '#fff', 7); g.restore(); });
+  const k = pop((t - 1.7) * 2.6);
+  if (k > 0) { g.save(); g.translate(960, 520); g.scale(k, k); tx('Would YOU want this memory? Comment!', 0, 0, 68, '#fff', INK, 17); g.restore(); }
+  character('mom', 'shush', 'smirk', 440, 1330, 1.05, t, 1);
+  character('me14', 'wave', 'happy', 960, 1330, 1.12, t, 4);
+  character('gran', 'point', 'smirk', 1480, 1330, 1.05, t, 2);
+  return cv.toDataURL('image/jpeg', .9);
+}

@@ -23,6 +23,8 @@ def parse():
         frames = round((sf.info(str(wav)).duration + (0.75 if new_chapter else 0.28)) * FPS)
         if i == len(shots) - 1:
             frames += 3 * FPS
+            if s["shot"].startswith("endcard"):
+                frames = max(frames, 8 * FPS)  # hold long enough for a YouTube end screen (5 s minimum)
         s["start"], s["frames"], s["dur"] = t, frames, frames / FPS
         t += s["dur"]
     return shots, t
