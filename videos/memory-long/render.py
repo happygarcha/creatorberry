@@ -163,7 +163,7 @@ if __name__ == "__main__":
                 ImageDraw.Draw(im).text((6, 254), str(n + 1), fill="white")
                 sheets[n // 24].paste(im, ((n % 4) * 480, (n % 24 // 4) * 270))
                 assert not errors, (n, errors)
-            (R / "thumbnail.jpg").write_bytes(base64.b64decode(page.evaluate("thumb()").split(",")[1]))
+            (R / "thumbnail.jpg").write_bytes(base64.b64decode(page.evaluate("thumb2()").split(",")[1]))
             for i, sh in enumerate(sheets):
                 sh.save(R / f"work/sheet{i}.jpg", quality=85)
     else:

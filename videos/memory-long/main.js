@@ -279,3 +279,32 @@ window.thumb = () => {
   tx('DAY 1', 420, 150, 190, '#fff', INK, 46); tx('15 YEARS', 1455, 130, 160, '#ffe23d', INK, 42); tx('LATER', 1455, 300, 160, '#ffe23d', INK, 42);
   return cv.toDataURL('image/jpeg', .92);
 };
+
+// high-contrast thumbnail: big faces, one giant object, two short labels
+window.thumb2 = () => {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const clip = (pts, draw) => { g.save(); g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.closePath(); g.clip(); draw(); g.restore(); };
+  const rays = (cx, cy, a, b) => { g.fillStyle = a; g.fillRect(0, 0, W, H); g.fillStyle = b; for (let i = 0; i < 18; i++) { const q = i * TAU / 18; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, 1800, q, q + TAU / 36); g.fill(); } };
+  const big = (s, x, y, size, c, rot) => { g.save(); g.translate(x, y); g.rotate(rot); tx(s, 0, 0, size, c, INK, size * .3); g.restore(); };
+  const drop = (x, y, s, r) => { g.save(); g.translate(x, y); g.rotate(r); g.beginPath(); g.moveTo(0, -48 * s); g.bezierCurveTo(34 * s, -4 * s, 30 * s, 30 * s, 0, 30 * s); g.bezierCurveTo(-30 * s, 30 * s, -34 * s, -4 * s, 0, -48 * s); paint('#7fd4ff', 7); g.restore(); };
+  const sock = (x, y, s, r, c) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); sockShape(c); g.restore(); };
+  clip([[0, 0], [1000, 0], [900, H], [0, H]], () => {
+    rays(420, 640, '#ff9a3d', '#ffb347');
+    character('mom', 'shush', 'smirk', 715, 1270, 1.5, .5, 1);
+    character('me5', 'panic', 'shock', 270, 1190, 1.65, .5, 3);
+    for (const [x, y, r] of [[55, 520, -.6], [500, 480, .6], [70, 690, -.9]]) drop(x, y, 1, r);
+    for (let i = 0; i < 34; i++) sock(30 + rnd(i) * 880, 990 + rnd(i + 7) * 110, 1.15, (rnd(i + 3) - .5) * 3, ['#e9ecf2', '#9aa0aa', '#c5cbd6'][i % 3]);
+  });
+  clip([[1000, 0], [W, 0], [W, H], [900, H]], () => {
+    rays(1420, 620, '#3b2bd6', '#5541ee');
+    const G = g.createRadialGradient(1360, 640, 60, 1360, 640, 560); G.addColorStop(0, 'rgba(255,230,90,.95)'); G.addColorStop(1, 'rgba(255,230,90,0)'); g.fillStyle = G; g.fillRect(900, 0, 1100, H);
+    character('vic', 'cover', 'shock', 1765, 1120, 1.02, .5, 2);
+    character('me14', 'cross', 'smug', 1340, 1400, 1.8, .5, 4);
+    g.save(); g.translate(1060, 880); g.scale(1.55, 1.55); PROPS.trophy(0); g.restore();
+  });
+  line([[1000, -20], [900, H + 20]], INK, 46); line([[1000, -20], [900, H + 20]], '#fff', 22);
+  big('DAY 1', 440, 150, 215, '#fff', -.05);
+  big('15 YEARS', 1470, 120, 175, '#ffe23d', .035);
+  big('LATER', 1500, 300, 175, '#ffe23d', .035);
+  return cv.toDataURL('image/jpeg', .93);
+};
