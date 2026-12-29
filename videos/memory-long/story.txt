@@ -1,0 +1,242 @@
+# Format:  narration line || shot
+# shot: set.angle ; who,x,pose,mood ; +prop,x,y,size,text ; !BIG LABEL ; ^who (close-up) ; ~sfx
+# who: me0..me15 (age), mom, ben, vic, teach, gran, host, coach, kidA, kidB, manA, womanA
+
+== Day one
+What if your mom had secretly trained your memory for fifteen years, so you could never forget anything? || kitchen.0 ; mom,.3,shush,smirk ; me15,.72,stand,neutral ; +bubble,.72,.14,1,??? ; ~whoosh
+Not one birthday. Not one phone number. Not even what you ate for lunch on a random Tuesday when you were four. || kitchen.1 ; me15,.5,think,neutral ; +bubble,.2,.25,1,March 14 ; +bubble,.8,.22,1,555-0192 ; +bubble,.8,.45,1,fish sticks ; ~pop
+And the best part? You have absolutely no idea she is doing it. || kitchen.0 ; me15,.3,stand,happy ; mom,.74,shush,smirk ; ^mom
+Today, you think you are a completely normal kid. You are not. You are a weapon. A very polite one. || street.0 ; me15,.5,wave,happy ; !COMPLETELY NORMAL ; ~ding
+It all starts the day you come home from the hospital. || bedroom.0 ; mom,.4,cradle,happy ; me0,.4,held,neutral ; !DAY 1
+You are three days old. You cannot walk, you cannot talk, and you cannot hold up your own head. || bedroom.1 ; me0,.5,lie,sleepy ; !3 DAYS OLD
+Your mother looks down at you, smiles sweetly, and says: perfect. Let's begin. || bedroom.0 ; mom,.55,rub,smirk ; me0,.3,lie,neutral ; ^mom ; ~sting
+She takes your pacifier, puts it under a paper cup, and slides the cup next to two others. || bedroom.0 ; mom,.22,point,happy ; me0,.82,lie,neutral ; +cups,.52,.8,1,3 ; ~slide
+You stare at the middle cup for eleven minutes without blinking. Mom writes it down in a little pink notebook. || bedroom.1 ; me0,.5,lie,shock ; ^me0 ; !11 MINUTES
+By your first birthday, there are not three cups. There are twenty seven. || livingroom.0 ; me1,.5,sit,neutral ; mom,.15,point,smirk ; +cups,.62,.86,.75,9 ; !27 CUPS ; ~pop
+You point at the right one, yawn, and go back to chewing your own foot. || livingroom.1 ; me1,.5,point,sleepy ; +cups,.75,.82,.8,5 ; ~ding
+Your dad thinks this is adorable. Your mom thinks this is only level one. || livingroom.0 ; manA,.25,cheer,happy ; mom,.75,think,smirk ; me1,.5,sit,happy ; !LEVEL 1
+
+== The bedtime story
+Age three. Every single night, mom reads you the same bedtime story. The Little Brown Bear. || bedroom.0 ; mom,.68,hold,happy ; me3,.3,sit,happy ; +book,.62,.66,1,THE BEAR ; !AGE 3
+Except it is never exactly the same. Tonight, the bear's scarf is blue. Yesterday, it was green. || bedroom.1 ; me3,.5,think,think ; +bubble,.22,.28,1,BLUE scarf? ; +bubble,.8,.28,1,GREEN scarf! ; ~pop
+You sit up in bed so fast that your blanket flies across the room. GREEN! The scarf was GREEN! || bedroom.0 ; me3,.45,point,angry ; mom,.75,hold,shock ; !GREEN!! ; ~boing
+Mom gasps. Oh no, silly me! And under the blanket, she quietly draws a gold star. || bedroom.0 ; mom,.6,shush,smirk ; ^mom ; +star,.82,.3,1.2 ; ~ding
+A month later, she changes one word on page nineteen. You catch it in your sleep. Literally. You are snoring. || bedroom.1 ; me3,.5,lie,sleepy ; +bubble,.72,.26,1,"big", not "large" ; !STILL ASLEEP ; ~snore
+So she puts the bear book away and pulls out something with a little more plot. The phone book. || bedroom.0 ; mom,.6,hold,smirk ; me3,.28,sit,shock ; +book,.56,.64,1.4,PHONES ; ~sting
+Twelve hundred pages. Zero talking bears. You have never been happier. || bedroom.1 ; me3,.5,cheer,happy ; +book,.2,.8,1.2,PHONES ; !1,200 PAGES
+
+== Socks
+Age five. Mom walks into your room carrying a laundry basket, looking very, very tired. || bedroom.0 ; mom,.35,carry,sad ; me5,.72,stand,neutral ; +basket,.35,.72,1 ; !AGE 5
+Sweetie, she says. Mommy is so bad at laundry. Can you help me find the matching socks? || bedroom.0 ; mom,.45,shrug,sad ; ^mom
+You are a helpful child. You say yes. This is the biggest mistake of your life. || laundry.0 ; me5,.5,cheer,happy ; +socks,.5,.9,1,20 ; ~ding
+Because these are not normal socks. There are grey socks, slightly greyer socks, and one that is grey with feelings. || laundry.1 ; me5,.3,think,think ; +sock,.58,.45,2,#8a8f99 ; +sock,.72,.45,2,#9aa0aa ; +sock,.86,.45,2,#80848c ; ~pop
+Each sock has a tiny number stitched inside. Mom says it is for the washing machine. The washing machine cannot read. || laundry.0 ; mom,.78,shush,smirk ; me5,.35,hold,neutral ; +sock,.35,.62,1.6,#9aa0aa ; !SOCK #47
+In week one, you match ten pairs. In week five, sixty pairs. By Christmas you are matching two hundred pairs with your eyes closed. || laundry.0 ; me5,.5,hold,closed ; +socks,.5,.9,1.3,60 ; !200 PAIRS ; ~whoosh
+Your dad opens his drawer, sees every sock he has ever lost since nineteen ninety eight, and starts to cry. || bedroom.1 ; manA,.4,cover,sad ; me5,.75,stand,neutral ; +socks,.4,.92,.8,14 ; ~boing
+And mom? Mom is in the hallway, ordering three hundred more socks on the internet. || livingroom.1 ; mom,.45,phone,smirk ; +bubble,.75,.3,1.1,ORDER x300 ; ~ding
+
+== Keys
+Age six. A new problem appears. Mom cannot find her keys. || livingroom.0 ; mom,.4,panic,shock ; me6,.72,stand,neutral ; !AGE 6 ; ~sting
+Not once. Every single morning. In the fridge. In the flower pot. Inside a frozen chicken. || kitchen.1 ; mom,.2,shrug,sad ; +keys,.5,.3,1.6 ; +keys,.65,.55,1.6 ; +keys,.8,.35,1.6 ; ~pop
+You start watching her carefully, so you can help. You remember where she walks, what she touches, and which hand she uses. || kitchen.0 ; me6,.25,think,think ; mom,.72,walk,happy ; +keys,.8,.62,1
+Soon she does not even finish the question. Honey, where are my... Bathroom. Behind the toothpaste. Left side. || kitchen.0 ; me6,.35,point,neutral ; mom,.72,stand,shock ; +bubble,.25,.22,1,Bathroom. Left. ; ~ding
+Then one night, she hides them with all the lights off, and asks you to find them blindfolded. For fun. || hallway.1 ; me6,.5,reach,neutral,blind ; !BLINDFOLDED ; ~sting
+You bump into the wall exactly once. After that, you know every step, every door and every light switch in the building. || hallway.0 ; me6,.45,walk,happy,blind ; !42 STEPS ; ~whoosh
+Remember that one. It is going to matter a lot later. || hallway.0 ; me6,.5,shush,smirk ; ^me6 ; ~sting
+
+== The grocery list
+Age seven. The most dangerous training of all. Grocery shopping. || market.0 ; mom,.3,push,happy ; me7,.68,walk,happy ; +cart,.42,.88,1 ; !AGE 7
+You are standing at the entrance, when mom pats her pockets. Oh no. I left the list at home. || market.1 ; mom,.45,shrug,shock ; me7,.75,stand,neutral ; ~sting
+Did you happen to see it? Yes, you saw it. For half a second. While you were tying your shoe. || market.0 ; me7,.5,think,think ; ^me7
+Eggs, milk, flour, two onions, the yellow soap, not the green soap, and batteries, double A. || market.0 ; me7,.3,point,neutral ; mom,.75,push,proud ; +list,.53,.4,1,8 ; ~pop
+The next week, the list has twenty items. Then forty. Then eighty, with prices, in three different handwritings. || market.1 ; me7,.3,stand,shock ; +list,.66,.45,1.6,80 ; !80 ITEMS
+And if the yogurt is two cents more than last Tuesday, you feel it in your bones. || market.0 ; me7,.6,cover,angry ; +price,.3,.4,1.4,$1.29 ; +price,.82,.35,1.4,$1.31!! ; ~boing
+The store manager starts following you around. Not because you are stealing. Because he wants to know what the peas cost. || market.0 ; manA,.72,think,think ; me7,.35,walk,neutral ; +bubble,.72,.2,1,The peas? ; ~pop
+Eighty nine cents, you tell him. Aisle six. They expire Friday. He writes it down and thanks you. || market.1 ; me7,.35,point,proud ; manA,.7,hold,happy ; +price,.52,.4,1.2,$0.89
+
+== The car
+Age nine. Long car rides. Mom suggests a fun little game. || car.0 ; mom,.34,sit,happy ; me9,.7,sit,happy ; !AGE 9
+Remember the license plate of every car that passes us. All of them. Until we reach grandma's house. || car.0 ; mom,.4,point,smirk ; ^mom ; ~sting
+Grandma lives four hours away. You arrive with six hundred and twelve license plates and a slight headache. || car.0 ; me9,.6,cover,sleepy ; +plate,.2,.25,1,KX-4471 ; +plate,.8,.2,1,BN-0932 ; +plate,.82,.5,1,JT-5518 ; !612 PLATES ; ~whoosh
+Grandma opens the door, takes one look at you, and takes one look at mom. || garden.0 ; gran,.25,stand,think ; mom,.6,shush,smirk ; me9,.82,stand,sleepy
+Is the child, she whispers, on schedule? Mom says: two weeks ahead. You assume they are talking about the dentist. || garden.0 ; gran,.35,shush,smirk ; mom,.65,shush,smirk ; +bubble,.5,.18,1,On schedule? ; ~sting
+They are not talking about the dentist. || garden.1 ; gran,.5,rub,smirk ; ^gran ; ~sting
+
+== The birthday party
+Age ten. Mom announces that this year, you are having a birthday party. You are thrilled. You should not be. || kitchen.0 ; mom,.35,cheer,happy ; me10,.7,cheer,happy ; !AGE 10 ; ~tada
+She invites sixty children. You know four of them. || livingroom.0 ; me10,.5,stand,shock ; kidA,.15,cheer,happy ; kidB,.85,cheer,happy ; ben,.68,wave,happy ; !60 GUESTS
+Sweetie, mom says, it would be so rude if you forgot anyone's name. So rude. Their parents would cry. || livingroom.1 ; mom,.6,point,sad ; ^mom ; ~sting
+You do not want to make any parents cry. So you greet every single child at the door, one by one. || hallway.0 ; me10,.3,wave,happy ; kidA,.65,walk,happy ; kidB,.85,walk,neutral ; ~pop
+Hello Olivia, allergic to nuts. Hello Marcus, afraid of clowns. Hello Theodore, goes by Teddy, unless his mother is here. || hallway.0 ; me10,.5,point,happy ; +bubble,.18,.2,1,Olivia: no nuts ; +bubble,.5,.14,1,Marcus: no clowns ; +bubble,.83,.2,1,Teddy! ; ~ding
+Then comes the present table. Sixty gifts. And mom accidentally knocks off every single name tag. || livingroom.0 ; mom,.35,shrug,shock ; +gift,.55,.86,1.2 ; +gift,.7,.84,1,#e5533d ; +gift,.82,.88,1.1,#3cae6b ; !OOPS ; ~boing
+It was not an accident. You can tell, because she is writing in the pink notebook while saying oops. || livingroom.1 ; mom,.5,write,smirk ; ^mom ; ~sting
+No problem. Teddy's present was blue with a torn corner. Olivia's smelled like her dad's car. || livingroom.0 ; me10,.3,point,neutral ; +gift,.55,.82,1.3 ; +gift,.76,.84,1.2,#e5533d ; ~pop
+By the end of the afternoon, sixty parents think you are the most polite child on earth. || garden.0 ; womanA,.2,cheer,happy ; manA,.45,hold,happy ; me10,.75,wave,happy ; !SO POLITE ; ~applause
+And one of them quietly asks mom what school for geniuses you attend. Mom says: the laundry room. || garden.1 ; coach,.35,think,think ; mom,.68,shush,smirk ; +bubble,.35,.16,1,Which school? ; ~ding
+
+== School
+Age eleven. You honestly believe that everybody remembers everything. || class.0 ; me11,.5,wave,happy ; kidA,.18,sit,neutral ; kidB,.82,sit,sleepy ; !AGE 11
+So when your classmate forgets his homework, you are genuinely worried for him. You ask if he hit his head. || class.0 ; me11,.35,reach,shock ; kidA,.68,shrug,neutral ; +bubble,.33,.18,1,Are you OK?!
+His name is Benny. Benny forgets his homework, his lunch, his shoes, and once, his own bicycle, while riding it. || class.1 ; ben,.5,shrug,happy ; +paper,.2,.5,1.4,? ; !BENNY ; ~boing
+You become best friends immediately. You remember things. Benny brings snacks. It is a perfect system. || class.0 ; me11,.35,cheer,happy ; ben,.65,hold,happy ; +food,.66,.62,1 ; ~ding
+Then comes the history test. Mr. Hopkins hands out the paper, and you start writing. || class.0 ; teach,.25,hold,neutral ; me11,.65,sit,neutral ; +paper,.3,.55,1,TEST
+Question one. You write the answer. Then the page number. Then the paragraph. Then the coffee stain on page fifty two. || class.1 ; me11,.5,write,think ; +paper,.78,.5,2,p.52 ; ~write
+Mr. Hopkins reads your test and turns a color that teachers are not supposed to turn. || class.0 ; teach,.4,hold,angry ; +paper,.8,.4,1.4,A+++ ; ~sting
+CHEATING! You copied the whole book! Where is it? Is it in your sleeve? Is it in your SOCK? || class.0 ; teach,.3,point,angry ; me11,.7,shrug,shock ; !CHEATER?! ; ~boing
+You would never put anything in a sock. You have too much respect for socks. || class.1 ; me11,.5,stand,neutral ; ^me11 ; +sock,.8,.4,1.6,#9aa0aa
+So he grabs a book you have never seen, opens a random page, shows it to you for three seconds, and slams it shut. || class.0 ; teach,.35,hold,angry ; me11,.72,stand,neutral ; +book,.36,.74,1.3,ATLAS ; !3 SECONDS ; ~slam
+You recite the page. Then you mention there is a spelling mistake in line eight. || class.0 ; me11,.5,point,proud ; +bubble,.2,.22,1,Line 8. Typo. ; ~ding
+Mr. Hopkins checks. There is a spelling mistake in line eight. He wrote the book. || class.0 ; teach,.5,cover,sad ; ^teach ; !HE WROTE IT ; ~trombone
+
+== The bike thief
+Age twelve. Benny's brand new bicycle disappears from outside the library. This time, he was not even riding it. || street.0 ; ben,.4,panic,shock ; me12,.72,stand,neutral ; !AGE 12 ; ~sting
+Benny cries. Benny calls the police. The police officer asks if anybody saw anything, and clearly expects nothing. || street.1 ; ben,.25,cover,sad ; coach,.65,write,sleepy
+You were walking past, eating a sandwich. You were not paying attention at all. || street.0 ; me12,.5,walk,sleepy ; +food,.58,.66,.8 ; ~pop
+White van. Dent on the left door. License plate KD seven two one nine. Driver was humming, slightly off key. || street.0 ; me12,.35,point,neutral ; +getaway,.75,.84,.8 ; +plate,.3,.22,1.2,KD-7219 ; ~ding
+The officer stops writing. He looks at you, then at his notebook, then back at you. || street.1 ; coach,.5,write,shock ; ^coach
+Is there anything else, he asks, slowly. Well, you say, you have parked next to a fire hydrant nine times this month. || street.0 ; me12,.3,shrug,happy ; coach,.72,cover,shock ; !9 TIMES ; ~trombone
+Twenty minutes later, Benny has his bike back. The thief is still very confused about how. || street.0 ; ben,.4,cheer,happy ; manA,.75,shrug,shock ; +getaway,.8,.86,.6 ; ~applause
+That night, mom hears the whole story. She goes very quiet, and turns to the pink notebook. || kitchen.0 ; mom,.5,write,smirk ; ^mom ; ~sting
+Field test, she writes. Passed. || secret.1 ; +page,.5,.5,1.5,Field test: PASSED. ; +star,.82,.25,1.4 ; ~write
+You see her from the stairs. You remember it, of course. You just have absolutely no idea what it means. || hallway.0 ; me12,.5,think,think ; +bubble,.75,.22,1,Field test? ; ~pop
+
+== Cards
+Age thirteen. Family game night. Mom brings out a deck of cards. Then another deck. Then a suitcase. || livingroom.0 ; mom,.3,carry,smirk ; me13,.72,sit,neutral ; +suitcase,.3,.74,1 ; !AGE 13
+Tonight we play Go Fish, she says, with fourteen decks. || livingroom.0 ; mom,.5,cheer,happy ; +cards,.5,.86,1.4,9 ; !14 DECKS ; ~whoosh
+Seven hundred and twenty eight cards. Your dad takes one look, fakes a phone call, and leaves the country. || livingroom.1 ; manA,.6,walk,shock ; +phone,.66,.72,.7 ; ~boing
+By midnight, you know where every single card is. Including the one the dog ate. || livingroom.0 ; me13,.35,point,neutral ; mom,.72,hold,shock ; +dog,.55,.86,1,card ; ~ding
+Mom looks at you for a long moment. Then she goes to the kitchen, closes the door, and does a little victory dance. || kitchen.0 ; mom,.5,dance,happy ; !SECRET DANCE ; ~tada
+You see it through the keyhole. You remember it forever. Unfortunately. || kitchen.1 ; me13,.5,cover,shock ; ^me13 ; ~trombone
+
+== The pizza
+Age fourteen. Benny's uncle owns a pizza place, and Friday night is a disaster. || pizza.0 ; manA,.3,panic,shock ; ben,.7,shrug,sad ; !AGE 14 ; ~sting
+The computer is broken, the waiter just quit, and there are forty two tables full of hungry people. || pizza.1 ; womanA,.22,point,angry ; manA,.5,panic,shock ; kidA,.8,cheer,angry ; !42 TABLES
+Benny points at you. My friend, he says, can do it. You say: do what? Benny has already tied an apron around you. || pizza.0 ; ben,.32,point,proud ; me14,.68,stand,shock,apron ; ~pop
+You walk through the room once. You do not have a notepad. You do not even have a pen. || pizza.0 ; me14,.5,walk,neutral,apron ; !NO NOTEPAD
+Table four, no olives. Table nine, extra cheese, but only on the left half, because of a breakup. || pizza.0 ; me14,.3,point,neutral,apron ; womanA,.72,sit,sad ; +food,.55,.72,1.2 ; +bubble,.72,.2,1,Left half only ; ~ding
+Table thirty one, a man named Gary who changed his order six times. You remember all six. You remind him of all six. || pizza.1 ; me14,.3,hold,proud,apron ; manA,.72,cover,shock ; !GARY x6 ; ~ding
+Two hundred and nineteen items. Zero mistakes. Gary applauds, then changes his order again. || pizza.0 ; me14,.5,cheer,happy,apron ; +food,.2,.75,1.2 ; +food,.8,.75,1.2 ; !219 / 219 ; ~applause
+Benny films the whole thing on his phone. Well, he films it on the third try. The first two are just his thumb. || pizza.1 ; ben,.45,phone,think ; +phone,.78,.45,1.6,thumb ; ~trombone
+
+== Viral
+The next morning, you wake up, check your phone, and the video has nine million views. || bedroom.0 ; me14,.5,phone,shock ; !9,000,000 VIEWS ; ~tada
+One comment says you are a robot. One says you are a government project. One says: can you remember where I left my car? || bedroom.1 ; me14,.25,phone,neutral ; +bubble,.7,.2,1,ROBOT!! ; +bubble,.75,.4,1,Gov project ; +bubble,.68,.6,1,Where is my car? ; ~pop
+It is in the parking lot on Fifth Street, you reply. It was in the background of your profile picture. || bedroom.0 ; me14,.4,phone,smirk ; +car,.78,.6,.7 ; ~ding
+A news van shows up outside. Mom watches from the window, and for the first time ever, she looks worried. || street.0 ; mom,.2,think,sad ; womanA,.55,hold,happy ; me14,.8,wave,shock ; +van,.55,.95,.9 ; !BREAKING NEWS
+
+== The talk show
+Two days later, you are invited onto a morning talk show. Mom says no. Then they mention a free blender. Mom says yes. || livingroom.0 ; mom,.5,phone,happy ; me14,.8,stand,shock ; +bubble,.2,.25,1,Free blender! ; ~cash
+The show is called Good Morning Everybody, and the host has very, very white teeth. || stage.0 ; host,.5,wave,happy ; !LIVE ON TV ; ~tada
+So, he says, you can remember anything. Let's test that. What did I say thirty seconds ago? || stage.1 ; host,.35,point,smug ; me14,.72,stand,neutral
+You repeat everything. Including the part he said off camera, about the producer's haircut. || stage.0 ; me14,.35,point,neutral ; host,.72,cover,shock ; !OFF CAMERA?! ; ~trombone
+The producer walks on stage, holding her hair, and the host asks if we can try a different game. || stage.0 ; womanA,.3,cross,angry ; host,.7,shrug,sad ; ~sting
+They bring out a wall of three hundred photos of dogs. You get ten seconds. || stage.1 ; me14,.2,think,think ; +screen,.62,.4,2,DOGS ; !300 DOGS ; ~whoosh
+Which dog was third from the left, fourth row? A beagle named Pickles, you say, who has one white sock. || stage.0 ; me14,.3,point,proud ; +dog,.65,.6,1.6 ; +sock,.82,.62,1.2,#ffffff ; !PICKLES ; ~ding
+The audience loses its mind. Somewhere, the real Pickles barks at a television. || stage.0 ; me14,.5,wave,happy ; +crowd,.5,.9,1 ; +dog,.82,.62,1 ; ~applause
+Then the host asks the question that ruins your week. Is there anyone in this country with a memory better than yours? || stage.1 ; host,.5,hold,smug ; ^host ; ~sting
+You shrug. I doubt it, you say. I mean, how hard can it be? || stage.0 ; me14,.5,shrug,smug ; !HOW HARD CAN IT BE? ; ~boom
+At home, mom puts her head in her hands. That, she whispers, was the wrong thing to say. || livingroom.0 ; mom,.45,cover,sad ; me14,.75,stand,neutral ; +machine,.14,.6,.7 ; ~trombone
+And somewhere across town, someone else was watching. And he is not happy about it. || mansion.0 ; vic,.5,sit,angry ; +screen,.82,.42,1,9M ; ~sting
+
+== Victor
+Meet Victor Sterling. Fifteen years old. Youngest memory champion in the country. Owns more trophies than forks. || mansion.0 ; vic,.5,cross,smug ; +trophy,.14,.62,1.1 ; +trophy,.86,.62,1.1 ; !VICTOR STERLING ; ~sting
+Victor has trained since he was a baby too. But Victor's parents paid for it. Private coach. Brain scanner. Special imported blueberries. || mansion.1 ; vic,.3,sit,neutral ; coach,.7,point,neutral ; +machine,.52,.6,1 ; !$2,000,000 ; ~cash
+Victor uses a technique called the memory palace. He imagines a giant golden mansion, and puts every fact in a different room. || mansion.0 ; vic,.3,think,closed ; +palace,.68,.45,1.5 ; ~shimmer
+You do not have a memory palace. You have a supermarket, a sock drawer and your mom's bad parking. || market.1 ; me14,.5,shrug,neutral ; +sock,.2,.35,1.8,#9aa0aa ; +cart,.8,.85,.9 ; ~pop
+The very next day, Victor steps out of a long black car, right in front of your school. || street.1 ; vic,.55,cross,smug ; +limo,.3,.9,1 ; kidA,.86,stand,shock ; ~sting
+So you're the pizza boy, he says. Cute trick. I hear your coach is your mother. || street.0 ; vic,.32,point,smug ; me14,.68,stand,neutral ; +bubble,.32,.18,1,Pizza boy.
+Coach? You laugh. My mom can't even find her keys. Victor does not laugh. Victor has never laughed. He forgot how. || street.0 ; me14,.32,shrug,happy ; vic,.68,cross,angry
+National Memory Championship. Saturday. Or everyone will know your little video was fake. || street.0 ; vic,.5,point,angry ; ^vic ; !SATURDAY ; ~sting
+You want to say no. You really do. But then he says one more thing. || street.0 ; me14,.3,think,sad ; vic,.7,cross,smug
+He says your socks probably don't even match. || street.1 ; vic,.5,shush,smug ; ^vic ; ~sting
+Oh. It is ON. || street.1 ; me14,.5,cross,angry ; ^me14 ; !IT IS ON ; ~boom
+
+== The binder
+That night, you cannot sleep, so you go looking for your lucky sock. It fell behind the washing machine. || laundry.0 ; me14,.4,reach,neutral ; +washer,.7,.82,1.2 ; !11:47 PM
+You push the washing machine, and the wall behind it moves. || laundry.1 ; me14,.3,push,shock ; +washer,.6,.82,1.2 ; ~boom
+There is a room. A secret room. With a desk, a lamp, and a giant sign that says: Operation Elephant. || secret.0 ; me14,.2,stand,shock ; !OPERATION ELEPHANT ; ~sting
+There are photos of you on the wall. Charts. Graphs. A sock in a glass case. || secret.1 ; +photo,.2,.35,1.3 ; +chart,.5,.34,1.4 ; +case,.8,.55,1.2 ; ~shimmer
+On the desk sits a pink binder, five thousand four hundred and seventy five pages long. One page for every day of your life. || secret.0 ; me14,.55,hold,shock ; +binder,.56,.84,1.6,ELEPHANT ; !5,475 DAYS
+Day one. Subject stared at middle cup for eleven minutes. Very promising. || secret.1 ; +page,.5,.5,1.5,DAY 1 — Stared at cup. 11 min. ; +star,.82,.25,1.4 ; ~write
+Day eleven hundred. Changed the bear's scarf to blue. Subject was furious. Excellent. || secret.1 ; +page,.5,.5,1.5,DAY 1100 — Blue scarf. FURIOUS. ; +star,.82,.25,1.4 ; ~write
+Day nineteen hundred. Told subject I am bad at laundry. He believed me. || secret.1 ; +page,.5,.5,1.5,DAY 1900 — He believed me. ; +star,.82,.25,1.4 ; ~write
+The list at home. The keys in the chicken. The fourteen decks of cards. All of it. Planned. || secret.0 ; me14,.5,panic,shock ; +list,.14,.4,1,40 ; +keys,.84,.3,2 ; +cards,.82,.82,1,7 ; ~sting
+The light clicks on. Your mother is standing in the doorway, in a bathrobe, holding a sandwich. || secret.0 ; mom,.7,hold,shock ; me14,.28,stand,angry ; +food,.72,.66,.9 ; ~click
+THE SOCKS HAD LEVELS? you scream. Mom takes a slow bite of her sandwich. || secret.0 ; me14,.3,point,angry ; mom,.72,hold,neutral ; !THE SOCKS HAD LEVELS?! ; ~boom
+Sweetie, she says, the socks had seventeen levels. || secret.1 ; mom,.5,hold,smirk ; ^mom ; !17 LEVELS ; ~sting
+
+== Why
+You ask her why. Why would anyone do this to a human child? || secret.0 ; me14,.35,shrug,sad ; mom,.7,sit,sad
+Mom sighs, and opens a very old photo album. In the first picture, there is a young grandma, on a stage, holding an enormous trophy. || secret.1 ; +page,.5,.45,1.6,. ; +gran_photo,.5,.45,1 ; !40 YEARS AGO ; ~shimmer
+Your grandmother was the greatest memory champion who ever lived. They called her The Vault. || stage.0 ; gran,.5,cheer,proud ; +trophy,.8,.7,1.3 ; !THE VAULT ; ~applause
+And her mother before that. And her mother before that. Every single person in this family was born with a perfect memory. || garden.1 ; gran,.25,cross,proud ; womanA,.5,cross,proud ; coach,.75,cross,proud ; !GENERATIONS
+Except one. || kitchen.1 ; mom,.5,shrug,sad ; ^mom ; ~trombone
+Mom could not remember anything. Her own birthday. Her own address. Once, at her wedding, your dad's name. || garden.0 ; mom,.35,shrug,shock ; manA,.68,stand,sad ; +bubble,.33,.18,1,Do you, um... ; ~boing
+Wait, you say. So the keys... Oh no, honey, says mom. About half of those were real. || secret.0 ; mom,.6,shrug,happy ; me14,.28,stand,shock ; +keys,.82,.35,2 ; !HALF WERE REAL ; ~trombone
+I couldn't have the gift, she says quietly. But I could make sure nobody ever told you that you didn't have it. || secret.1 ; mom,.6,cradle,happy ; me5,.6,held,happy ; ^mom ; ~soft
+You are still angry. You are going to stay angry for at least... You check. Nine more seconds. || secret.0 ; me14,.35,cross,angry ; mom,.7,stand,sad
+Then you hug her. She has been doing homework for fifteen years so that you would never have to feel what she felt. || secret.0 ; me14,.45,hug,closed ; mom,.56,hug,closed ; +heart,.5,.2,1.2 ; ~soft
+So what about Saturday, you ask. Mom cracks her knuckles. We have four days, she says. Get the socks. || laundry.0 ; mom,.55,rub,smirk ; me14,.25,cheer,proud ; +socks,.6,.92,1.2,40 ; !GET THE SOCKS ; ~boom
+
+== Final training
+Monday. Mom makes you memorize every name in the town while juggling onions. || street.0 ; me14,.4,cheer,neutral ; mom,.78,point,angry ; +onion,.3,.3,1 ; +onion,.4,.18,1 ; +onion,.52,.3,1 ; !MONDAY ; ~whoosh
+Tuesday. Three thousand random numbers, shouted by grandma, through a megaphone. || garden.0 ; gran,.3,hold,angry ; me14,.72,cover,shock ; +megaphone,.38,.58,1 ; !TUESDAY ; ~boom
+Wednesday. You learn the order of nine shuffled decks, while Benny throws bread at you to distract you. || kitchen.0 ; me14,.3,think,closed ; ben,.75,cheer,happy ; +food,.55,.35,.9 ; +cards,.3,.88,1,7 ; !WEDNESDAY
+Thursday. Nothing. Mom says a brain needs rest. Then she quizzes you on what you did while resting. || livingroom.0 ; me14,.35,lie,sleepy ; mom,.75,hold,smirk ; !THURSDAY ; ~snore
+Friday night, you are ready. Mom gives you one last piece of advice. || bedroom.0 ; mom,.6,point,happy ; me14,.32,sit,neutral ; !FRIDAY
+If you get scared up there, don't go looking for a golden palace. Just go to the supermarket. || bedroom.0 ; mom,.5,shush,happy ; ^mom ; ~soft
+
+== The championship
+Saturday. The National Memory Championship. Three hundred people, ten cameras, and one very large trophy. || stage.0 ; host,.5,cheer,happy ; +trophy,.82,.7,1.5 ; +crowd,.5,.9,1 ; !THE CHAMPIONSHIP ; ~applause
+Fifty thousand dollars for the winner. The loser gets a voucher for a sandwich. || stage.1 ; host,.3,point,happy ; +money,.7,.45,1.5 ; !$50,000 ; ~cash
+You walk out in your green hoodie. Victor walks out in a golden blazer, with his own music and a smoke machine. || stage.0 ; me14,.3,walk,neutral ; vic,.7,cheer,smug ; +smoke,.75,.9,1.2 ; ~tada
+While you wait, you look around, out of habit. Who is sitting where. Where the doors are. How many steps to each one. || stage.1 ; me14,.5,think,think ; +crowd,.5,.9,1 ; +bubble,.2,.25,1,Seat 14: red hat ; +bubble,.8,.25,1,Exit: 31 steps ; ~pop
+Round one. Names and faces. Two hundred strangers flash on a screen, two seconds each. || stage.0 ; host,.2,point,happy ; +screen,.6,.38,1.6,NAMES ; !ROUND 1 ; ~ding
+Victor closes his eyes and runs from room to room in his golden mansion, dropping off strangers. || stage.1 ; vic,.35,think,closed ; +palace,.72,.4,1.4 ; ~whoosh
+You just imagine each one buying groceries. Susan is in dairy. Kevin is squeezing the avocados. Mohammed has a coupon. || market.0 ; womanA,.2,hold,happy ; manA,.5,hold,think ; coach,.8,hold,happy ; !SUSAN · KEVIN · MOHAMMED
+Victor scores one hundred and eighty seven. A new record. It lasts for ninety seconds. You score two hundred. || stage.0 ; me14,.3,stand,neutral ; vic,.7,panic,shock ; +score,.3,.25,1,200 ; +score,.7,.25,1,187 ; ~ding
+Round two. Numbers. One thousand digits. You match them up like socks. Seven goes with seven. Nine has a hole in the heel. || stage.0 ; me14,.4,hold,closed ; +sock,.6,.35,1.8,#9aa0aa ; +sock,.72,.35,1.8,#9aa0aa ; !ROUND 2 ; ~shimmer
+You get nine hundred and ninety eight. Victor gets nine hundred and ninety nine, and does a dance that should be illegal. || stage.1 ; vic,.6,dance,happy ; me14,.25,stand,sad ; +score,.25,.25,1,998 ; +score,.8,.25,1,999 ; ~trombone
+One round each. It all comes down to the final. Cards. Ten decks. || stage.0 ; me14,.3,cross,angry ; vic,.7,cross,angry ; +cards,.5,.7,1.6,9 ; !1 — 1 ; ~boom
+The host shuffles. The crowd holds its breath. You look at the first card, and then... || stage.1 ; host,.5,hold,happy ; +cards,.5,.62,1,5 ; ~slide
+
+== Blackout
+BANG. Every light in the building goes out. || stage.0 ; dark ; !BANG ; ~boom
+A transformer has exploded outside. The emergency lights fail. And then somebody smells smoke. || stage.1 ; dark ; womanA,.3,panic,shock ; manA,.65,panic,shock ; +smoke,.5,.9,1.5 ; ~alarm
+Three hundred people, in the pitch black, all stand up at the same time and start running in three hundred different directions. || stage.0 ; dark ; kidA,.2,run,shock ; womanA,.45,run,shock ; manA,.7,run,shock ; coach,.88,run,shock ; ~alarm
+Victor's coach screams. Victor screams. The host screams, very professionally, into a microphone that no longer works. || stage.1 ; dark ; coach,.2,panic,shock ; vic,.5,panic,shock ; host,.8,panic,shock ; ~alarm
+And you? You are six years old again, standing in a dark hallway, with a blindfold on. || hallway.0 ; dark ; me6,.5,reach,neutral,blind ; ~soft
+You don't need to see. You already counted. Thirty one steps to the east door. || stage.0 ; dark ; me14,.5,point,proud ; !31 STEPS ; ~ding
+EVERYBODY STOP! you shout. Hold the shoulder of the person in front of you, and do exactly what I say. || stage.1 ; dark ; me14,.5,cheer,angry ; ^me14 ; ~boom
+Red hat, seat fourteen, turn left. Lady with the yellow scarf, two steps down. Gary, stop trying to go back for your pizza. || stage.0 ; dark ; me14,.22,point,neutral ; womanA,.5,walk,neutral ; manA,.75,walk,sad ; +food,.86,.6,.8 ; ~pop
+Yes. Gary is here. Gary is everywhere. || stage.1 ; dark ; manA,.5,shrug,happy ; ^manA ; !GARY ; ~trombone
+In four minutes, the whole building is outside, coughing, safe, and very confused. || street.0 ; me14,.45,stand,neutral ; womanA,.15,cheer,happy ; manA,.72,cheer,happy ; kidA,.9,cheer,happy ; ~applause
+You count the heads. Two hundred and ninety nine. || street.1 ; me14,.5,point,think ; !299 ; ~sting
+You count again. Still two hundred and ninety nine. You have never counted wrong in your life. || street.1 ; me14,.5,think,shock ; ^me14 ; ~sting
+Seat two. Golden blazer. Victor is still inside. || street.0 ; me14,.3,stand,shock ; coach,.7,panic,shock ; !VICTOR ; ~boom
+The last thing you heard him say was that he needed to go and find his lucky blueberries. Dressing room. Second floor. || hallway.0 ; vic,.5,walk,neutral ; !REWIND ; +bubble,.75,.22,1,My blueberries! ; ~rewind
+You pull your hoodie over your nose, and you go back in. || street.0 ; me14,.5,run,angry ; ~whoosh
+Sixteen steps. Turn right. Twenty two stairs. You find him curled up under a table, hugging a box of fruit. || hallway.1 ; dark ; me14,.3,reach,neutral ; vic,.7,lie,shock ; +box,.8,.78,1 ; ~soft
+I can't get out, he whimpers. My memory palace doesn't have a fire exit! || hallway.0 ; dark ; vic,.5,cover,sad ; ^vic ; !NO FIRE EXIT
+Good thing this is a real building, you say. Grab my hood. || hallway.1 ; dark ; me14,.55,walk,proud ; vic,.3,reach,sad ; ~ding
+And you walk your worst enemy, step by step, out into the daylight. || street.0 ; me14,.55,walk,happy ; vic,.32,walk,sad ; +box,.2,.82,.8 ; +crowd,.5,.9,.8 ; ~applause
+
+== Aftermath
+The crowd goes absolutely wild. Mom runs over, and for the first time in her life, she remembers something without trying. || street.0 ; mom,.45,hug,happy ; me14,.56,hug,happy ; +heart,.5,.2,1.2 ; ~soft
+Your whole name. All three parts. She screams it at full volume, in front of everyone. It is very embarrassing. || street.1 ; mom,.35,cheer,happy ; me14,.68,cover,shock ; !YOUR FULL NAME ; ~boing
+Victor shuffles over, covered in soot. He says the championship should be yours. || street.0 ; vic,.35,hold,sad ; me14,.7,stand,neutral ; +trophy,.36,.84,1.1
+Then he asks, very quietly, if your mom is taking new students. || street.0 ; vic,.5,think,sad ; ^vic ; +bubble,.8,.22,1,Socks...? ; ~pop
+Mom looks him up and down. We start with the grey ones, she says. || street.1 ; mom,.5,cross,smirk ; ^mom ; ~sting
+
+== Next morning
+The next morning, everything is back to normal. You are eating cereal. The trophy is holding spoons. || kitchen.0 ; me14,.35,sit,happy ; vic,.78,hold,sad ; +trophy,.56,.66,1 ; +sock,.78,.6,1.6,#9aa0aa ; !THE NEXT MORNING
+Mom walks in, patting her pockets. Honey, she says, I forgot my list. || kitchen.1 ; mom,.4,shrug,sad ; me14,.72,stand,neutral
+Milk, eggs, bread, two lemons, and toothpaste, the mint one, you say, without looking up. || kitchen.0 ; me14,.45,point,closed ; +list,.75,.4,1.2,5 ; ~ding
+Wonderful, says mom. And number six? || kitchen.0 ; mom,.5,think,smirk ; ^mom ; ~sting
+You freeze. There was no number six. You saw the list. There. Was. No. Number. Six. || kitchen.1 ; me14,.5,panic,shock ; ^me14 ; !NUMBER 6?! ; ~boom
+Grandma strolls in, stirring her coffee. Of course there's a number six, she says. I wrote it in while you were both asleep. || kitchen.0 ; gran,.3,hold,smirk ; me14,.65,stand,shock ; mom,.85,stand,shock
+Mom stares. You wrote on my list? Grandma smiles. Sweetheart, who do you think has been moving your keys for thirty years? || kitchen.0 ; gran,.35,shush,smirk ; mom,.7,shrug,shock ; +keys,.18,.5,1.4 ; ~sting
+From her cardigan, she pulls a binder. It is much older than yours, and much, much thicker. || kitchen.1 ; gran,.5,hold,proud ; +binder,.5,.84,1.8,MOM ; !OPERATION GOLDFISH ; ~boom
+Day fourteen thousand, six hundred, says grandma, clicking her pen. Subject is finally ready for level two. || kitchen.0 ; gran,.5,write,smirk ; ^gran ; !LEVEL 2 ; ~sting
+Your mother slowly turns to look at you. You slowly hand her a sock. || kitchen.0 ; mom,.3,stand,shock ; me14,.7,reach,happy ; +sock,.54,.55,2,#9aa0aa ; ~tada
+If you would like to know what happens in level two, subscribe. Grandma is counting. And she never forgets. || garden.0 ; gran,.3,point,smirk ; me14,.55,wave,happy ; mom,.78,cover,shock ; !SUBSCRIBE ; ~applause
