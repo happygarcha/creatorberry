@@ -1,0 +1,166 @@
+{
+ "premise": "What if your mom had secretly trained your memory for 15 years so you could never forget anything?",
+ "language": "en",
+ "motifs": [
+  "red egg timer",
+  "Look. Close. Tell me.",
+  "two pen clicks",
+  "green notebook",
+  "yellow raincoat and blue bench"
+ ],
+ "scenes": [
+  {
+   "scene_id": 1,
+   "timestamp": "0:00.0",
+   "vo": "Tuesday. Seven A.M. What if your mom had secretly trained your memory for fifteen years, so you could never forget anything?",
+   "visual_prompt": "KITCHEN morning. MOM sits across the table from ADULT daughter, a ticking red egg timer between them, two teacups, green notebook. Daughter has eyes closed.",
+   "camera": "slow push in",
+   "sfx": "egg timer ticking",
+   "duration_sec": 12.33
+  },
+  {
+   "scene_id": 2,
+   "timestamp": "0:12.3",
+   "vo": "Mom clicks her pen twice. Look. Close. Tell me. You tell her all forty-one things on the table, including the crumb.",
+   "visual_prompt": "Extreme close-up of MOM's hand clicking a pen over the green notebook, one tiny crumb in sharp focus on the wooden table.",
+   "camera": "macro pull back",
+   "sfx": "two pen clicks",
+   "duration_sec": 10.23
+  },
+  {
+   "scene_id": 3,
+   "timestamp": "0:22.6",
+   "vo": "At school they call you Goldfish, because you stare into space. Marcus Vale wins every quiz. You are busy counting ceiling tiles.",
+   "visual_prompt": "CLASSROOM: CHILD daughter age 10 gazing up at ceiling tiles, while a smug neat boy MARCUS age 10 raises a gold-star certificate, classmates clapping.",
+   "camera": "slow pan",
+   "sfx": "classroom giggles",
+   "duration_sec": 10.57
+  },
+  {
+   "scene_id": 4,
+   "timestamp": "0:33.1",
+   "vo": "Age six. It is a game. She empties her handbag, covers it with a tea towel, and you win a biscuit.",
+   "visual_prompt": "KITCHEN: CHILD daughter age 6 and younger MOM, a tea towel half covering keys, coins, lipstick, buttons; biscuit as prize; both laughing.",
+   "camera": "overhead",
+   "sfx": "ding, giggle",
+   "duration_sec": 8.07
+  },
+  {
+   "scene_id": 5,
+   "timestamp": "0:41.2",
+   "vo": "Age nine. License plates on the walk home. Age thirteen. The whole bus timetable, backwards, in the rain.",
+   "visual_prompt": "RAINY STREET: MOM and daughter age 13 in matching yellow raincoats at a bus stop with a blue bench, daughter reciting with eyes shut.",
+   "camera": "tracking sideways",
+   "sfx": "rain, bus brakes",
+   "duration_sec": 11.47
+  },
+  {
+   "scene_id": 6,
+   "timestamp": "0:52.7",
+   "vo": "Age twenty-one, you remember everything. Every birthday. Every PIN. Every weird thing your boyfriend said in his sleep.",
+   "visual_prompt": "CAFE: ADULT daughter calmly reciting while a nervous young boyfriend with curly hair stares in horror, coffee cup frozen halfway.",
+   "camera": "push in on his face",
+   "sfx": "record scratch",
+   "duration_sec": 9.97
+  },
+  {
+   "scene_id": 7,
+   "timestamp": "1:02.6",
+   "vo": "Then someone films you reciting a stranger's grocery receipt. Nine million views. The top comment says, witch.",
+   "visual_prompt": "CORNER SHOP with blue door: ADULT daughter eyes closed holding nothing, shopkeeper holding a very long receipt, people filming on phones.",
+   "camera": "handheld",
+   "sfx": "phone notification pings",
+   "duration_sec": 10.4
+  },
+  {
+   "scene_id": 8,
+   "timestamp": "1:13.0",
+   "vo": "So you enter the National Memory Final. Marcus is there, in a blazer. Mom sits in row C, in her yellow raincoat.",
+   "visual_prompt": "Big theatre STAGE: ADULT daughter and ADULT MARCUS in navy blazer at podiums; in the audience third row MOM in bright yellow raincoat.",
+   "camera": "wide establishing",
+   "sfx": "crowd hush",
+   "duration_sec": 10.17
+  },
+  {
+   "scene_id": 9,
+   "timestamp": "1:23.2",
+   "vo": "The night before round two, you find the green notebook. You always thought it was your scores.",
+   "visual_prompt": "Dim BEDROOM of mom at night: ADULT daughter holding the open green notebook under a lamp, raincoat hanging on door.",
+   "camera": "slow push in",
+   "sfx": "page turning, silence",
+   "duration_sec": 6.6
+  },
+  {
+   "scene_id": 10,
+   "timestamp": "1:29.8",
+   "vo": "It isn't. Page one, fifteen years ago. Forgot the kettle. Page sixty. Forgot the way home. Page two hundred. Forgot her name, for one minute.",
+   "visual_prompt": "Close-up of old notebook pages with many tally marks and small crossed sketches of a kettle and a house, a teardrop stain; no readable words.",
+   "camera": "slow tilt down",
+   "sfx": "distant kettle whistle",
+   "duration_sec": 13.83
+  },
+  {
+   "scene_id": 11,
+   "timestamp": "1:43.6",
+   "vo": "You say it in the kitchen. You didn't train me. You made a backup. She cannot think of an answer. You will remember her face forever.",
+   "visual_prompt": "KITCHEN at night: ADULT daughter standing, hurt and angry, notebook on table; MOM seated, looking small and lost.",
+   "camera": "static, two shot",
+   "sfx": "clock ticking stops",
+   "duration_sec": 11.03
+  },
+  {
+   "scene_id": 12,
+   "timestamp": "1:54.7",
+   "vo": "Final round. One deck of cards between you and fifty thousand dollars. You look up. Row C is empty.",
+   "visual_prompt": "STAGE under spotlight: ADULT daughter at podium with playing cards, looking out in alarm at one single empty red seat in row C.",
+   "camera": "dolly zoom on empty seat",
+   "sfx": "heartbeat",
+   "duration_sec": 8.1
+  },
+  {
+   "scene_id": 13,
+   "timestamp": "2:02.8",
+   "vo": "Fifty-one cards. You know the last one. Queen of hearts. You don't say it. You run.",
+   "visual_prompt": "ADULT daughter sprinting up theatre aisle, playing cards fluttering behind, MARCUS at podium watching astonished.",
+   "camera": "low angle tracking",
+   "sfx": "chair crash, running feet",
+   "duration_sec": 7.2
+  },
+  {
+   "scene_id": 14,
+   "timestamp": "2:10.0",
+   "vo": "Where would she go? She told you once, when you were seven. The bench where your dad asked her to stay. Marcus has a car. Sort of.",
+   "visual_prompt": "RAINY dusk: ADULT MARCUS in blazer driving a tiny battered old car with one odd-colored door, ADULT daughter leaning forward pointing.",
+   "camera": "side on, motion",
+   "sfx": "engine coughing",
+   "duration_sec": 10.0
+  },
+  {
+   "scene_id": 15,
+   "timestamp": "2:20.0",
+   "vo": "She is on the blue bench. She looks at you politely. Are you waiting for someone too? You remember everything you could say to correct her. You sit down.",
+   "visual_prompt": "BLUE BENCH bus stop in rain: MOM in yellow raincoat looking politely at soaked ADULT daughter who sits down gently beside her.",
+   "camera": "slow push in",
+   "sfx": "rain softens, silence",
+   "duration_sec": 9.23
+  },
+  {
+   "scene_id": 16,
+   "timestamp": "2:29.2",
+   "vo": "That night, you read the last page. Dated yesterday. If she stays on the stage, I only taught her to remember. If she comes for me, I taught her the rest.",
+   "visual_prompt": "Close-up: ADULT daughter's hands holding the last page of the green notebook by warm lamplight, a small drawing of a blue bench on it, no readable words.",
+   "camera": "very slow push in",
+   "sfx": "single piano note",
+   "duration_sec": 11.37
+  },
+  {
+   "scene_id": 17,
+   "timestamp": "2:40.6",
+   "vo": "Tuesday. Seven A.M. You wind the egg timer and click the pen twice. Look. Close. Tell me. Mom thinks very hard. My daughter, she says. She came back.",
+   "visual_prompt": "KITCHEN morning, same as opening but roles swapped: ADULT daughter now holds pen and notebook, MOM has eyes closed, smiling; egg timer, two teacups.",
+   "camera": "slow pull out",
+   "sfx": "egg timer ding",
+   "duration_sec": 16.87
+  }
+ ]
+}
