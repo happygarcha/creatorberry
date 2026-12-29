@@ -1,6 +1,6 @@
 # What if your mom had secretly trained your memory for 15 years?
 
-`memory-long.mp4`: 1920x1080, 21:53, English, second person. `thumbnail.jpg` is the cover, `memory-long.srt` the subtitles, `story.txt` the script and shot list.
+`memory-long.mp4`: 1920x1080, 21:59, English, second person. `thumbnail.jpg` is the cover, `memory-long.srt` the subtitles, `story.txt` the script and shot list.
 
 ## Title options
 1. What If Your MOM Had Been Secretly Training Your MEMORY for 15 YEARS?
