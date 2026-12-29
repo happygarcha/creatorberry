@@ -259,6 +259,7 @@ window.renderShot = (shot, t, dur, n) => {
   S.props.filter(pr => !BACK.has(pr.name)).forEach(prop);
   if (S.dark) { const G = g.createRadialGradient(W / 2, H * .55, 200, W / 2, H * .55, 1150); G.addColorStop(0, 'rgba(5,3,25,0)'); G.addColorStop(1, 'rgba(5,3,25,.78)'); g.fillStyle = G; g.fillRect(0, 0, W, H); }
   g.restore();
+  g.save(); g.globalAlpha = .9; brand(W - 150, H - 46, 40); g.restore();
   if (S.label) {
     const k = pop((t - .25) * 2.6);
     if (k > 0) { let size = 112; g.font = `900 ${size}px "Inter Display", Inter`; const w = g.measureText(S.label).width; if (w > 1500) size *= 1500 / w;
@@ -307,6 +308,7 @@ window.thumb2 = () => {
   big('DAY 1', 440, 150, 215, '#fff', -.05);
   big('15 YEARS', 1470, 120, 175, '#ffe23d', .035);
   big('LATER', 1500, 300, 175, '#ffe23d', .035);
+  brand(1590, 1015, 74);
   return cv.toDataURL('image/jpeg', .93);
 };
 
@@ -315,10 +317,11 @@ function endCard(t) {
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.fillStyle = '#3b2bd6'; g.fillRect(0, 0, W, H); g.fillStyle = '#4a37e4';
   for (let i = 0; i < 18; i++) { const q = i * TAU / 18 + t * .05; g.beginPath(); g.moveTo(960, 540); g.arc(960, 540, 1800, q, q + TAU / 36); g.fill(); }
-  tx('THANKS FOR WATCHING!', 960, 120, 118, '#ffe23d', INK, 30);
+  brand(960, 108, 120);
+  tx('THANKS FOR WATCHING!', 960, 232, 66, '#fff', INK, 17);
   const button = (i, x, w, col, label, icon) => {
     const k = pop((t - .3 - i * .45) * 2.6); if (k <= 0) return;
-    g.save(); g.translate(x, 340); g.scale(k * (1 + .035 * Math.sin(t * 4 - i)), k * (1 + .035 * Math.sin(t * 4 - i)));
+    g.save(); g.translate(x, 380); g.scale(k * (1 + .035 * Math.sin(t * 4 - i)), k * (1 + .035 * Math.sin(t * 4 - i)));
     rr(-w / 2, -85, w, 170, 85, col, 12); g.save(); g.translate(-w / 2 + 92, 0); icon(); g.restore();
     tx(label, 58, 4, 70, '#fff', INK, 14); g.restore();
   };
@@ -326,9 +329,33 @@ function endCard(t) {
   button(1, 862, 470, '#22b573', 'SHARE', () => { poly([[-44, 46], [-30, -6], [6, -16], [6, -46], [52, -2], [6, 42], [6, 12], [-22, 18]], '#fff'); });
   button(2, 1490, 690, '#ff2d3d', 'SUBSCRIBE', () => { g.save(); g.rotate(Math.sin(t * 9) * .16); poly([[-42, 24], [-30, 6], [-26, -26], [0, -46], [26, -26], [30, 6], [42, 24]], '#fff'); rr(-11, 28, 22, 18, 9, '#fff', 7); g.restore(); });
   const k = pop((t - 1.7) * 2.6);
-  if (k > 0) { g.save(); g.translate(960, 520); g.scale(k, k); tx('Would YOU want this memory? Comment!', 0, 0, 68, '#fff', INK, 17); g.restore(); }
-  character('mom', 'shush', 'smirk', 440, 1330, 1.05, t, 1);
-  character('me14', 'wave', 'happy', 960, 1330, 1.12, t, 4);
-  character('gran', 'point', 'smirk', 1480, 1330, 1.05, t, 2);
+  if (k > 0) { g.save(); g.translate(960, 545); g.scale(k, k); tx('Would YOU want this memory? Comment!', 0, 0, 68, '#fff', INK, 17); g.restore(); }
+  character('mom', 'shush', 'smirk', 440, 1350, 1.05, t, 1);
+  character('me14', 'wave', 'happy', 960, 1350, 1.12, t, 4);
+  character('gran', 'point', 'smirk', 1480, 1350, 1.05, t, 2);
   return cv.toDataURL('image/jpeg', .9);
 }
+
+// channel brand: an original "Z lightning" badge and the Zapzaper wordmark
+function zapLogo(x, y, r) {
+  g.save(); g.translate(x, y); g.scale(r / 100, r / 100);
+  g.beginPath(); g.arc(0, 0, 100, 0, TAU); paint('#ffe23d', 9);
+  g.beginPath(); g.arc(0, 0, 78, 0, TAU); paint('#3b2bd6', 7);
+  poly([[-38, -50], [44, -50], [6, -8], [38, -8], [-30, 62], [-10, 10], [-42, 10], [-2, -28], [-38, -28]], '#ffe23d');
+  g.restore();
+}
+function brand(cx, cy, size) {
+  g.font = `900 ${size}px "Inter Display", Inter`;
+  const a = g.measureText('Zap').width, b = g.measureText('zaper').width, r = size * .62, gap = size * .28;
+  const x = cx - (2 * r + gap + a + b) / 2;
+  zapLogo(x + r, cy, r);
+  tx('Zap', x + 2 * r + gap + a / 2, cy, size, '#ffe23d', INK, size * .24);
+  tx('zaper', x + 2 * r + gap + a + b / 2, cy, size, '#fff', INK, size * .24);
+}
+// 800x800 channel profile picture
+window.logo = () => {
+  const c = document.createElement('canvas'); c.width = c.height = 800;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#3b2bd6'; g.fillRect(0, 0, 800, 800); zapLogo(400, 400, 370);
+  c.getContext('2d').drawImage(cv, 0, 0, 800, 800, 0, 0, 800, 800);
+  return c.toDataURL('image/png');
+};
