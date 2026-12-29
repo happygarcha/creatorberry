@@ -62,7 +62,7 @@ def part(args):
     port = serve(None)
     with sync_playwright() as p:
         b, page, errors = open_page(p, port)
-        ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "30", "-tune", "animation",
+        ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "31", "-tune", "animation",
                                "-threads", "1", "-pix_fmt", "yuv420p", str(R / f"work/part{k}.mp4")], stdin=subprocess.PIPE)
         for n in range(lo, hi):
             for f in range(shots[n]["frames"]):
@@ -174,7 +174,7 @@ if __name__ == "__main__":
             pool.map(part, [(k, cuts[k], cuts[k + 1], shots) for k in range(WORKERS)])
         (R / "work/parts.txt").write_text("".join(f"file 'part{k}.mp4'\n" for k in range(WORKERS)))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", R / "work/parts.txt", "-i", R / "work/mix.wav", "-c:v", "copy",
-                        "-af", "loudnorm=I=-15:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-shortest", R / "memory-long.mp4"], check=True)
+                        "-af", "loudnorm=I=-15:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", "-shortest", R / "memory-long.mp4"], check=True)
         (R / "memory-long.srt").write_text("".join(f"{i + 1}\n{stamp(s['start'] + .08)} --> {stamp(s['start'] + s['dur'])}\n{s['text']}\n\n" for i, s in enumerate(shots)))
         chapters = {}
         for s in shots:
