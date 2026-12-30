@@ -75,7 +75,7 @@ def part(args):
         assert ff.wait() == 0
 
 # ---------- audio ----------
-def audio(shots, total):
+def audio(shots, total, path=None):
     N = int(total * SR)
     voice, music, fx = np.zeros(N, np.float32), np.zeros(N, np.float32), np.zeros(N, np.float32)
     rng = np.random.default_rng(3)
@@ -113,7 +113,7 @@ def audio(shots, total):
     for s in shots:
         a, sr = sf.read(s["wav"], dtype="float32")
         assert sr == SR
-        add(voice, s["start"] + .08, a)
+        add(voice, s.get("vstart", s["start"]) + .08, a)
         for part_ in s["shot"].split(";"):
             part_ = part_.strip()
             if part_.startswith("~"):
@@ -145,7 +145,7 @@ def audio(shots, total):
     duck = np.convolve((np.abs(voice) > .02).astype(np.float32), np.ones(2400, np.float32) / 2400, "same")
     music *= .18 - .11 * np.clip(duck * 3, 0, 1)
     music[-SR * 4:] *= np.linspace(1, 0, SR * 4)
-    sf.write(R / "work/mix.wav", np.clip(voice + music + fx, -1, 1), SR)
+    sf.write(path or R / "work/mix.wav", np.clip(voice + music + fx, -1, 1), SR)
 
 def stamp(t, sep=","):
     return f"{int(t // 3600):02d}:{int(t // 60 % 60):02d}:{int(t % 60):02d}{sep}{int(t * 1000 % 1000):03d}"
