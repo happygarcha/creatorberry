@@ -284,11 +284,18 @@ window.thumb = () => {
 };
 
 // high-contrast thumbnail: big faces, one giant object, two short labels
-window.thumb2 = () => {
+window.thumb2 = (day = 'DAY 1', top = '15 YEARS', bottom = 'LATER') => {
   g.setTransform(1, 0, 0, 1, 0, 0);
   const clip = (pts, draw) => { g.save(); g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.closePath(); g.clip(); draw(); g.restore(); };
   const rays = (cx, cy, a, b) => { g.fillStyle = a; g.fillRect(0, 0, W, H); g.fillStyle = b; for (let i = 0; i < 18; i++) { const q = i * TAU / 18; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, 1800, q, q + TAU / 36); g.fill(); } };
-  const big = (s, x, y, size, c, rot) => { g.save(); g.translate(x, y); g.rotate(rot); tx(s, 0, 0, size, c, INK, size * .3); g.restore(); };
+  const big = (s, x, y, size, c, rot) => {
+    // any script, shrunk to stay inside its half
+    const font = px => `900 ${px}px "Inter Display", "Noto Sans Devanagari", "Noto Sans Thai", "Noto Kufi Arabic", "Noto Sans Arabic", "Noto Sans CJK KR", Inter`;
+    g.save(); g.translate(x, y); g.rotate(rot); g.font = font(size);
+    const w = g.measureText(s).width; if (w > 830) size *= 830 / w;
+    g.font = font(size); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    g.lineWidth = size * .3; g.strokeStyle = INK; g.strokeText(s, 0, 0); g.fillStyle = c; g.fillText(s, 0, 0); g.restore();
+  };
   const drop = (x, y, s, r) => { g.save(); g.translate(x, y); g.rotate(r); g.beginPath(); g.moveTo(0, -48 * s); g.bezierCurveTo(34 * s, -4 * s, 30 * s, 30 * s, 0, 30 * s); g.bezierCurveTo(-30 * s, 30 * s, -34 * s, -4 * s, 0, -48 * s); paint('#7fd4ff', 7); g.restore(); };
   const sock = (x, y, s, r, c) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); sockShape(c); g.restore(); };
   clip([[0, 0], [1000, 0], [900, H], [0, H]], () => {
@@ -306,9 +313,9 @@ window.thumb2 = () => {
     g.save(); g.translate(1060, 880); g.scale(1.55, 1.55); PROPS.trophy(0); g.restore();
   });
   line([[1000, -20], [900, H + 20]], INK, 46); line([[1000, -20], [900, H + 20]], '#fff', 22);
-  big('DAY 1', 440, 150, 215, '#fff', -.05);
-  big('15 YEARS', 1470, 120, 175, '#ffe23d', .035);
-  big('LATER', 1500, 300, 175, '#ffe23d', .035);
+  big(day, 450, 150, 215, '#fff', -.05);
+  big(top, 1470, 120, 175, '#ffe23d', .035);
+  big(bottom, 1500, 300, 175, '#ffe23d', .035);
   brand(1590, 1015, 74);
   return cv.toDataURL('image/jpeg', .93);
 };

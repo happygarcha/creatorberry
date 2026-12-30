@@ -1,9 +1,8 @@
 ZAPZAPER - DUBBED LANGUAGE TRACKS
-One folder per language: audio-XX.m4a, subtitles-XX.srt, title-description.txt
+One folder per language: audio, subtitles, title and description, thumbnail
 
-ar Arabic      de German       es Spanish     fil Filipino   fr French
-hi Hindi       id Indonesian   it Italian     ko Korean      pt Portuguese
-ro Romanian    th Thai         tr Turkish     vi Vietnamese
+Every file name starts with the full language name, for example
+German/German-audio.m4a, German/German-thumbnail.jpg
 
 In YouTube Studio (computer): Languages > pick the video > Add language >
 next to Dub: Add > choose the audio file. Add the title, description and

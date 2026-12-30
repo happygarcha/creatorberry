@@ -86,7 +86,7 @@ def tempo(a, factor, tmp):
 def main():
     shots = r.parse()[0]
     for code in sys.argv[1:]:
-        lines = json.loads((R / "dubs" / code / "lines.json").read_text())
+        lines = json.loads(dub.path(code, "lines.json").read_text())
         tmp = R / "work/dub" / code
         tmp.mkdir(parents=True, exist_ok=True)
         clips = []

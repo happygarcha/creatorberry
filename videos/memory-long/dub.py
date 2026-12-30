@@ -2,7 +2,7 @@
   python3 dub.py translate [codes]   translate script, title and description (cached in dubs/<code>/)
   python3 dub.py voice [codes]       speak, time to the video, mix with the same music and effects
   python3 dub.py mix [codes]         only re-mix the clips already spoken
-Edit dubs/<code>/lines.json to fix a line, then run voice again.
+Edit dubs/<Language>/<Language>-lines.json to fix a line, then run voice again.
 Voices: Supertonic 3 (OpenRAIL-M), except Thai and Filipino, which use Gemini TTS.
 """
 import base64, concurrent.futures as cf, hashlib, json, pathlib, subprocess, sys, time, urllib.request
@@ -15,6 +15,12 @@ LANGS = {"ar": "Modern Standard Arabic", "de": "German", "es": "Latin American S
          "id": "Indonesian", "it": "Italian", "ko": "Korean", "pt": "Brazilian Portuguese", "ro": "Romanian", "tr": "Turkish", "vi": "Vietnamese",
          "th": "Thai", "fil": "Filipino (Tagalog)"}
 GEMINI_VOICE = {"th", "fil"}
+NAMES = {"ar": "Arabic", "de": "German", "es": "Spanish", "fr": "French", "hi": "Hindi", "id": "Indonesian", "it": "Italian",
+         "ko": "Korean", "pt": "Portuguese", "ro": "Romanian", "tr": "Turkish", "vi": "Vietnamese", "th": "Thai", "fil": "Filipino"}
+
+def path(code, what):
+    """dubs/German/German-audio.m4a and so on: always the full language name."""
+    return R / "dubs" / NAMES[code] / f"{NAMES[code]}-{what}"
 API = "https://generativelanguage.googleapis.com/v1beta/models/"
 
 def post(model, body, timeout=240):
@@ -34,10 +40,10 @@ def ask(prompt, check):
     raise RuntimeError("translation failed")
 
 def translate(code):
-    name, out = LANGS[code], R / "dubs" / code
+    name, out = LANGS[code], R / "dubs" / NAMES[code]
     out.mkdir(parents=True, exist_ok=True)
     english = [s["text"] for s in r.parse()[0]]
-    if not (out / "lines.json").exists():
+    if not path(code, "lines.json").exists():
         lines = []
         for i in range(0, len(english), 55):
             part = english[i:i + 55]
@@ -46,14 +52,14 @@ def translate(code):
                          f"Return a JSON array of exactly {len(part)} strings in the same order, nothing else.\n" + json.dumps(part, ensure_ascii=False),
                          lambda g: isinstance(g, list) and len(g) == len(part) and all(isinstance(x, str) and x.strip() for x in g))
             print(code, len(lines), "/", len(english), flush=True)
-        (out / "lines.json").write_text(json.dumps(lines, ensure_ascii=False, indent=0))
-    if not (out / "title-description.txt").exists():
+        path(code, "lines.json").write_text(json.dumps(lines, ensure_ascii=False, indent=0))
+    if not path(code, "title-and-description.txt").exists():
         upload = (R / "UPLOAD.txt").read_text()
         meta = {"title": upload.split("TITLE\n")[1].split("\n")[0], "description": upload.split("DESCRIPTION\n")[1].split("\nTAGS")[0].strip()}
         m = ask(f"Translate this YouTube title and description into {name}. Keep emojis, timestamps, line breaks and the word Zapzaper. Title at most 100 characters. "
                 'Return JSON {"title": "...", "description": "..."}.\n' + json.dumps(meta, ensure_ascii=False),
                 lambda g: isinstance(g, dict) and g.get("title") and g.get("description"))
-        (out / "title-description.txt").write_text(f"TITLE\n{m['title'][:100]}\n\nDESCRIPTION\n{m['description']}\n")
+        path(code, "title-and-description.txt").write_text(f"TITLE\n{m['title'][:100]}\n\nDESCRIPTION\n{m['description']}\n")
     print("translated", code, flush=True)
 
 def slots(shots):
@@ -91,9 +97,9 @@ def main():
         return
     shots, total = r.parse()
     for code in codes:
-        out, tmp = R / "dubs" / code, R / "work/dub" / code
+        out, tmp = R / "dubs" / NAMES[code], R / "work/dub" / code
         tmp.mkdir(parents=True, exist_ok=True)
-        lines = json.loads((out / "lines.json").read_text())
+        lines = json.loads(path(code, "lines.json").read_text())
         assert len(lines) == len(shots)
         if code in GEMINI_VOICE or mode == "mix":  # reuse the clips already made
             clips = [sf.read(tmp / f"{i:03d}.wav", dtype="float32")[0] for i in range(len(shots))]
@@ -118,8 +124,8 @@ def main():
             x["wav"] = x["wav"][:-4] + "-lv.wav"
             sf.write(x["wav"], a, r.SR)
         r.audio(dubbed, total, tmp / "mix.wav")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp / "mix.wav"), "-af", "loudnorm=I=-15:TP=-1.5", "-ar", "48000", "-ac", "1", "-c:a", "aac", "-b:a", "64k", str(out / f"audio-{code}.m4a")], check=True)
-        (out / f"subtitles-{code}.srt").write_text("\n".join(srt))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp / "mix.wav"), "-af", "loudnorm=I=-15:TP=-1.5", "-ar", "48000", "-ac", "1", "-c:a", "aac", "-b:a", "64k", str(path(code, "audio.m4a"))], check=True)
+        path(code, "subtitles.srt").write_text("\n".join(srt))
         print(f"DONE {code}: max delay {drift:.1f}s, voice ends {end:.1f}s of {total:.1f}s", flush=True)
 
 if __name__ == "__main__":
